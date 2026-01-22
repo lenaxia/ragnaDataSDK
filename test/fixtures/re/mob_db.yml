@@ -1,0 +1,78 @@
+Header:
+  Type: MOB_DB
+  Version: 5
+
+Body:
+  - Id: 1002
+    AegisName: PORING
+    Name: Poring
+    Level: 1
+    Hp: 55
+    BaseExp: 150
+    JobExp: 40
+    Attack: 1
+    Attack2: 1
+    Defense: 2
+    MagicDefense: 5
+    Str: 6
+    Agi: 1
+    Vit: 1
+    Int: 0
+    Dex: 6
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1872
+    AttackMotion: 672
+    DamageMotion: 480
+    Ai: 01
+    Drops:
+      - Item: Jellopy
+        Rate: 7000
+      - Item: Apple
+        Rate: 1000
+      - Item: Poring_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 1001
+    AegisName: SCORPION
+    Name: Scorpion
+    Level: 16
+    Hp: 136
+    BaseExp: 169
+    JobExp: 115
+    Attack: 7
+    Attack2: 7
+    Defense: 16
+    MagicDefense: 5
+    Str: 12
+    Agi: 15
+    Vit: 10
+    Int: 5
+    Dex: 19
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1564
+    AttackMotion: 864
+    DamageMotion: 576
+    Ai: 01
+    Modes:
+      Detector: true
+    Drops:
+      - Item: Scorpion's_Tail
+        Rate: 2750
+      - Item: Jellopy
+        Rate: 500
