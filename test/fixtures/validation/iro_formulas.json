@@ -1,0 +1,490 @@
+{
+  "meta": {
+    "region": "iro",
+    "mode": "re",
+    "source": "iROwiki.org, rAthena source code",
+    "date": "2026-01-22",
+    "description": "Formula validation data for iRO Renewal mechanics"
+  },
+  
+  "stat_calculations": [
+    {
+      "test_name": "base_atk_novice_low_stats",
+      "character": {
+        "base_level": 1,
+        "str": 1,
+        "equipment": {}
+      },
+      "expected": {
+        "base_atk": 1,
+        "comment": "Level 1: (1/4) + 1 + (1/10)^2 = 0 + 1 + 0 = 1"
+      }
+    },
+    {
+      "test_name": "base_atk_level_10_str_10",
+      "character": {
+        "base_level": 10,
+        "str": 10
+      },
+      "expected": {
+        "base_atk": 13,
+        "comment": "(10/4) + 10 + (10/10)^2 = 2 + 10 + 1 = 13"
+      }
+    },
+    {
+      "test_name": "base_atk_level_25_str_35",
+      "character": {
+        "base_level": 25,
+        "str": 35
+      },
+      "expected": {
+        "base_atk": 53,
+        "comment": "(25/4) + 35 + (35/10)^2 = 6 + 35 + 12 = 53"
+      }
+    },
+    {
+      "test_name": "base_atk_level_50_str_60",
+      "character": {
+        "base_level": 50,
+        "str": 60
+      },
+      "expected": {
+        "base_atk": 108,
+        "comment": "(50/4) + 60 + (60/10)^2 = 12 + 60 + 36 = 108"
+      }
+    },
+    {
+      "test_name": "base_atk_level_99_str_120",
+      "character": {
+        "base_level": 99,
+        "str": 120
+      },
+      "expected": {
+        "base_atk": 288,
+        "comment": "(99/4) + 120 + (120/10)^2 = 24 + 120 + 144 = 288"
+      }
+    },
+    {
+      "test_name": "weapon_atk_knife",
+      "character": {
+        "base_level": 1,
+        "str": 1
+      },
+      "equipment": {
+        "weapon": "Knife"
+      },
+      "expected": {
+        "base_atk": 1,
+        "weapon_atk": 17,
+        "total_atk": 18,
+        "comment": "Knife has 17 ATK"
+      }
+    },
+    {
+      "test_name": "weapon_atk_falchion",
+      "character": {
+        "base_level": 25,
+        "str": 35
+      },
+      "equipment": {
+        "weapon": "Falchion"
+      },
+      "expected": {
+        "base_atk": 53,
+        "weapon_atk": 39,
+        "total_atk": 92,
+        "comment": "Falchion has 39 ATK"
+      }
+    }
+  ],
+  
+  "damage_calculations": [
+    {
+      "test_name": "novice_vs_poring_basic",
+      "attacker": {
+        "base_level": 1,
+        "str": 1,
+        "dex": 1,
+        "atk": 18,
+        "weapon_type": "Dagger"
+      },
+      "defender": {
+        "monster_name": "Poring",
+        "monster_id": 1002,
+        "level": 1,
+        "def": 0,
+        "vit": 1,
+        "hp": 50,
+        "size": "Medium",
+        "element": "Water",
+        "element_level": 1
+      },
+      "expected": {
+        "damage_min": 13,
+        "damage_max": 18,
+        "damage_avg": 15.5,
+        "hits_to_kill": 4,
+        "tolerance": 2,
+        "comment": "Neutral weapon vs Water 1, Dagger vs Medium = 75% modifier"
+      }
+    },
+    {
+      "test_name": "swordman_vs_poring",
+      "attacker": {
+        "base_level": 25,
+        "str": 35,
+        "dex": 25,
+        "atk": 92,
+        "weapon_type": "Sword"
+      },
+      "defender": {
+        "monster_name": "Poring",
+        "monster_id": 1002,
+        "level": 1,
+        "def": 0,
+        "vit": 1,
+        "hp": 50,
+        "size": "Medium",
+        "element": "Water",
+        "element_level": 1
+      },
+      "expected": {
+        "damage_min": 85,
+        "damage_max": 92,
+        "damage_avg": 88.5,
+        "hits_to_kill": 1,
+        "tolerance": 5,
+        "comment": "One-shot kill, Sword vs Medium = 100% modifier"
+      }
+    },
+    {
+      "test_name": "swordman_vs_orc_warrior",
+      "attacker": {
+        "base_level": 25,
+        "str": 35,
+        "dex": 25,
+        "atk": 92,
+        "weapon_type": "Sword",
+        "weapon_element": "Neutral"
+      },
+      "defender": {
+        "monster_name": "Orc Warrior",
+        "monster_id": 1023,
+        "level": 24,
+        "def": 24,
+        "vit": 20,
+        "hp": 1200,
+        "size": "Medium",
+        "element": "Earth",
+        "element_level": 1,
+        "race": "Demi-Human"
+      },
+      "expected": {
+        "damage_min": 55,
+        "damage_max": 68,
+        "damage_avg": 61.5,
+        "hits_to_kill": 20,
+        "tolerance": 5,
+        "comment": "92 ATK - 24 DEF = 68 base, Sword vs Medium = 100%"
+      }
+    },
+    {
+      "test_name": "fire_weapon_vs_earth_monster",
+      "attacker": {
+        "base_level": 30,
+        "str": 40,
+        "atk": 100,
+        "weapon_element": "Fire"
+      },
+      "defender": {
+        "monster_name": "Orc Warrior",
+        "element": "Earth",
+        "element_level": 1,
+        "def": 20,
+        "hp": 1200,
+        "size": "Medium"
+      },
+      "expected": {
+        "damage_min": 112,
+        "damage_max": 150,
+        "damage_avg": 131,
+        "tolerance": 8,
+        "comment": "Fire vs Earth Lv1 = 150% modifier (strong advantage)"
+      }
+    }
+  ],
+  
+  "element_modifiers": [
+    {
+      "attack_element": "Neutral",
+      "defense_element": "Neutral",
+      "defense_level": 1,
+      "expected_modifier": 1.0,
+      "comment": "Neutral has no advantage/disadvantage"
+    },
+    {
+      "attack_element": "Fire",
+      "defense_element": "Earth",
+      "defense_level": 1,
+      "expected_modifier": 1.5,
+      "comment": "Fire strong vs Earth"
+    },
+    {
+      "attack_element": "Fire",
+      "defense_element": "Water",
+      "defense_level": 1,
+      "expected_modifier": 0.5,
+      "comment": "Fire weak vs Water"
+    },
+    {
+      "attack_element": "Fire",
+      "defense_element": "Fire",
+      "defense_level": 1,
+      "expected_modifier": 0.25,
+      "comment": "Fire very weak vs Fire"
+    },
+    {
+      "attack_element": "Water",
+      "defense_element": "Fire",
+      "defense_level": 1,
+      "expected_modifier": 1.5,
+      "comment": "Water strong vs Fire"
+    },
+    {
+      "attack_element": "Wind",
+      "defense_element": "Water",
+      "defense_level": 1,
+      "expected_modifier": 1.5,
+      "comment": "Wind strong vs Water"
+    },
+    {
+      "attack_element": "Earth",
+      "defense_element": "Wind",
+      "defense_level": 1,
+      "expected_modifier": 1.5,
+      "comment": "Earth strong vs Wind"
+    },
+    {
+      "attack_element": "Neutral",
+      "defense_element": "Ghost",
+      "defense_level": 1,
+      "expected_modifier": 0.0,
+      "comment": "Physical attacks can't hit Ghost without special properties"
+    },
+    {
+      "attack_element": "Holy",
+      "defense_element": "Undead",
+      "defense_level": 1,
+      "expected_modifier": 1.5,
+      "comment": "Holy strong vs Undead"
+    },
+    {
+      "attack_element": "Dark",
+      "defense_element": "Holy",
+      "defense_level": 1,
+      "expected_modifier": 1.5,
+      "comment": "Dark strong vs Holy"
+    }
+  ],
+  
+  "size_modifiers": [
+    {
+      "weapon_type": "Dagger",
+      "target_size": "Small",
+      "expected_modifier": 1.0,
+      "comment": "Dagger optimal vs Small"
+    },
+    {
+      "weapon_type": "Dagger",
+      "target_size": "Medium",
+      "expected_modifier": 0.75,
+      "comment": "Dagger reduced vs Medium"
+    },
+    {
+      "weapon_type": "Dagger",
+      "target_size": "Large",
+      "expected_modifier": 0.5,
+      "comment": "Dagger poor vs Large"
+    },
+    {
+      "weapon_type": "Sword",
+      "target_size": "Small",
+      "expected_modifier": 0.75,
+      "comment": "Sword reduced vs Small"
+    },
+    {
+      "weapon_type": "Sword",
+      "target_size": "Medium",
+      "expected_modifier": 1.0,
+      "comment": "Sword optimal vs Medium"
+    },
+    {
+      "weapon_type": "Sword",
+      "target_size": "Large",
+      "expected_modifier": 0.75,
+      "comment": "Sword reduced vs Large"
+    },
+    {
+      "weapon_type": "TwoHandSword",
+      "target_size": "Small",
+      "expected_modifier": 0.75,
+      "comment": "2H Sword reduced vs Small"
+    },
+    {
+      "weapon_type": "TwoHandSword",
+      "target_size": "Medium",
+      "expected_modifier": 0.75,
+      "comment": "2H Sword reduced vs Medium"
+    },
+    {
+      "weapon_type": "TwoHandSword",
+      "target_size": "Large",
+      "expected_modifier": 1.0,
+      "comment": "2H Sword optimal vs Large"
+    },
+    {
+      "weapon_type": "Spear",
+      "target_size": "Small",
+      "expected_modifier": 0.75,
+      "comment": "Spear reduced vs Small"
+    },
+    {
+      "weapon_type": "Spear",
+      "target_size": "Medium",
+      "expected_modifier": 0.75,
+      "comment": "Spear reduced vs Medium"
+    },
+    {
+      "weapon_type": "Spear",
+      "target_size": "Large",
+      "expected_modifier": 1.0,
+      "comment": "Spear optimal vs Large"
+    }
+  ],
+  
+  "hit_rate_calculations": [
+    {
+      "test_name": "guaranteed_hit",
+      "attacker_hit": 100,
+      "defender_flee": 50,
+      "expected_rate": 0.95,
+      "comment": "80 + (100-50) = 130, capped at 95%"
+    },
+    {
+      "test_name": "50_50_chance",
+      "attacker_hit": 50,
+      "defender_flee": 50,
+      "expected_rate": 0.80,
+      "comment": "80 + (50-50) = 80%"
+    },
+    {
+      "test_name": "low_hit_chance",
+      "attacker_hit": 30,
+      "defender_flee": 100,
+      "expected_rate": 0.10,
+      "comment": "80 + (30-100) = 10%, above minimum 5%"
+    },
+    {
+      "test_name": "minimum_hit_rate",
+      "attacker_hit": 10,
+      "defender_flee": 200,
+      "expected_rate": 0.05,
+      "comment": "Floor at 5% minimum hit chance"
+    }
+  ],
+  
+  "complete_scenarios": [
+    {
+      "name": "easy_matchup_high_success",
+      "description": "Level 25 Swordman vs Poring - should be trivial",
+      "character": {
+        "base_level": 25,
+        "job_level": 15,
+        "job_class": "Swordman",
+        "str": 35,
+        "agi": 20,
+        "vit": 30,
+        "int": 1,
+        "dex": 25,
+        "luk": 1,
+        "current_hp": 1200,
+        "max_hp": 1500,
+        "weapon": "Falchion",
+        "armor": "Chain Mail"
+      },
+      "monster": "Poring",
+      "expected_result": {
+        "success_rate_min": 0.98,
+        "time_to_kill_max": 3.0,
+        "hits_to_kill": 1,
+        "player_damage_min": 80,
+        "player_damage_avg": 88,
+        "monster_damage_max": 10,
+        "hit_rate_min": 0.95,
+        "flee_rate_min": 0.80,
+        "tolerance_percent": 10,
+        "comment": "Should one-shot Poring easily"
+      }
+    },
+    {
+      "name": "challenging_matchup_moderate_success",
+      "description": "Level 25 Swordman vs Orc Warrior - challenging but winnable",
+      "character": {
+        "base_level": 25,
+        "job_level": 15,
+        "job_class": "Swordman",
+        "str": 35,
+        "agi": 20,
+        "vit": 30,
+        "int": 1,
+        "dex": 25,
+        "luk": 1,
+        "current_hp": 1200,
+        "max_hp": 1500,
+        "weapon": "Falchion"
+      },
+      "monster": "Orc Warrior",
+      "expected_result": {
+        "success_rate_min": 0.60,
+        "success_rate_max": 0.85,
+        "time_to_kill_min": 15.0,
+        "time_to_kill_max": 25.0,
+        "player_damage_min": 55,
+        "player_damage_max": 70,
+        "monster_damage_min": 40,
+        "monster_damage_max": 60,
+        "tolerance_percent": 15,
+        "comment": "Challenging fight requiring potions"
+      }
+    },
+    {
+      "name": "dangerous_matchup_low_success",
+      "description": "Level 10 Novice vs Orc Warrior - should fail",
+      "character": {
+        "base_level": 10,
+        "job_level": 5,
+        "job_class": "Novice",
+        "str": 10,
+        "agi": 10,
+        "vit": 10,
+        "int": 10,
+        "dex": 10,
+        "luk": 10,
+        "current_hp": 200,
+        "max_hp": 250,
+        "weapon": "Knife"
+      },
+      "monster": "Orc Warrior",
+      "expected_result": {
+        "success_rate_max": 0.10,
+        "time_to_kill_min": 180.0,
+        "time_to_death_max": 15.0,
+        "player_damage_max": 15,
+        "monster_damage_min": 60,
+        "hit_rate_max": 0.50,
+        "flee_rate_max": 0.30,
+        "comment": "Should die quickly, very low win chance"
+      }
+    }
+  ]
+}

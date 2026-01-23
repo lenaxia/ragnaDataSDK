@@ -112,9 +112,9 @@ func (s *SDK) GetMonstersDropping(itemName string) ([]MonsterDropSource, error) 
 		return nil, fmt.Errorf("itemName cannot be empty")
 	}
 
-	dbSources, err := s.db.GetMonstersDropping(itemName)
-	if err != nil {
-		return nil, err
+	dbSources, ok := s.db.GetMonstersDropping(itemName)
+	if !ok {
+		return []MonsterDropSource{}, nil // Empty result, not an error
 	}
 
 	sources := make([]MonsterDropSource, len(dbSources))
@@ -122,7 +122,7 @@ func (s *SDK) GetMonstersDropping(itemName string) ([]MonsterDropSource, error) 
 		sources[i] = MonsterDropSource{
 			MonsterID:   dbSource.MonsterID,
 			MonsterName: dbSource.MonsterName,
-			DropRate:    dbSource.DropRate,
+			DropRate:    int(dbSource.DropRate * 10000), // Convert back to rAthena format
 			ItemName:    dbSource.ItemName,
 		}
 	}
@@ -173,12 +173,12 @@ func convertMonsterInfo(db *database.MonsterInfo) *MonsterInfo {
 		MagicDefense:    db.MagicDefense,
 		Resistance:      db.Resistance,
 		MagicResistance: db.MagicResistance,
-		STR:             db.STR,
-		AGI:             db.AGI,
-		VIT:             db.VIT,
-		INT:             db.INT,
-		DEX:             db.DEX,
-		LUK:             db.LUK,
+		STR:             db.Str,
+		AGI:             db.Agi,
+		VIT:             db.Vit,
+		INT:             db.Int,
+		DEX:             db.Dex,
+		LUK:             db.Luk,
 		AttackRange:     db.AttackRange,
 		SkillRange:      db.SkillRange,
 		ChaseRange:      db.ChaseRange,
@@ -191,7 +191,7 @@ func convertMonsterInfo(db *database.MonsterInfo) *MonsterInfo {
 		AttackDelay:     db.AttackDelay,
 		AttackMotion:    db.AttackMotion,
 		DamageMotion:    db.DamageMotion,
-		AI:              db.AI,
+		AI:              db.Ai,
 		Class:           db.Class,
 		Modes:           db.Modes,
 		Drops:           drops,
@@ -224,6 +224,6 @@ func convertItemInfo(db *database.ItemInfo) *ItemInfo {
 		Refineable:    db.Refineable,
 		Script:        db.Script,
 		EquipScript:   db.EquipScript,
-		UnequipScript: db.UnequipScript,
+		UnequipScript: db.UnEquipScript, // Note: Database uses UnEquipScript
 	}
 }

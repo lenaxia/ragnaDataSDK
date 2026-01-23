@@ -661,3 +661,219 @@ func TestCalculateCRIT_BonusImpact(t *testing.T) {
 	assert.InDelta(t, 0.20, crit20-crit0, 0.001,
 		"+20 bonus should add 20% crit")
 }
+
+// ============================================================================
+// US-2.6: ASPD Calculation Tests
+// ============================================================================
+
+func TestCalculateASPD_ValidInputs(t *testing.T) {
+	provider := iro.NewProvider()
+
+	tests := []struct {
+		name     string
+		baseASPD float64
+		agi      int
+		dex      int
+		jobClass string
+		expected float64
+	}{
+		{
+			name:     "Novice with Knife",
+			baseASPD: 145.0,
+			agi:      10,
+			dex:      10,
+			jobClass: "Novice",
+			expected: 148.0, // 145 + (10×0.2) + (10×0.1) = 145 + 2 + 1 = 148
+		},
+		{
+			name:     "Swordsman with Sword",
+			baseASPD: 140.0,
+			agi:      50,
+			dex:      30,
+			jobClass: "Swordman",
+			expected: 153.0, // 140 + (50×0.2) + (30×0.1) = 140 + 10 + 3 = 153
+		},
+		{
+			name:     "Assassin with Katar (High AGI)",
+			baseASPD: 145.0,
+			agi:      99,
+			dex:      50,
+			jobClass: "Assassin",
+			expected: 169.8, // 145 + (99×0.2) + (50×0.1) = 145 + 19.8 + 5 = 169.8
+		},
+		{
+			name:     "Archer with Bow",
+			baseASPD: 140.0,
+			agi:      70,
+			dex:      60,
+			jobClass: "Archer",
+			expected: 160.0, // 140 + (70×0.2) + (60×0.1) = 140 + 14 + 6 = 160
+		},
+		{
+			name:     "Knight with Two-Hand Sword (Slow weapon)",
+			baseASPD: 130.0,
+			agi:      60,
+			dex:      40,
+			jobClass: "Knight",
+			expected: 146.0, // 130 + (60×0.2) + (40×0.1) = 130 + 12 + 4 = 146
+		},
+		{
+			name:     "Priest with Mace",
+			baseASPD: 138.0,
+			agi:      40,
+			dex:      50,
+			jobClass: "Priest",
+			expected: 151.0, // 138 + (40×0.2) + (50×0.1) = 138 + 8 + 5 = 151
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			aspd := provider.CalculateASPD(tt.baseASPD, tt.agi, tt.dex, tt.jobClass)
+			assert.InDelta(t, tt.expected, aspd, 0.1,
+				"ASPD calculation mismatch")
+		})
+	}
+}
+
+func TestCalculateASPD_StatScaling(t *testing.T) {
+	provider := iro.NewProvider()
+	baseASPD := 140.0
+	jobClass := "TestJob"
+
+	t.Run("AGI scaling", func(t *testing.T) {
+		// Test that AGI contributes 0.2 per point
+		aspd0 := provider.CalculateASPD(baseASPD, 0, 0, jobClass)
+		aspd10 := provider.CalculateASPD(baseASPD, 10, 0, jobClass)
+		aspd50 := provider.CalculateASPD(baseASPD, 50, 0, jobClass)
+
+		assert.InDelta(t, 2.0, aspd10-aspd0, 0.01,
+			"10 AGI should add 2.0 ASPD")
+		assert.InDelta(t, 10.0, aspd50-aspd0, 0.01,
+			"50 AGI should add 10.0 ASPD")
+	})
+
+	t.Run("DEX scaling", func(t *testing.T) {
+		// Test that DEX contributes 0.1 per point
+		aspd0 := provider.CalculateASPD(baseASPD, 0, 0, jobClass)
+		aspd10 := provider.CalculateASPD(baseASPD, 0, 10, jobClass)
+		aspd50 := provider.CalculateASPD(baseASPD, 0, 50, jobClass)
+
+		assert.InDelta(t, 1.0, aspd10-aspd0, 0.01,
+			"10 DEX should add 1.0 ASPD")
+		assert.InDelta(t, 5.0, aspd50-aspd0, 0.01,
+			"50 DEX should add 5.0 ASPD")
+	})
+
+	t.Run("Combined AGI and DEX", func(t *testing.T) {
+		aspd := provider.CalculateASPD(baseASPD, 50, 50, jobClass)
+		// 140 + 10 + 5 = 155
+		assert.InDelta(t, 155.0, aspd, 0.01,
+			"Combined AGI and DEX should add correctly")
+	})
+}
+
+func TestCalculateASPD_EdgeCases(t *testing.T) {
+	provider := iro.NewProvider()
+
+	t.Run("Zero/negative baseASPD (clamp to 100)", func(t *testing.T) {
+		aspd := provider.CalculateASPD(0, 50, 30, "Test")
+		// 100 (clamped) + (50×0.2) + (30×0.1) = 100 + 10 + 3 = 113
+		assert.GreaterOrEqual(t, aspd, 113.0,
+			"Zero baseASPD should clamp to 100, then add bonuses")
+
+		aspd = provider.CalculateASPD(-50, 50, 30, "Test")
+		// Same result
+		assert.GreaterOrEqual(t, aspd, 113.0,
+			"Negative baseASPD should clamp to 100, then add bonuses")
+	})
+
+	t.Run("Zero/negative AGI", func(t *testing.T) {
+		aspd0 := provider.CalculateASPD(140.0, 0, 30, "Test")
+		aspdNeg := provider.CalculateASPD(140.0, -10, 30, "Test")
+
+		// Both should give same result (AGI treated as 0)
+		assert.Equal(t, aspd0, aspdNeg,
+			"Negative AGI should be treated as 0")
+	})
+
+	t.Run("Zero/negative DEX", func(t *testing.T) {
+		aspd0 := provider.CalculateASPD(140.0, 50, 0, "Test")
+		aspdNeg := provider.CalculateASPD(140.0, 50, -10, "Test")
+
+		// Both should give same result (DEX treated as 0)
+		assert.Equal(t, aspd0, aspdNeg,
+			"Negative DEX should be treated as 0")
+	})
+
+	t.Run("Maximum values (no overflow)", func(t *testing.T) {
+		aspd := provider.CalculateASPD(150.0, 999, 999, "Test")
+		assert.Greater(t, aspd, 0.0, "Should not overflow")
+		assert.Less(t, aspd, 10000.0, "Result should be reasonable")
+	})
+
+	t.Run("Very high ASPD (no artificial cap)", func(t *testing.T) {
+		// Extreme build
+		aspd := provider.CalculateASPD(150.0, 200, 200, "Test")
+		// 150 + 40 + 20 = 210
+		assert.InDelta(t, 210.0, aspd, 0.01,
+			"Should calculate high ASPD without capping")
+	})
+}
+
+func TestCalculateASPD_JobClassParameter(t *testing.T) {
+	provider := iro.NewProvider()
+
+	t.Run("Job class currently ignored", func(t *testing.T) {
+		// Verify that different job classes give same result
+		// (since job-specific formulas are not yet implemented)
+		aspd1 := provider.CalculateASPD(140.0, 50, 30, "Swordman")
+		aspd2 := provider.CalculateASPD(140.0, 50, 30, "Assassin")
+		aspd3 := provider.CalculateASPD(140.0, 50, 30, "Archer")
+		aspd4 := provider.CalculateASPD(140.0, 50, 30, "")
+
+		assert.Equal(t, aspd1, aspd2, "Job class should not affect simplified formula")
+		assert.Equal(t, aspd1, aspd3, "Job class should not affect simplified formula")
+		assert.Equal(t, aspd1, aspd4, "Empty job class should work")
+	})
+}
+
+func TestCalculateASPD_WeaponTypeComparison(t *testing.T) {
+	provider := iro.NewProvider()
+	agi := 60
+	dex := 40
+	jobClass := "Swordman"
+
+	tests := []struct {
+		weapon   string
+		baseASPD float64
+	}{
+		{"Bare Hands", 150.0},
+		{"Dagger", 145.0},
+		{"Sword", 140.0},
+		{"Spear", 135.0},
+		{"Two-Hand Sword", 130.0},
+	}
+
+	var previousASPD float64
+	for i, tt := range tests {
+		t.Run(tt.weapon, func(t *testing.T) {
+			aspd := provider.CalculateASPD(tt.baseASPD, agi, dex, jobClass)
+
+			// Verify calculation
+			expected := tt.baseASPD + (float64(agi) * 0.2) + (float64(dex) * 0.1)
+			assert.InDelta(t, expected, aspd, 0.01,
+				"ASPD calculation incorrect for %s", tt.weapon)
+
+			// Verify faster weapons have higher ASPD (decreasing base ASPD)
+			if i > 0 {
+				assert.Less(t, aspd, previousASPD,
+					"%s should be slower than previous weapon", tt.weapon)
+			}
+		})
+
+		// Calculate aspd outside t.Run for comparison
+		aspd := provider.CalculateASPD(tt.baseASPD, agi, dex, jobClass)
+		previousASPD = aspd
+	}
+}

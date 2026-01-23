@@ -38,6 +38,38 @@ func BenchmarkCalculateDEF(b *testing.B) {
 	})
 }
 
+// ============================================================================
+// US-2.6: ASPD Benchmarks
+// ============================================================================
+
+func BenchmarkCalculateASPD(b *testing.B) {
+	provider := iro.NewProvider()
+
+	b.Run("Low stats", func(b *testing.B) {
+		for i := 0; i < b.N; i++ {
+			provider.CalculateASPD(140.0, 20, 15, "Novice")
+		}
+	})
+
+	b.Run("Mid stats", func(b *testing.B) {
+		for i := 0; i < b.N; i++ {
+			provider.CalculateASPD(140.0, 60, 40, "Swordman")
+		}
+	})
+
+	b.Run("High AGI build", func(b *testing.B) {
+		for i := 0; i < b.N; i++ {
+			provider.CalculateASPD(145.0, 99, 50, "Assassin")
+		}
+	})
+
+	b.Run("Max stats", func(b *testing.B) {
+		for i := 0; i < b.N; i++ {
+			provider.CalculateASPD(150.0, 999, 999, "TestJob")
+		}
+	})
+}
+
 func BenchmarkCalculateMDEF(b *testing.B) {
 	provider := iro.NewProvider()
 
