@@ -78,9 +78,9 @@ go get github.com/lenaxia/goKoreCalcSDK
 ## Documentation
 
 ### For Users
-- **API Documentation**: See [docs/design/SDK_PURE_DATA_DESIGN.md](docs/design/SDK_PURE_DATA_DESIGN.md)
-- **Integration Guide**: See [docs/design/INTEGRATION_SUMMARY.md](docs/design/INTEGRATION_SUMMARY.md)
-- **Architecture**: See [docs/design/ARCHITECTURE_DIAGRAMS.md](docs/design/ARCHITECTURE_DIAGRAMS.md)
+- **API Documentation**: See [docs/design/2026-01-22_01_sdk_pure_data_design.md](docs/design/2026-01-22_01_sdk_pure_data_design.md)
+- **Integration Guide**: See [docs/design/2026-01-22_02_integration_summary.md](docs/design/2026-01-22_02_integration_summary.md)
+- **Architecture**: See [docs/design/2026-01-22_03_architecture_diagrams.md](docs/design/2026-01-22_03_architecture_diagrams.md)
 
 ### For Developers & LLMs
 - **Implementation Guide**: See [README-LLM.md](README-LLM.md)

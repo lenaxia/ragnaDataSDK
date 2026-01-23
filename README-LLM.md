@@ -50,7 +50,10 @@
 
 ### Primary Source Documents
 
-- [`docs/design/`](docs/design/) - Design documents (architecture, specifications, API designs)
+- [`docs/design/2026-01-22_01_sdk_pure_data_design.md`](docs/design/2026-01-22_01_sdk_pure_data_design.md) - **Authoritative API specification**
+- [`docs/design/2026-01-22_02_integration_summary.md`](docs/design/2026-01-22_02_integration_summary.md) - Quick reference
+- [`docs/design/2026-01-22_03_architecture_diagrams.md`](docs/design/2026-01-22_03_architecture_diagrams.md) - Visual architecture
+- [`docs/design/`](docs/design/) - All design documents
 - [`docs/worklog/`](docs/worklog/) - Daily work logs and progress tracking
 - [`docs/user-stories/`](docs/user-stories/) - User stories organized by epic
 - [`docs/references/iro-calc/`](docs/references/iro-calc/) - Original iRO Calculator reference implementation
