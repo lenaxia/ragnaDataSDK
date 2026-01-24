@@ -34,7 +34,7 @@ package iro
 //
 // Reference: https://irowiki.org/wiki/Defense#Renewal
 // Reference: https://ragnarok-online-encyclopedia.fandom.com/wiki/DEF
-func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (int, int) {
+func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (hardDEF, softDEF int) {
 	// Validate inputs
 	if vit < 1 {
 		vit = 1
@@ -44,12 +44,12 @@ func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (int, int) {
 	}
 
 	// Hard DEF comes directly from equipment
-	hardDEF := equipmentDEF
+	hardDEF = equipmentDEF
 
 	// Soft DEF calculated from VIT stat
 	// Formula: VIT + (VIT / 2)
 	// Use integer division: 50 VIT → 50 + 25 = 75
-	softDEF := vit + (vit / 2)
+	softDEF = vit + (vit / 2)
 
 	return hardDEF, softDEF
 }
@@ -87,7 +87,7 @@ func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (int, int) {
 //	INT 100, Equipment 50 → (50, 150)
 //
 // Reference: https://irowiki.org/wiki/Magic_Defense
-func (p *Provider) CalculateMDEF(baseLevel, intelligence, equipmentMDEF int) (int, int) {
+func (p *Provider) CalculateMDEF(baseLevel, intelligence, equipmentMDEF int) (hardMDEF, softMDEF int) {
 	// Validate inputs
 	if intelligence < 1 {
 		intelligence = 1
@@ -97,12 +97,12 @@ func (p *Provider) CalculateMDEF(baseLevel, intelligence, equipmentMDEF int) (in
 	}
 
 	// Hard MDEF comes directly from equipment
-	hardMDEF := equipmentMDEF
+	hardMDEF = equipmentMDEF
 
 	// Soft MDEF calculated from INT stat
 	// Formula: INT + (INT / 2)
 	// Use integer division: 50 INT → 50 + 25 = 75
-	softMDEF := intelligence + (intelligence / 2)
+	softMDEF = intelligence + (intelligence / 2)
 
 	return hardMDEF, softMDEF
 }

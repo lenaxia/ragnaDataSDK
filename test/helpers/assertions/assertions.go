@@ -19,12 +19,12 @@ func NewDamageAssertion(t *testing.T) *DamageAssertion {
 }
 
 // InRange asserts that damage is within expected range
-func (a *DamageAssertion) InRange(actual, min, max int, msgAndArgs ...interface{}) bool {
-	if actual >= min && actual <= max {
+func (a *DamageAssertion) InRange(actual, minVal, maxVal int, msgAndArgs ...interface{}) bool {
+	if actual >= minVal && actual <= maxVal {
 		return true
 	}
 
-	msg := fmt.Sprintf("Damage %d not in expected range [%d, %d]", actual, min, max)
+	msg := fmt.Sprintf("Damage %d not in expected range [%d, %d]", actual, minVal, maxVal)
 	if len(msgAndArgs) > 0 {
 		msg = fmt.Sprintf(msgAndArgs[0].(string), msgAndArgs[1:]...) + ": " + msg
 	}
@@ -35,15 +35,15 @@ func (a *DamageAssertion) InRange(actual, min, max int, msgAndArgs ...interface{
 // WithinTolerance asserts damage is within tolerance percentage
 func (a *DamageAssertion) WithinTolerance(actual, expected int, tolerancePercent float64, msgAndArgs ...interface{}) bool {
 	tolerance := float64(expected) * (tolerancePercent / 100.0)
-	min := int(float64(expected) - tolerance)
-	max := int(float64(expected) + tolerance)
+	minVal := int(float64(expected) - tolerance)
+	maxVal := int(float64(expected) + tolerance)
 
-	if actual >= min && actual <= max {
+	if actual >= minVal && actual <= maxVal {
 		return true
 	}
 
 	msg := fmt.Sprintf("Damage %d not within %.1f%% of expected %d (range: [%d, %d])",
-		actual, tolerancePercent, expected, min, max)
+		actual, tolerancePercent, expected, minVal, maxVal)
 	if len(msgAndArgs) > 0 {
 		msg = fmt.Sprintf(msgAndArgs[0].(string), msgAndArgs[1:]...) + ": " + msg
 	}

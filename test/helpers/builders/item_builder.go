@@ -144,9 +144,9 @@ func (b *ItemBuilder) ArmorLevel(level int) *ItemBuilder {
 }
 
 // EquipLevel sets the required equip level range
-func (b *ItemBuilder) EquipLevel(min, max int) *ItemBuilder {
-	b.item.EquipLevelMin = min
-	b.item.EquipLevelMax = max
+func (b *ItemBuilder) EquipLevel(minLevel, maxLevel int) *ItemBuilder {
+	b.item.EquipLevelMin = minLevel
+	b.item.EquipLevelMax = maxLevel
 	return b
 }
 

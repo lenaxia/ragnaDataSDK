@@ -37,7 +37,7 @@ package classic
 //	VIT 100, Equipment 50 → (50, 120) // 100 + (100/5) = 100 + 20 = 120
 //
 // Reference: https://irowiki.org/classic/Defense
-func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (hardDEF int, softDEF int) {
+func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (hardDEF, softDEF int) {
 	// Validate inputs
 	if vit < 1 {
 		vit = 1
@@ -94,7 +94,7 @@ func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (hardDEF int, 
 //	INT 100, Equipment 50 → (50, 120) // 100 + (100/5) = 100 + 20 = 120
 //
 // Reference: https://irowiki.org/classic/Magic_Defense
-func (p *Provider) CalculateMDEF(baseLevel, intelligence, equipmentMDEF int) (hardMDEF int, softMDEF int) {
+func (p *Provider) CalculateMDEF(baseLevel, intelligence, equipmentMDEF int) (hardMDEF, softMDEF int) {
 	// Validate inputs
 	if intelligence < 1 {
 		intelligence = 1

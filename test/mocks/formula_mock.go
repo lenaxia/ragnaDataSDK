@@ -372,7 +372,7 @@ func (m *MockFormulaProvider) GetSizeModifier(weaponType, targetSize string) flo
 }
 
 // GetRaceModifier implements FormulaProvider interface
-func (m *MockFormulaProvider) GetRaceModifier(attackerRace string, defenderRace string) float64 {
+func (m *MockFormulaProvider) GetRaceModifier(attackerRace, defenderRace string) float64 {
 	m.trackCall("GetRaceModifier", attackerRace, defenderRace)
 	m.mu.RLock()
 	defer m.mu.RUnlock()
@@ -404,7 +404,7 @@ func (m *MockFormulaProvider) CalculateMagicalDamage(
 }
 
 // CalculateHitRate implements FormulaProvider interface
-func (m *MockFormulaProvider) CalculateHitRate(attackerHIT int, defenderFLEE int) float64 {
+func (m *MockFormulaProvider) CalculateHitRate(attackerHIT, defenderFLEE int) float64 {
 	m.trackCall("CalculateHitRate", attackerHIT, defenderFLEE)
 	m.mu.RLock()
 	defer m.mu.RUnlock()
@@ -412,7 +412,7 @@ func (m *MockFormulaProvider) CalculateHitRate(attackerHIT int, defenderFLEE int
 }
 
 // CalculateCritRate implements FormulaProvider interface
-func (m *MockFormulaProvider) CalculateCritRate(attackerCRIT int, defenderLUK int) float64 {
+func (m *MockFormulaProvider) CalculateCritRate(attackerCRIT, defenderLUK int) float64 {
 	m.trackCall("CalculateCritRate", attackerCRIT, defenderLUK)
 	m.mu.RLock()
 	defer m.mu.RUnlock()
