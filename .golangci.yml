@@ -52,6 +52,7 @@ linters-settings:
     disabled-checks:
       - commentedOutCode
       - ifElseChain
+      - hugeParam
       
 issues:
   exclude-rules:
