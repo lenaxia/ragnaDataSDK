@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+
+	"github.com/lenaxia/goKoreCalcSDK/internal/logger"
 )
 
 // buildDropTables generates reverse index: item name → monsters that drop it.
@@ -38,14 +40,14 @@ func (db *Database) buildDropTables() error {
 		for _, drop := range monster.Drops {
 			if err := db.addDropToTable(monster, drop, false, &missingItems); err != nil {
 				// Log but don't fail - invalid drops shouldn't break database
-				fmt.Printf("Warning: %v\n", err)
+				logger.Warn("%v", err)
 			}
 		}
 
 		// Process MVP drops (if present)
 		for _, drop := range monster.MvpDrops {
 			if err := db.addDropToTable(monster, drop, true, &missingItems); err != nil {
-				fmt.Printf("Warning: %v\n", err)
+				logger.Warn("%v", err)
 			}
 		}
 	}
@@ -57,10 +59,10 @@ func (db *Database) buildDropTables() error {
 		})
 	}
 
-	// Report statistics
-	fmt.Printf("Built drop table: %d items have drops from monsters\n", len(db.dropIndex))
+	// Report statistics (only in debug mode)
+	logger.Info("Built drop table: %d items have drops from monsters", len(db.dropIndex))
 	if len(missingItems) > 0 {
-		fmt.Printf("Warning: %d item names in drops couldn't be resolved\n", len(missingItems))
+		logger.Warn("%d item names in drops couldn't be resolved", len(missingItems))
 	}
 
 	return nil

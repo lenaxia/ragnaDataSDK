@@ -2,12 +2,12 @@ package ragnarokSDK
 
 import (
 	"fmt"
-	"os"
 	"sort"
 
 	"github.com/lenaxia/goKoreCalcSDK/internal/cache"
 	"github.com/lenaxia/goKoreCalcSDK/internal/calculator"
 	"github.com/lenaxia/goKoreCalcSDK/internal/database"
+	"github.com/lenaxia/goKoreCalcSDK/internal/logger"
 	"github.com/lenaxia/goKoreCalcSDK/internal/types"
 )
 
@@ -548,8 +548,9 @@ func (s *SDK) resolveItemID(itemName string, mode FormulaMode) int {
 	dbItem, err := s.dbMgr.GetItem(itemName, toInternalMode(mode))
 	if err != nil {
 		// Item not found - return -1 to indicate unresolved
-		// Log warning for debugging
-		fmt.Fprintf(os.Stderr, "Warning: monster drops unknown item: %s\n", itemName)
+		// Silently ignore unknown items (they may be from future updates)
+		// To enable warnings, set GOKORECALC_DEBUG=1 environment variable
+		logger.Warn("monster drops unknown item: %s", itemName)
 		return -1
 	}
 	return dbItem.ID

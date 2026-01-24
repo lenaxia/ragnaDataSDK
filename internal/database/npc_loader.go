@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+
+	"github.com/lenaxia/goKoreCalcSDK/internal/logger"
 )
 
 // NPCInfo represents an NPC (Non-Player Character) from rAthena script files.
@@ -112,7 +114,7 @@ func (l *NPCLoader) LoadNPCs() error {
 		category := l.inferCategory(path)
 		if err := l.parseNPCFile(path, category); err != nil {
 			// Log error but continue processing other files
-			fmt.Printf("Warning: failed to parse NPC file %s: %v\n", path, err)
+			logger.Warn("failed to parse NPC file %s: %v", path, err)
 		}
 
 		return nil
