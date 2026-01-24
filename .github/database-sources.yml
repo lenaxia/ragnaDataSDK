@@ -1,0 +1,73 @@
+# CI/CD Database Sources Configuration
+#
+# This file defines the database sources that can be bundled with releases.
+# Add custom database sources here to create releases with different DB variants.
+
+databases:
+  # Official rAthena database (default)
+  - name: official
+    description: "Official rAthena master branch"
+    repo: https://github.com/rathena/rathena.git
+    branch: master
+    path: db
+    enabled: true
+    
+  # Hercules database (alternative emulator)
+  - name: hercules
+    description: "Hercules emulator database"
+    repo: https://github.com/HerculesWS/Hercules.git
+    branch: stable
+    path: db
+    enabled: false
+    
+  # Custom/Modified databases
+  - name: custom
+    description: "Custom modified database"
+    repo: https://github.com/your-org/custom-rathena-db.git
+    branch: main
+    path: db
+    enabled: false
+    
+  # Pre-Renewal only database
+  - name: pre-renewal
+    description: "Pre-Renewal only database"
+    repo: https://github.com/rathena/rathena.git
+    branch: master
+    path: db/pre-re
+    enabled: false
+
+# Build matrix configuration
+build_matrix:
+  # Platforms to build for
+  platforms:
+    - goos: linux
+      goarch: amd64
+    - goos: linux
+      goarch: arm64
+    - goos: darwin
+      goarch: amd64
+    - goos: darwin
+      goarch: arm64
+    - goos: windows
+      goarch: amd64
+      
+  # Which databases to build for each platform
+  # Set to 'all' to build all enabled databases, or specify a list
+  databases: all  # or: [official, custom]
+  
+# Release configuration
+release:
+  # Include examples in release packages
+  include_examples: true
+  
+  # Include documentation
+  include_docs: true
+  
+  # Compress level (1-9, where 9 is best compression)
+  compression_level: 6
+  
+  # Generate Docker images
+  docker_enabled: true
+  docker_platforms:
+    - linux/amd64
+    - linux/arm64

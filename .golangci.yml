@@ -1,0 +1,75 @@
+run:
+  timeout: 5m
+  tests: true
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    - errcheck      # Check for unchecked errors
+    - gosimple      # Simplify code
+    - govet         # Vet examines Go source code
+    - ineffassign   # Detect ineffectual assignments
+    - staticcheck   # Static analysis
+    - unused        # Check for unused code
+    - gofmt         # Check formatting
+    - goimports     # Check imports
+    - misspell      # Check for misspelled words
+    - gocritic      # Opinionated Go linter
+    - gocyclo       # Cyclomatic complexity
+    - dupl          # Duplicate code detection
+    - gosec         # Security issues
+    - unconvert     # Unnecessary type conversions
+    - unparam       # Unused function parameters
+    
+  disable:
+    - typecheck     # Disabled because it conflicts with generics in some cases
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+    check-blank: false
+    
+  govet:
+    check-shadowing: true
+    
+  gocyclo:
+    min-complexity: 15
+    
+  dupl:
+    threshold: 100
+    
+  gosec:
+    excludes:
+      - G104  # Audit errors not checked (we use errcheck instead)
+      - G304  # File path provided as taint input (we need this for DB loading)
+      
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - performance
+      - style
+    disabled-checks:
+      - commentedOutCode
+      - ifElseChain
+      
+issues:
+  exclude-rules:
+    # Exclude some linters from running on tests
+    - path: _test\.go
+      linters:
+        - gocyclo
+        - gosec
+        - dupl
+        
+    # Exclude long lines in generated code
+    - path: (pkg/ragnarokSDK/types\.go|internal/database/types\.go)
+      linters:
+        - lll
+        
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  
+output:
+  format: colored-line-number
+  print-issued-lines: true
+  print-linter-name: true

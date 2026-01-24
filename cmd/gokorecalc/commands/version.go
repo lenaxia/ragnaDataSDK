@@ -17,6 +17,7 @@ func newVersionCommand() *cobra.Command {
 			fmt.Fprintf(cmd.OutOrStdout(), "goKoreCalc %s\n", version.Version)
 			fmt.Fprintf(cmd.OutOrStdout(), "  Build Date: %s\n", version.BuildDate)
 			fmt.Fprintf(cmd.OutOrStdout(), "  Git Commit: %s\n", version.GitCommit)
+			fmt.Fprintf(cmd.OutOrStdout(), "  Database Variant: %s\n", version.DBVariant)
 			fmt.Fprintf(cmd.OutOrStdout(), "  Go Version: %s\n", runtime.Version())
 			fmt.Fprintf(cmd.OutOrStdout(), "  OS/Arch: %s/%s\n", runtime.GOOS, runtime.GOARCH)
 		},
