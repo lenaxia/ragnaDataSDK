@@ -1,0 +1,17 @@
+{
+  "base_level": 28,
+  "job_level": 18,
+  "job_class": "Archer",
+  "str": 10,
+  "agi": 35,
+  "vit": 15,
+  "int": 1,
+  "dex": 45,
+  "luk": 10,
+  "max_hp": 950,
+  "equipment": {
+    "weapon": {
+      "id": 1701
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "base_level": 25,
+  "job_level": 15,
+  "job_class": "Swordman",
+  "str": 35,
+  "agi": 20,
+  "vit": 25,
+  "int": 1,
+  "dex": 25,
+  "luk": 1,
+  "max_hp": 1200,
+  "equipment": {
+    "weapon": {
+      "id": 1104
+    }
+  }
+}

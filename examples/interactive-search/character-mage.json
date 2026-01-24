@@ -1,0 +1,17 @@
+{
+  "base_level": 30,
+  "job_level": 20,
+  "job_class": "Mage",
+  "str": 1,
+  "agi": 15,
+  "vit": 10,
+  "int": 50,
+  "dex": 30,
+  "luk": 1,
+  "max_hp": 800,
+  "equipment": {
+    "weapon": {
+      "id": 1601
+    }
+  }
+}
