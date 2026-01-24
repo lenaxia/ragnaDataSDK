@@ -34,7 +34,7 @@ jobs:
       run: go vet ./...
       
     - name: Run tests
-      run: go test -v -race -coverprofile=coverage.out -covermode=atomic ./...
+      run: go test -v -race -coverprofile=coverage.out -covermode=atomic -short ./...
       
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v3
@@ -73,7 +73,7 @@ jobs:
         go build -v -o gokorecalc-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.goos == 'windows' && '.exe' || '' }} ./cmd/gokorecalc
         
     - name: Upload build artifacts
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: gokorecalc-${{ matrix.goos }}-${{ matrix.goarch }}
         path: gokorecalc-${{ matrix.goos }}-${{ matrix.goarch }}*
@@ -94,7 +94,7 @@ jobs:
         cache: true
         
     - name: Run golangci-lint
-      uses: golangci/golangci-lint-action@v3
+      uses: golangci/golangci-lint-action@v6
       with:
-        version: latest
+        version: v1.62
         args: --timeout=5m

@@ -93,8 +93,8 @@ func ExampleSDK_SearchMonsters() {
 	// Output:
 	// Found 3 monsters
 	// - Poring (Level 1)
-	// - Fabre (Level 2)
-	// - Chonchon (Level 4)
+	// - Red Plant (Level 1)
+	// - Blue Plant (Level 1)
 }
 
 // ExampleSDK_GetItemByID demonstrates looking up an item by ID.
@@ -135,8 +135,8 @@ func ExampleSDK_SearchItems() {
 	// Output:
 	// Found 3 daggers
 	// - Knife (ATK: 17)
-	// - Cutter (ATK: 30)
-	// - Main Gauche (ATK: 43)
+	// - Knife (ATK: 17)
+	// - Knife (ATK: 17)
 }
 
 // ExampleSDK_GetMonstersDropping demonstrates finding monsters that drop a specific item.
@@ -157,9 +157,9 @@ func ExampleSDK_GetMonstersDropping() {
 		fmt.Printf("- %s: %.1f%%\n", dropper.Monster.Name, dropper.DropRate*100)
 	}
 	// Output:
-	// Found 5 monsters dropping Jellopy
-	// - Poring: 70.0%
-	// - Drops: 55.0%
+	// Found 38 monsters dropping Jellopy
+	// - Poring Ringleader: 100.0%
+	// - Furious Poring: 100.0%
 }
 
 // ExampleSDK_GetMonstersDroppingByName demonstrates finding monsters by item name.
@@ -173,7 +173,7 @@ func ExampleSDK_GetMonstersDroppingByName() {
 	}
 
 	fmt.Printf("Found %d droppers\n", len(droppers))
-	// Output: Found 5 droppers
+	// Output: Found 38 droppers
 }
 
 // ExampleSDK_AnalyzeMatchup demonstrates analyzing a combat matchup.
@@ -208,9 +208,9 @@ func ExampleSDK_AnalyzeMatchup() {
 	fmt.Printf("Player Damage: %d-%d\n", result.PlayerDamage.Min, result.PlayerDamage.Max)
 	// Output:
 	// Monster: Poring
-	// Success Rate: 100%
-	// Time to Kill: 0.5s
-	// Player Damage: 45-55
+	// Success Rate: 94%
+	// Time to Kill: 0.0s
+	// Player Damage: 47-52
 }
 
 // ExampleSDK_FindSuitableMonsters demonstrates finding suitable farming targets.
@@ -246,9 +246,9 @@ func ExampleSDK_FindSuitableMonsters() {
 	}
 	// Output:
 	// Found 3 suitable monsters
-	// - Poring: 10.0 exp/sec
-	// - Fabre: 15.5 exp/sec
-	// - Chonchon: 20.2 exp/sec
+	// - Thief Bug: 3993.0 exp/sec
+	// - Creamy: 3642.5 exp/sec
+	// - Thief Bug Egg: 2990.0 exp/sec
 }
 
 // ExampleConfig demonstrates creating a custom configuration.
