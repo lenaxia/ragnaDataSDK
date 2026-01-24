@@ -67,17 +67,17 @@ func (a *DamageAssertion) RangeEquals(actual mocks.DamageRange, expectedMin, exp
 }
 
 // AverageWithinTolerance asserts average damage is within tolerance
-func (a *DamageAssertion) AverageWithinTolerance(actual mocks.DamageRange, expectedAvg float64, tolerancePercent float64, msgAndArgs ...interface{}) bool {
+func (a *DamageAssertion) AverageWithinTolerance(actual mocks.DamageRange, expectedAvg, tolerancePercent float64, msgAndArgs ...interface{}) bool {
 	tolerance := expectedAvg * (tolerancePercent / 100.0)
-	min := expectedAvg - tolerance
-	max := expectedAvg + tolerance
+	minVal := expectedAvg - tolerance
+	maxVal := expectedAvg + tolerance
 
-	if actual.Average >= min && actual.Average <= max {
+	if actual.Average >= minVal && actual.Average <= maxVal {
 		return true
 	}
 
 	msg := fmt.Sprintf("Average damage %.2f not within %.1f%% of expected %.2f (range: [%.2f, %.2f])",
-		actual.Average, tolerancePercent, expectedAvg, min, max)
+		actual.Average, tolerancePercent, expectedAvg, minVal, maxVal)
 	if len(msgAndArgs) > 0 {
 		msg = fmt.Sprintf(msgAndArgs[0].(string), msgAndArgs[1:]...) + ": " + msg
 	}
@@ -110,12 +110,12 @@ func (a *StatAssertion) Equals(actual, expected int, statName string, msgAndArgs
 }
 
 // WithinRange asserts a stat is within expected range
-func (a *StatAssertion) WithinRange(actual, min, max int, statName string, msgAndArgs ...interface{}) bool {
-	if actual >= min && actual <= max {
+func (a *StatAssertion) WithinRange(actual, minVal, maxVal int, statName string, msgAndArgs ...interface{}) bool {
+	if actual >= minVal && actual <= maxVal {
 		return true
 	}
 
-	msg := fmt.Sprintf("%s: %d not in expected range [%d, %d]", statName, actual, min, max)
+	msg := fmt.Sprintf("%s: %d not in expected range [%d, %d]", statName, actual, minVal, maxVal)
 	if len(msgAndArgs) > 0 {
 		msg = fmt.Sprintf(msgAndArgs[0].(string), msgAndArgs[1:]...) + ": " + msg
 	}
@@ -162,13 +162,13 @@ func NewRateAssertion(t *testing.T) *RateAssertion {
 }
 
 // InRange asserts rate is within expected range (0.0 to 1.0)
-func (a *RateAssertion) InRange(actual, min, max float64, rateName string, msgAndArgs ...interface{}) bool {
-	if actual >= min && actual <= max {
+func (a *RateAssertion) InRange(actual, minVal, maxVal float64, rateName string, msgAndArgs ...interface{}) bool {
+	if actual >= minVal && actual <= maxVal {
 		return true
 	}
 
 	msg := fmt.Sprintf("%s rate %.4f not in expected range [%.4f, %.4f] (%.1f%% to %.1f%%)",
-		rateName, actual, min, max, min*100, max*100)
+		rateName, actual, minVal, maxVal, minVal*100, maxVal*100)
 	if len(msgAndArgs) > 0 {
 		msg = fmt.Sprintf(msgAndArgs[0].(string), msgAndArgs[1:]...) + ": " + msg
 	}
@@ -261,13 +261,13 @@ func (a *MatchupAssertion) Unfavorable(result *mocks.MatchupResult, msgAndArgs .
 }
 
 // SuccessRateInRange asserts success rate is within expected range
-func (a *MatchupAssertion) SuccessRateInRange(result *mocks.MatchupResult, min, max float64, msgAndArgs ...interface{}) bool {
-	if result.SuccessRate >= min && result.SuccessRate <= max {
+func (a *MatchupAssertion) SuccessRateInRange(result *mocks.MatchupResult, minVal, maxVal float64, msgAndArgs ...interface{}) bool {
+	if result.SuccessRate >= minVal && result.SuccessRate <= maxVal {
 		return true
 	}
 
 	msg := fmt.Sprintf("Success rate %.2f%% not in expected range [%.2f%%, %.2f%%]",
-		result.SuccessRate*100, min*100, max*100)
+		result.SuccessRate*100, minVal*100, maxVal*100)
 	if len(msgAndArgs) > 0 {
 		msg = fmt.Sprintf(msgAndArgs[0].(string), msgAndArgs[1:]...) + ": " + msg
 	}

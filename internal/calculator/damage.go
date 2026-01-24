@@ -78,24 +78,24 @@ func (c *Calculator) applyAllModifiers(baseDamage *formulas.DamageRange, playerS
 	totalMod := elementMod * sizeMod * raceMod
 
 	// Apply to damage range
-	min := int(math.Round(float64(baseDamage.Min) * totalMod))
-	max := int(math.Round(float64(baseDamage.Max) * totalMod))
+	minDmg := int(math.Round(float64(baseDamage.Min) * totalMod))
+	maxDmg := int(math.Round(float64(baseDamage.Max) * totalMod))
 	avg := baseDamage.Average * totalMod
 
 	// Ensure minimum damage of 1
-	if min < 1 {
-		min = 1
+	if minDmg < 1 {
+		minDmg = 1
 	}
-	if max < 1 {
-		max = 1
+	if maxDmg < 1 {
+		maxDmg = 1
 	}
 	if avg < 1.0 {
 		avg = 1.0
 	}
 
 	return &formulas.DamageRange{
-		Min:     min,
-		Max:     max,
+		Min:     minDmg,
+		Max:     maxDmg,
 		Average: avg,
 	}
 }
