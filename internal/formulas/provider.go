@@ -55,7 +55,9 @@ type FormulaProvider interface {
 	GetSizeModifier(weaponType string, targetSize string) float64
 
 	// GetRaceModifier returns damage multiplier for race matchup
-	GetRaceModifier(attackerRace string, defenderRace string) float64
+	// raceBonuses: Map of race to bonus percentage (e.g., {"DemiHuman": 0.20} for +20%)
+	// defenderRace: The race of the target being attacked
+	GetRaceModifier(raceBonuses map[string]float64, defenderRace string) float64
 
 	// --- Combat Rates ---
 

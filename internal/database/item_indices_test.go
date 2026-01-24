@@ -70,7 +70,9 @@ func TestBuildItemIndices_DuplicateID(t *testing.T) {
 
 	err := db.buildItemIndices()
 	assert.Error(t, err, "Should detect duplicate item ID")
-	assert.Contains(t, err.Error(), "duplicate item ID 1201")
+	assert.Contains(t, err.Error(), "BuildIndices error")
+	assert.Contains(t, err.Error(), "Item ID 1201")
+	assert.Contains(t, err.Error(), "duplicate ID")
 	assert.Contains(t, err.Error(), "Knife")
 	assert.Contains(t, err.Error(), "Knife 2")
 }

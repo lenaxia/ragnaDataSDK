@@ -20,7 +20,8 @@ func main() {
 	}
 	defer sdk.Close()
 
-	fmt.Println("=== Ragnarok Online SDK Example Usage ===\n")
+	fmt.Println("=== Ragnarok Online SDK Example Usage ===")
+	fmt.Println()
 
 	// Example 1: Get Monster by ID
 	fmt.Println("1. Get Monster by ID (Poring - 1002)")

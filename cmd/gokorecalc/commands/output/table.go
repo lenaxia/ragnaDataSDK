@@ -120,13 +120,13 @@ func (f *TableFormatter) FormatMatchup(result *ragnarokSDK.MatchupResult, w io.W
 	fmt.Fprintln(w)
 
 	headerColor.Fprintln(w, "Player Damage:")
-	fmt.Fprintf(w, "  Damage Range: %d-%d (avg: %d)\n",
+	fmt.Fprintf(w, "  Damage Range: %d-%d (avg: %.0f)\n",
 		result.PlayerDamage.Min, result.PlayerDamage.Max, result.PlayerDamage.Average)
 	fmt.Fprintf(w, "  Hits to Kill: %d (expected: %.1f)\n", result.HitsToKill, result.ActualHits)
 	fmt.Fprintln(w)
 
 	headerColor.Fprintln(w, "Monster Damage:")
-	fmt.Fprintf(w, "  Damage Range: %d-%d (avg: %d)\n",
+	fmt.Fprintf(w, "  Damage Range: %d-%d (avg: %.0f)\n",
 		result.MonsterDamage.Min, result.MonsterDamage.Max, result.MonsterDamage.Average)
 	fmt.Fprintln(w)
 

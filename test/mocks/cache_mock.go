@@ -103,9 +103,15 @@ func (c *MockCache) Set(key string, value interface{}, ttl time.Duration) error 
 		c.evictLRU()
 	}
 
+	// Calculate expiration time (0 TTL means no expiration)
+	expiresAt := time.Now().Add(24 * 365 * 100 * time.Hour) // Far future default
+	if ttl > 0 {
+		expiresAt = time.Now().Add(ttl)
+	}
+
 	c.data[key] = &CacheEntry{
 		Value:      value,
-		ExpiresAt:  time.Now().Add(ttl),
+		ExpiresAt:  expiresAt,
 		AccessedAt: time.Now(),
 		HitCount:   0,
 	}

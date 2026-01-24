@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 )
@@ -40,7 +41,7 @@ func LoadItems(dbPath string, mode string) ([]Item, error) {
 		// Check if file exists
 		if _, err := os.Stat(filePath); os.IsNotExist(err) {
 			if fileInfo.required {
-				return nil, fmt.Errorf("required item file not found: %s", filePath)
+				return nil, NewLoadError(filePath, fmt.Errorf("required file not found"))
 			}
 			// Optional file missing - skip silently
 			continue
@@ -49,21 +50,25 @@ func LoadItems(dbPath string, mode string) ([]Item, error) {
 		// Load this file
 		items, err := loadItemFile(filePath)
 		if err != nil {
-			return nil, fmt.Errorf("failed to load %s: %w", fileInfo.name, err)
+			return nil, err
 		}
 
 		allItems = append(allItems, items...)
 	}
 
 	if len(allItems) == 0 {
-		return nil, fmt.Errorf("no items loaded from %s/%s", dbPath, mode)
+		return nil, &DatabaseError{
+			Op:      "Load",
+			File:    filepath.Join(dbPath, mode),
+			Message: "no items loaded",
+		}
 	}
 
 	// Validate all items and apply defaults
 	for i := range allItems {
 		if err := validateItem(&allItems[i]); err != nil {
-			return nil, fmt.Errorf("invalid item at index %d (ID: %d, Name: %s): %w",
-				i, allItems[i].ID, allItems[i].Name, err)
+			entity := fmt.Sprintf("Item ID %d '%s'", allItems[i].ID, allItems[i].Name)
+			return nil, NewValidationError("item database", entity, err.Error())
 		}
 
 		applyItemDefaults(&allItems[i])
@@ -76,17 +81,21 @@ func LoadItems(dbPath string, mode string) ([]Item, error) {
 func loadItemFile(filePath string) ([]Item, error) {
 	data, err := os.ReadFile(filePath)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read file: %w", err)
+		return nil, NewLoadError(filePath, err)
 	}
 
 	var db YAMLItemDB
 	if err := yaml.Unmarshal(data, &db); err != nil {
-		return nil, fmt.Errorf("failed to parse YAML: %w", err)
+		return nil, NewParseError(filePath, err)
 	}
 
 	// Verify header (if present)
 	if db.Header.Type != "" && db.Header.Type != "ITEM_DB" {
-		return nil, fmt.Errorf("invalid database type: expected ITEM_DB, got %s", db.Header.Type)
+		return nil, &DatabaseError{
+			Op:      "Parse",
+			File:    filePath,
+			Message: fmt.Sprintf("invalid database type: expected ITEM_DB, got %s", db.Header.Type),
+		}
 	}
 
 	return db.Body, nil
@@ -112,24 +121,21 @@ func validateItem(item *Item) error {
 
 	// Validate Type enum
 	validTypes := map[string]bool{
-		"Weapon":       true,
-		"Armor":        true,
-		"Healing":      true,
-		"Usable":       true,
-		"Card":         true,
-		"Etc":          true,
-		"Ammo":         true,
-		"DelayConsume": true,
-		"Cash":         true,
-		"Petegg":       true, // Pet eggs (lowercase)
-		"PetEgg":       true, // Pet eggs (PascalCase)
-		"Petarmor":     true, // Pet armor (lowercase)
-		"PetArmor":     true, // Pet armor (PascalCase)
-		"ShadowGear":   true, // Shadow equipment (PascalCase)
-		"Shadowgear":   true, // Shadow equipment (lowercase)
+		"weapon":       true,
+		"armor":        true,
+		"healing":      true,
+		"usable":       true,
+		"card":         true,
+		"etc":          true,
+		"ammo":         true,
+		"delayconsume": true,
+		"cash":         true,
+		"petegg":       true,
+		"petarmor":     true,
+		"shadowgear":   true,
 	}
-	if !validTypes[item.Type] {
-		return fmt.Errorf("invalid Type: %s (valid: Weapon, Armor, Healing, Usable, Card, Etc, Ammo, DelayConsume, Cash)", item.Type)
+	if !validTypes[strings.ToLower(item.Type)] {
+		return fmt.Errorf("invalid Type '%s' (valid: Weapon, Armor, Healing, Usable, Card, Etc, Ammo, DelayConsume, Cash)", item.Type)
 	}
 
 	// Validate numeric ranges
@@ -167,7 +173,7 @@ func validateItem(item *Item) error {
 	if item.Gender != "" {
 		validGenders := map[string]bool{"Male": true, "Female": true, "Both": true}
 		if !validGenders[item.Gender] {
-			return fmt.Errorf("invalid Gender: %s (valid: Male, Female, Both)", item.Gender)
+			return fmt.Errorf("invalid Gender '%s' (valid: Male, Female, Both)", item.Gender)
 		}
 	}
 

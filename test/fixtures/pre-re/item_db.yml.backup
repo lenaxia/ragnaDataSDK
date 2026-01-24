@@ -1,0 +1,33 @@
+Header:
+  Type: ITEM_DB
+  Version: 5
+
+Body:
+  - Id: 909
+    AegisName: Jellopy
+    Name: Jellopy
+    Type: Etc
+    Buy: 6
+    Sell: 3
+    Weight: 1
+  - Id: 512
+    AegisName: Apple
+    Name: Apple
+    Type: Healing
+    Buy: 15
+    Sell: 7
+    Weight: 2
+  - Id: 4001
+    AegisName: Poring_Card
+    Name: Poring Card
+    Type: Card
+    Buy: 20
+    Sell: 10
+    Weight: 1
+  - Id: 904
+    AegisName: Scorpion's_Tail
+    Name: Scorpion's Tail
+    Type: Etc
+    Buy: 124
+    Sell: 62
+    Weight: 1

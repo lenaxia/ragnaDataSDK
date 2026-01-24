@@ -169,14 +169,25 @@ type CompleteScenarioTest struct {
 
 // LoadValidationFormulas loads the validation formulas fixture
 func LoadValidationFormulas() (*ValidationFormulas, error) {
-	path := filepath.Join("test", "fixtures", "validation", "iro_formulas.json")
-
-	var formulas ValidationFormulas
-	if err := LoadJSONFixture(path, &formulas); err != nil {
-		return nil, err
+	// Try multiple possible paths to handle different working directories
+	possiblePaths := []string{
+		filepath.Join("test", "fixtures", "validation", "iro_formulas.json"),
+		filepath.Join("fixtures", "validation", "iro_formulas.json"),
+		filepath.Join("..", "test", "fixtures", "validation", "iro_formulas.json"),
 	}
 
-	return &formulas, nil
+	var formulas ValidationFormulas
+	var lastErr error
+
+	for _, path := range possiblePaths {
+		if err := LoadJSONFixture(path, &formulas); err == nil {
+			return &formulas, nil
+		} else {
+			lastErr = err
+		}
+	}
+
+	return nil, fmt.Errorf("could not find validation formulas in any of the expected locations: %w", lastErr)
 }
 
 // LoadMockDatabase loads test data into a mock database

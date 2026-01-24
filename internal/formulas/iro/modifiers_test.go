@@ -921,3 +921,296 @@ func TestGetSizeModifier_ConsistentBehavior(t *testing.T) {
 		}
 	})
 }
+
+// ============================================================================
+// Epic 2: Race Modifier Tests (US-2.9)
+// ============================================================================
+
+func TestGetRaceModifier_NoBonuses(t *testing.T) {
+	provider := iro.NewProvider()
+
+	races := []string{
+		"Formless", "Undead", "Brute", "Plant", "Insect",
+		"Fish", "Demon", "DemiHuman", "Angel", "Dragon",
+	}
+
+	for _, race := range races {
+		t.Run("No bonuses vs "+race, func(t *testing.T) {
+			modifier := provider.GetRaceModifier(nil, race)
+			assert.Equal(t, 1.0, modifier,
+				"No bonuses should return 1.0 (neutral)")
+		})
+
+		t.Run("Empty map vs "+race, func(t *testing.T) {
+			modifier := provider.GetRaceModifier(map[string]float64{}, race)
+			assert.Equal(t, 1.0, modifier,
+				"Empty bonuses map should return 1.0 (neutral)")
+		})
+	}
+}
+
+func TestGetRaceModifier_SingleBonus(t *testing.T) {
+	provider := iro.NewProvider()
+
+	tests := []struct {
+		name         string
+		raceBonuses  map[string]float64
+		defenderRace string
+		expected     float64
+		description  string
+	}{
+		{
+			name:         "+20% vs DemiHuman",
+			raceBonuses:  map[string]float64{"DemiHuman": 0.20},
+			defenderRace: "DemiHuman",
+			expected:     1.20,
+			description:  "20% bonus card/skill vs DemiHuman",
+		},
+		{
+			name:         "+25% vs Brute",
+			raceBonuses:  map[string]float64{"Brute": 0.25},
+			defenderRace: "Brute",
+			expected:     1.25,
+			description:  "25% bonus from Beast Bane skill",
+		},
+		{
+			name:         "+15% vs Undead",
+			raceBonuses:  map[string]float64{"Undead": 0.15},
+			defenderRace: "Undead",
+			expected:     1.15,
+			description:  "15% bonus card vs Undead",
+		},
+		{
+			name:         "+30% vs Demon",
+			raceBonuses:  map[string]float64{"Demon": 0.30},
+			defenderRace: "Demon",
+			expected:     1.30,
+			description:  "30% bonus vs Demon",
+		},
+		{
+			name:         "+10% vs Formless",
+			raceBonuses:  map[string]float64{"Formless": 0.10},
+			defenderRace: "Formless",
+			expected:     1.10,
+			description:  "10% bonus vs Formless",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			modifier := provider.GetRaceModifier(tt.raceBonuses, tt.defenderRace)
+			assert.InDelta(t, tt.expected, modifier, 0.001,
+				"Race modifier mismatch: %s", tt.description)
+		})
+	}
+}
+
+func TestGetRaceModifier_WrongRace(t *testing.T) {
+	provider := iro.NewProvider()
+
+	t.Run("Bonus vs DemiHuman, attacking Brute", func(t *testing.T) {
+		raceBonuses := map[string]float64{"DemiHuman": 0.20}
+		modifier := provider.GetRaceModifier(raceBonuses, "Brute")
+		assert.Equal(t, 1.0, modifier,
+			"Race bonus should not apply to wrong race")
+	})
+
+	t.Run("Bonus vs Undead, attacking Plant", func(t *testing.T) {
+		raceBonuses := map[string]float64{"Undead": 0.25}
+		modifier := provider.GetRaceModifier(raceBonuses, "Plant")
+		assert.Equal(t, 1.0, modifier,
+			"Race bonus should not apply to wrong race")
+	})
+}
+
+func TestGetRaceModifier_MultipleBonuses(t *testing.T) {
+	provider := iro.NewProvider()
+
+	t.Run("Multiple bonuses, attacking DemiHuman", func(t *testing.T) {
+		raceBonuses := map[string]float64{
+			"DemiHuman": 0.20,
+			"Brute":     0.15,
+			"Undead":    0.10,
+		}
+		modifier := provider.GetRaceModifier(raceBonuses, "DemiHuman")
+		assert.InDelta(t, 1.20, modifier, 0.001,
+			"Should apply only DemiHuman bonus")
+	})
+
+	t.Run("Multiple bonuses, attacking Brute", func(t *testing.T) {
+		raceBonuses := map[string]float64{
+			"DemiHuman": 0.20,
+			"Brute":     0.15,
+			"Undead":    0.10,
+		}
+		modifier := provider.GetRaceModifier(raceBonuses, "Brute")
+		assert.InDelta(t, 1.15, modifier, 0.001,
+			"Should apply only Brute bonus")
+	})
+
+	t.Run("Multiple bonuses, attacking Dragon (no bonus)", func(t *testing.T) {
+		raceBonuses := map[string]float64{
+			"DemiHuman": 0.20,
+			"Brute":     0.15,
+			"Undead":    0.10,
+		}
+		modifier := provider.GetRaceModifier(raceBonuses, "Dragon")
+		assert.Equal(t, 1.0, modifier,
+			"Should return 1.0 when no bonus applies")
+	})
+}
+
+func TestGetRaceModifier_NegativeBonuses(t *testing.T) {
+	provider := iro.NewProvider()
+
+	tests := []struct {
+		name         string
+		raceBonuses  map[string]float64
+		defenderRace string
+		expected     float64
+		description  string
+	}{
+		{
+			name:         "-10% vs Undead",
+			raceBonuses:  map[string]float64{"Undead": -0.10},
+			defenderRace: "Undead",
+			expected:     0.90,
+			description:  "10% damage reduction vs Undead",
+		},
+		{
+			name:         "-20% vs Demon",
+			raceBonuses:  map[string]float64{"Demon": -0.20},
+			defenderRace: "Demon",
+			expected:     0.80,
+			description:  "20% damage reduction vs Demon",
+		},
+		{
+			name:         "-50% vs Angel",
+			raceBonuses:  map[string]float64{"Angel": -0.50},
+			defenderRace: "Angel",
+			expected:     0.50,
+			description:  "50% damage reduction vs Angel",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			modifier := provider.GetRaceModifier(tt.raceBonuses, tt.defenderRace)
+			assert.InDelta(t, tt.expected, modifier, 0.001,
+				"Negative race modifier mismatch: %s", tt.description)
+		})
+	}
+}
+
+func TestGetRaceModifier_LargeBonuses(t *testing.T) {
+	provider := iro.NewProvider()
+
+	t.Run("+100% vs Brute (double damage)", func(t *testing.T) {
+		raceBonuses := map[string]float64{"Brute": 1.0}
+		modifier := provider.GetRaceModifier(raceBonuses, "Brute")
+		assert.InDelta(t, 2.0, modifier, 0.001,
+			"100% bonus should double damage")
+	})
+
+	t.Run("+150% vs DemiHuman", func(t *testing.T) {
+		raceBonuses := map[string]float64{"DemiHuman": 1.5}
+		modifier := provider.GetRaceModifier(raceBonuses, "DemiHuman")
+		assert.InDelta(t, 2.5, modifier, 0.001,
+			"150% bonus should result in 2.5x damage")
+	})
+}
+
+func TestGetRaceModifier_EdgeCases(t *testing.T) {
+	provider := iro.NewProvider()
+
+	t.Run("Unknown race (should return 1.0)", func(t *testing.T) {
+		raceBonuses := map[string]float64{"DemiHuman": 0.20}
+		modifier := provider.GetRaceModifier(raceBonuses, "UnknownRace")
+		assert.Equal(t, 1.0, modifier,
+			"Unknown race should return 1.0")
+	})
+
+	t.Run("Empty race string (should return 1.0)", func(t *testing.T) {
+		raceBonuses := map[string]float64{"DemiHuman": 0.20}
+		modifier := provider.GetRaceModifier(raceBonuses, "")
+		assert.Equal(t, 1.0, modifier,
+			"Empty race string should return 1.0")
+	})
+
+	t.Run("Zero bonus", func(t *testing.T) {
+		raceBonuses := map[string]float64{"DemiHuman": 0.0}
+		modifier := provider.GetRaceModifier(raceBonuses, "DemiHuman")
+		assert.Equal(t, 1.0, modifier,
+			"Zero bonus should return 1.0")
+	})
+
+	t.Run("Case sensitivity", func(t *testing.T) {
+		raceBonuses := map[string]float64{"DemiHuman": 0.20}
+
+		modifier1 := provider.GetRaceModifier(raceBonuses, "DemiHuman")
+		modifier2 := provider.GetRaceModifier(raceBonuses, "demihuman")
+		modifier3 := provider.GetRaceModifier(raceBonuses, "DEMIHUMAN")
+
+		assert.Equal(t, 1.20, modifier1, "Proper case should match")
+		assert.Equal(t, 1.0, modifier2, "Lowercase should not match")
+		assert.Equal(t, 1.0, modifier3, "Uppercase should not match")
+	})
+}
+
+func TestGetRaceModifier_AllRaces(t *testing.T) {
+	provider := iro.NewProvider()
+
+	races := []string{
+		"Formless", "Undead", "Brute", "Plant", "Insect",
+		"Fish", "Demon", "DemiHuman", "Angel", "Dragon",
+	}
+
+	for _, race := range races {
+		t.Run("20% bonus vs "+race, func(t *testing.T) {
+			raceBonuses := map[string]float64{race: 0.20}
+			modifier := provider.GetRaceModifier(raceBonuses, race)
+			assert.InDelta(t, 1.20, modifier, 0.001,
+				"20% bonus vs %s should return 1.20", race)
+		})
+	}
+}
+
+func TestGetRaceModifier_RealisticScenarios(t *testing.T) {
+	provider := iro.NewProvider()
+
+	t.Run("Swordsman with Beast Bane vs Brute", func(t *testing.T) {
+		raceBonuses := map[string]float64{
+			"Brute": 0.04 * 10,
+		}
+		modifier := provider.GetRaceModifier(raceBonuses, "Brute")
+		assert.InDelta(t, 1.40, modifier, 0.001,
+			"Beast Bane Lv10 (40% bonus) vs Brute")
+	})
+
+	t.Run("Hunter with multiple race cards", func(t *testing.T) {
+		raceBonuses := map[string]float64{
+			"Brute": 0.20 + 0.15,
+		}
+		modifier := provider.GetRaceModifier(raceBonuses, "Brute")
+		assert.InDelta(t, 1.35, modifier, 0.001,
+			"Multiple cards stacking (20% + 15% = 35%)")
+	})
+
+	t.Run("Assassin vs DemiHuman with multiple bonuses", func(t *testing.T) {
+		raceBonuses := map[string]float64{
+			"DemiHuman": 0.20 + 0.10 + 0.05,
+		}
+		modifier := provider.GetRaceModifier(raceBonuses, "DemiHuman")
+		assert.InDelta(t, 1.35, modifier, 0.001,
+			"Multiple DemiHuman bonuses (weapon + armor + accessory)")
+	})
+
+	t.Run("Priest with Holy weapon vs Undead", func(t *testing.T) {
+		raceBonuses := map[string]float64{
+			"Undead": 0.25,
+		}
+		modifier := provider.GetRaceModifier(raceBonuses, "Undead")
+		assert.InDelta(t, 1.25, modifier, 0.001,
+			"Anti-Undead equipment bonus")
+	})
+}

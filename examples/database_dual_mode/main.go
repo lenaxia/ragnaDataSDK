@@ -14,7 +14,8 @@ import (
 // allowing runtime selection between Renewal (RE) and Pre-Renewal (Pre-RE) data.
 
 func main() {
-	fmt.Println("=== Database Dual-Mode Example ===\n")
+	fmt.Println("=== Database Dual-Mode Example ===")
+	fmt.Println()
 
 	// Load both RE and Pre-RE databases at once
 	// Note: This requires both re/ and pre-re/ subdirectories in your rAthena db path

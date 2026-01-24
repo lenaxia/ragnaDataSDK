@@ -21,18 +21,18 @@ type YAMLMonsterDB struct {
 func LoadMonsters(filepath string) ([]Monster, error) {
 	data, err := os.ReadFile(filepath)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read monster database: %w", err)
+		return nil, NewLoadError(filepath, err)
 	}
 
 	var db YAMLMonsterDB
 	if err := yaml.Unmarshal(data, &db); err != nil {
-		return nil, fmt.Errorf("failed to parse monster database: %w", err)
+		return nil, NewParseError(filepath, err)
 	}
 
-	for i, monster := range db.Body {
+	for _, monster := range db.Body {
 		if err := validateMonster(&monster); err != nil {
-			return nil, fmt.Errorf("invalid monster at index %d (ID: %d, Name: %s): %w",
-				i, monster.ID, monster.Name, err)
+			entity := fmt.Sprintf("Monster ID %d '%s'", monster.ID, monster.Name)
+			return nil, NewValidationError(filepath, entity, err.Error())
 		}
 	}
 
@@ -42,10 +42,10 @@ func LoadMonsters(filepath string) ([]Monster, error) {
 // validateMonster checks if a monster has valid required fields and data values
 func validateMonster(m *Monster) error {
 	if m.ID == 0 {
-		return fmt.Errorf("missing ID")
+		return fmt.Errorf("ID is required")
 	}
 	if m.Name == "" {
-		return fmt.Errorf("missing Name")
+		return fmt.Errorf("Name is required")
 	}
 
 	validElements := map[string]bool{
@@ -54,20 +54,20 @@ func validateMonster(m *Monster) error {
 		"Ghost": true, "Undead": true,
 	}
 	if m.Element != "" && !validElements[m.Element] {
-		return fmt.Errorf("invalid Element: %s", m.Element)
+		return fmt.Errorf("invalid Element '%s' (valid: Neutral, Water, Earth, Fire, Wind, Poison, Holy, Dark, Ghost, Undead)", m.Element)
 	}
 
 	validSizes := map[string]bool{"Small": true, "Medium": true, "Large": true}
 	if m.Size != "" && !validSizes[m.Size] {
-		return fmt.Errorf("invalid Size: %s", m.Size)
+		return fmt.Errorf("invalid Size '%s' (valid: Small, Medium, Large)", m.Size)
 	}
 
 	if m.Level < 0 {
-		return fmt.Errorf("Level cannot be negative: %d", m.Level)
+		return fmt.Errorf("Level cannot be negative, got %d", m.Level)
 	}
 
 	if m.HP < 0 {
-		return fmt.Errorf("HP cannot be negative: %d", m.HP)
+		return fmt.Errorf("HP cannot be negative, got %d", m.HP)
 	}
 
 	return nil

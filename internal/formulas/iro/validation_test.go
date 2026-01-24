@@ -413,52 +413,58 @@ func TestValidation_PhysicalDamage(t *testing.T) {
 		source         string
 	}{
 		{
-			name:           "Low Level Attack - No Modifiers",
-			baseATK:        20,
-			equipATK:       10,
-			targetDEF:      10,
-			elementMod:     1.0,
-			sizeMod:        1.0,
-			otherMods:      []float64{},
-			expectedMinDmg: 19, // (30 - 10) × 1.0 × 0.95 = 19
-			expectedMaxDmg: 21, // (30 - 10) × 1.0 × 1.05 = 21
-			source:         "iROwiki - Basic Damage",
+			name:       "Low Level Attack - No Modifiers",
+			baseATK:    20,
+			equipATK:   10,
+			targetDEF:  10,
+			elementMod: 1.0,
+			sizeMod:    1.0,
+			otherMods:  []float64{},
+			// Renewal: 30 × (4000 + 30) / (4000 + 10 × 10) = 30 × 4030 / 4100 ≈ 29.51
+			expectedMinDmg: 28, // 29.51 × 0.95 = 28.03 → 28
+			expectedMaxDmg: 30, // 29.51 × 1.05 = 30.99 → 30
+			source:         "iROwiki - Basic Damage (Renewal)",
 		},
 		{
-			name:           "Mid Level Attack - Element Advantage",
-			baseATK:        100,
-			equipATK:       50,
-			targetDEF:      30,
-			elementMod:     2.0, // Water vs Fire
-			sizeMod:        1.0,
-			otherMods:      []float64{},
-			expectedMinDmg: 228, // (150 - 30) × 2.0 × 0.95 = 228
-			expectedMaxDmg: 252, // (150 - 30) × 2.0 × 1.05 = 252
-			source:         "iROwiki - Element Advantage",
+			name:       "Mid Level Attack - Element Advantage",
+			baseATK:    100,
+			equipATK:   50,
+			targetDEF:  30,
+			elementMod: 2.0, // Water vs Fire
+			sizeMod:    1.0,
+			otherMods:  []float64{},
+			// Renewal: 150 × (4000 + 150) / (4000 + 30 × 10) = 150 × 4150 / 4300 ≈ 144.77
+			// With 2.0x element: 274.66 to 303.82
+			expectedMinDmg: 274, // 144.77 × 2.0 × 0.95 = 275.06 → 274
+			expectedMaxDmg: 303, // 144.77 × 2.0 × 1.05 = 303.82 → 303
+			source:         "iROwiki - Element Advantage (Renewal)",
 		},
 		{
-			name:           "High Level Attack - Size Penalty",
-			baseATK:        200,
-			equipATK:       100,
-			targetDEF:      50,
-			elementMod:     1.0,
-			sizeMod:        0.75, // Sword vs Small/Large
-			otherMods:      []float64{},
-			expectedMinDmg: 178, // (300 - 50) × 0.75 × 0.95 = 178
-			expectedMaxDmg: 196, // (300 - 50) × 0.75 × 1.05 = 196
-			source:         "iROwiki - Size Modifier",
+			name:       "High Level Attack - Size Penalty",
+			baseATK:    200,
+			equipATK:   100,
+			targetDEF:  50,
+			elementMod: 1.0,
+			sizeMod:    0.75, // Sword vs Small/Large
+			otherMods:  []float64{},
+			// Renewal: 300 × (4000 + 300) / (4000 + 50 × 10) = 300 × 4300 / 4500 ≈ 286.67
+			// With 0.75x size: 204.46 to 225.93
+			expectedMinDmg: 204, // 286.67 × 0.75 × 0.95 = 204.46 → 204
+			expectedMaxDmg: 225, // 286.67 × 0.75 × 1.05 = 225.93 → 225
+			source:         "iROwiki - Size Modifier (Renewal)",
 		},
 		{
-			name:           "Tank Target - High DEF",
-			baseATK:        150,
-			equipATK:       80,
-			targetDEF:      150,
-			elementMod:     1.0,
-			sizeMod:        1.0,
-			otherMods:      []float64{},
-			expectedMinDmg: 76, // (230 - 150) × 1.0 × 0.95 = 76
-			expectedMaxDmg: 84, // (230 - 150) × 1.0 × 1.05 = 84
-			source:         "iROwiki - High DEF Target",
+			name:       "Tank Target - High DEF",
+			baseATK:    150,
+			equipATK:   80,
+			targetDEF:  150,
+			elementMod: 1.0,
+			sizeMod:    1.0,
+			otherMods:  []float64{},
+			// Renewal: 230 × (4000 + 230) / (4000 + 150 × 10) = 230 × 4230 / 5500 ≈ 176.87
+			expectedMinDmg: 168, // 176.87 × 0.95 = 168.03 → 168
+			expectedMaxDmg: 185, // 176.87 × 1.05 = 185.71 → 185
+			source:         "iROwiki - High DEF Target (Renewal)",
 		},
 	}
 

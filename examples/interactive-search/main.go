@@ -53,9 +53,10 @@ func main() {
 	}
 	defer sdk.Close()
 
-	fmt.Println(banner)
+	fmt.Print(banner)
 	fmt.Printf("Database loaded successfully! Mode: %s\n", *mode)
-	fmt.Printf("Loaded %d NPCs\n\n", sdk.GetNPCCount())
+	fmt.Printf("Loaded %d NPCs\n", sdk.GetNPCCount())
+	fmt.Println()
 
 	// Create readline instance with history
 	rl, err := readline.NewEx(&readline.Config{
@@ -608,11 +609,11 @@ func (t *SearchTool) analyzeMatchup(args []string) {
 	fmt.Printf("│ Success Rate:     %.1f%%\n", result.SuccessRate*100)
 	fmt.Printf("│ Time to Kill:     %.1f seconds\n", result.TimeToKill)
 	fmt.Printf("│\n")
-	fmt.Printf("│ Player Damage:    %.0f~%.0f (avg: %.0f)\n",
+	fmt.Printf("│ Player Damage:    %d~%d (avg: %.0f)\n",
 		result.PlayerDamage.Min, result.PlayerDamage.Max, result.PlayerDamage.Average)
 	fmt.Printf("│ Player Hit Rate:  %.1f%%\n", result.PlayerHitRate*100)
 	fmt.Printf("│\n")
-	fmt.Printf("│ Monster Damage:   %.0f~%.0f (avg: %.0f)\n",
+	fmt.Printf("│ Monster Damage:   %d~%d (avg: %.0f)\n",
 		result.MonsterDamage.Min, result.MonsterDamage.Max, result.MonsterDamage.Average)
 	fmt.Printf("│ Monster Hit Rate: %.1f%%\n", result.MonsterHitRate*100)
 	fmt.Printf("└%s\n", strings.Repeat("─", 77))

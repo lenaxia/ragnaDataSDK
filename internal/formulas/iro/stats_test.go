@@ -490,16 +490,55 @@ func TestCalculateFLEE_EdgeCases(t *testing.T) {
 	t.Run("Zero/negative level (clamp to 1)", func(t *testing.T) {
 		flee := provider.CalculateFLEE(0, 10, 10, 0)
 		assert.GreaterOrEqual(t, flee, 1, "FLEE should include level 1 minimum")
+
+		flee = provider.CalculateFLEE(-5, 10, 10, 0)
+		assert.GreaterOrEqual(t, flee, 1, "FLEE should include level 1 minimum")
 	})
 
 	t.Run("Zero/negative AGI (clamp to 1)", func(t *testing.T) {
 		flee := provider.CalculateFLEE(50, 0, 10, 0)
 		assert.GreaterOrEqual(t, flee, 50+1, "AGI should clamp to 1")
+
+		flee = provider.CalculateFLEE(50, -5, 10, 0)
+		assert.GreaterOrEqual(t, flee, 50+1, "AGI should clamp to 1")
+	})
+
+	t.Run("Negative LUK (clamp to 0)", func(t *testing.T) {
+		flee := provider.CalculateFLEE(50, 50, -10, 0)
+		expected := 50 + 50 + 0 + 0
+		assert.Equal(t, expected, flee, "Negative LUK should clamp to 0")
+	})
+
+	t.Run("Negative bonus (clamp to 0)", func(t *testing.T) {
+		flee := provider.CalculateFLEE(50, 50, 10, -20)
+		expected := 50 + 50 + (10 / 5) + 0
+		assert.Equal(t, expected, flee, "Negative bonus should clamp to 0")
+	})
+
+	t.Run("High LUK values", func(t *testing.T) {
+		// Test various high LUK values and their bonuses
+		tests := []struct {
+			luk           int
+			expectedBonus int
+		}{
+			{100, 20},  // 100/5 = 20
+			{150, 30},  // 150/5 = 30
+			{200, 40},  // 200/5 = 40
+			{500, 100}, // 500/5 = 100
+		}
+
+		for _, tt := range tests {
+			flee := provider.CalculateFLEE(50, 50, tt.luk, 0)
+			expected := 50 + 50 + tt.expectedBonus
+			assert.Equal(t, expected, flee,
+				"High LUK %d should give correct bonus", tt.luk)
+		}
 	})
 
 	t.Run("Maximum values (no overflow)", func(t *testing.T) {
 		flee := provider.CalculateFLEE(200, 999, 999, 100)
 		assert.Greater(t, flee, 0, "Should not overflow")
+		assert.Less(t, flee, 100000, "Result should be reasonable")
 	})
 }
 

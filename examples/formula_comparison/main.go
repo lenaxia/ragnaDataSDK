@@ -10,7 +10,8 @@ import (
 
 func main() {
 	fmt.Println("=== Ragnarok Online Formula Comparison ===")
-	fmt.Println("Comparing Renewal vs Classic (Pre-Renewal) formulas\n")
+	fmt.Println("Comparing Renewal vs Classic (Pre-Renewal) formulas")
+	fmt.Println()
 
 	// Create both providers to demonstrate direct formula differences
 	renewalProvider := iro.NewProvider()

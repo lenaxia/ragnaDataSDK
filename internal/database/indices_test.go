@@ -68,7 +68,9 @@ func TestBuildMonsterIndices_DuplicateID(t *testing.T) {
 
 	err := db.buildMonsterIndices()
 	assert.Error(t, err, "Should detect duplicate monster ID")
-	assert.Contains(t, err.Error(), "duplicate monster ID 1002")
+	assert.Contains(t, err.Error(), "BuildIndices error")
+	assert.Contains(t, err.Error(), "Monster ID 1002")
+	assert.Contains(t, err.Error(), "duplicate ID")
 	assert.Contains(t, err.Error(), "Poring")
 	assert.Contains(t, err.Error(), "Poring 2")
 }

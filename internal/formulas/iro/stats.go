@@ -3,18 +3,21 @@ package iro
 // CalculateDEF calculates Defense for iRO Renewal
 //
 // Defense in Renewal has two components:
-//   - Hard DEF (equipment): Percentage-based reduction (e.g., 50 DEF = 50% reduction)
-//   - Soft DEF (VIT stat): Flat reduction applied after percentage
+//   - Hard DEF (equipment): Applied via diminishing returns formula
+//   - Soft DEF (VIT stat): Flat reduction applied after Hard DEF
 //
 // Returns (hardDEF, softDEF):
-//   - hardDEF: From equipment (percentage reduction)
+//   - hardDEF: From equipment (used in diminishing returns formula)
 //   - softDEF: From VIT stat (flat reduction)
 //
 // Formula: SoftDEF = VIT + (VIT / 2)
 //
-// Damage reduction flow:
-//  1. FinalDamage = BaseDamage × (1 - HardDEF/100)
-//  2. FinalDamage = FinalDamage - SoftDEF
+// Damage reduction flow (see CalculatePhysicalDamage):
+//  1. BaseDamage = ATK × (4000 + ATK) / (4000 + HardDEF × 10)
+//  2. FinalDamage = BaseDamage - SoftDEF (if using full formula)
+//
+// NOTE: The current damage formula treats all DEF as Hard DEF for simplicity.
+// A full implementation would split DEF into Hard and Soft components.
 //
 // Parameters:
 //   - baseLevel: Character base level (unused, for future compatibility)
@@ -30,6 +33,7 @@ package iro
 //	VIT 100, Equipment 50 → (50, 150)
 //
 // Reference: https://irowiki.org/wiki/Defense#Renewal
+// Reference: https://ragnarok-online-encyclopedia.fandom.com/wiki/DEF
 func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (int, int) {
 	// Validate inputs
 	if vit < 1 {
@@ -53,18 +57,21 @@ func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (int, int) {
 // CalculateMDEF calculates Magic Defense for iRO Renewal
 //
 // MDEF works identically to DEF but for magical damage:
-//   - Hard MDEF (equipment): Percentage-based reduction
-//   - Soft MDEF (INT stat): Flat reduction applied after percentage
+//   - Hard MDEF (equipment): Applied via diminishing returns formula
+//   - Soft MDEF (INT stat): Flat reduction applied after Hard MDEF
 //
 // Returns (hardMDEF, softMDEF):
-//   - hardMDEF: From equipment (percentage reduction)
+//   - hardMDEF: From equipment (used in diminishing returns formula)
 //   - softMDEF: From INT stat (flat reduction)
 //
 // Formula: SoftMDEF = INT + (INT / 2)
 //
-// Damage reduction flow:
-//  1. FinalDamage = BaseMagicDamage × (1 - HardMDEF/100)
-//  2. FinalDamage = FinalDamage - SoftMDEF
+// Damage reduction flow (see CalculateMagicalDamage):
+//  1. BaseDamage = MATK × (4000 + MATK) / (4000 + HardMDEF × 10)
+//  2. FinalDamage = BaseDamage - SoftMDEF (if using full formula)
+//
+// NOTE: The current damage formula treats all MDEF as Hard MDEF for simplicity.
+// A full implementation would split MDEF into Hard and Soft components.
 //
 // Parameters:
 //   - baseLevel: Character base level (unused, for future compatibility)

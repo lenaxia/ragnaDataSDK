@@ -29,19 +29,22 @@ func (db *Database) buildMonsterIndices() error {
 
 		// Index by ID (primary key - must be unique)
 		if existing, exists := db.monstersByID[monster.ID]; exists {
-			return fmt.Errorf("duplicate monster ID %d: '%s' and '%s'",
-				monster.ID, existing.Name, monster.Name)
+			return NewDuplicateIDError("Monster", monster.ID, existing.Name, monster.Name)
 		}
 		db.monstersByID[monster.ID] = monster
 
-		// Index by AegisName (must be unique, case-sensitive)
+		// Index by AegisName (case-sensitive)
 		if existing, exists := db.monstersByAegisName[monster.AegisName]; exists {
-			return fmt.Errorf("duplicate AegisName '%s': '%s' (ID:%d) and '%s' (ID:%d)",
-				monster.AegisName, existing.Name, existing.ID, monster.Name, monster.ID)
+			return &DatabaseError{
+				Op:     "BuildIndices",
+				Entity: fmt.Sprintf("Monster AegisName '%s'", monster.AegisName),
+				Message: fmt.Sprintf("duplicate AegisName: '%s' (ID:%d) and '%s' (ID:%d)",
+					existing.Name, existing.ID, monster.Name, monster.ID),
+			}
 		}
 		db.monstersByAegisName[monster.AegisName] = monster
 
-		// Index by Name (case-insensitive, duplicates allowed)
+		// Index by Name (case-insensitive)
 		normalizedName := strings.ToLower(monster.Name)
 		if _, exists := db.monstersByName[normalizedName]; exists {
 			// WARNING: Some monster names ARE duplicated in rAthena
@@ -66,7 +69,7 @@ func (db *Database) GetMonsterByID(id int) (*Monster, bool) {
 	return monster, exists
 }
 
-// GetMonsterByAegisName returns a monster by AegisName (O(1) lookup).
+// GetMonsterByAegisName returns a monster by AegisName (O(1) case-sensitive lookup).
 // AegisName is case-sensitive: "PORING" works, "poring" doesn't.
 // Returns (monster, true) if found, (nil, false) if not found.
 func (db *Database) GetMonsterByAegisName(aegisName string) (*Monster, bool) {
@@ -133,15 +136,18 @@ func (db *Database) buildItemIndices() error {
 
 		// Index by ID (primary key - must be unique)
 		if existing, exists := db.itemsByID[item.ID]; exists {
-			return fmt.Errorf("duplicate item ID %d: '%s' and '%s'",
-				item.ID, existing.Name, item.Name)
+			return NewDuplicateIDError("Item", item.ID, existing.Name, item.Name)
 		}
 		db.itemsByID[item.ID] = item
 
 		// Index by AegisName (must be unique, case-sensitive)
 		if existing, exists := db.itemsByAegisName[item.AegisName]; exists {
-			return fmt.Errorf("duplicate AegisName '%s': '%s' (ID:%d) and '%s' (ID:%d)",
-				item.AegisName, existing.Name, existing.ID, item.Name, item.ID)
+			return &DatabaseError{
+				Op:     "BuildIndices",
+				Entity: fmt.Sprintf("Item AegisName '%s'", item.AegisName),
+				Message: fmt.Sprintf("duplicate AegisName: '%s' (ID:%d) and '%s' (ID:%d)",
+					existing.Name, existing.ID, item.Name, item.ID),
+			}
 		}
 		db.itemsByAegisName[item.AegisName] = item
 

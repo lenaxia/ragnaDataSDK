@@ -85,7 +85,8 @@ func TestLoadMonsters_InvalidFile(t *testing.T) {
 	_, err := LoadMonsters("/nonexistent/path/mob_db.yml")
 
 	assert.Error(t, err, "Should error on missing file")
-	assert.Contains(t, err.Error(), "failed to read monster database")
+	assert.Contains(t, err.Error(), "Load error")
+	assert.Contains(t, err.Error(), "failed to read file")
 }
 
 func TestLoadMonsters_InvalidYAML(t *testing.T) {
@@ -100,7 +101,8 @@ func TestLoadMonsters_InvalidYAML(t *testing.T) {
 	_, err = LoadMonsters(tmpfile.Name())
 
 	assert.Error(t, err, "Should error on invalid YAML")
-	assert.Contains(t, err.Error(), "failed to parse monster database")
+	assert.Contains(t, err.Error(), "Parse error")
+	assert.Contains(t, err.Error(), "failed to parse YAML")
 }
 
 func TestValidateMonster_Valid(t *testing.T) {
@@ -127,7 +129,7 @@ func TestValidateMonster_MissingID(t *testing.T) {
 
 	err := validateMonster(monster)
 	assert.Error(t, err)
-	assert.Contains(t, err.Error(), "missing ID")
+	assert.Contains(t, err.Error(), "ID is required")
 }
 
 func TestValidateMonster_MissingName(t *testing.T) {
@@ -137,7 +139,7 @@ func TestValidateMonster_MissingName(t *testing.T) {
 
 	err := validateMonster(monster)
 	assert.Error(t, err)
-	assert.Contains(t, err.Error(), "missing Name")
+	assert.Contains(t, err.Error(), "Name is required")
 }
 
 func TestValidateMonster_InvalidElement(t *testing.T) {
