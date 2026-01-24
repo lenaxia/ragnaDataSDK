@@ -356,7 +356,7 @@ func (m *MockFormulaProvider) CalculateASPD(char *CharacterState, equipment *Equ
 }
 
 // GetElementModifier implements FormulaProvider interface
-func (m *MockFormulaProvider) GetElementModifier(attackElement string, defenseElement string, defenseLevel int) float64 {
+func (m *MockFormulaProvider) GetElementModifier(attackElement, defenseElement string, defenseLevel int) float64 {
 	m.trackCall("GetElementModifier", attackElement, defenseElement, defenseLevel)
 	m.mu.RLock()
 	defer m.mu.RUnlock()
@@ -364,7 +364,7 @@ func (m *MockFormulaProvider) GetElementModifier(attackElement string, defenseEl
 }
 
 // GetSizeModifier implements FormulaProvider interface
-func (m *MockFormulaProvider) GetSizeModifier(weaponType string, targetSize string) float64 {
+func (m *MockFormulaProvider) GetSizeModifier(weaponType, targetSize string) float64 {
 	m.trackCall("GetSizeModifier", weaponType, targetSize)
 	m.mu.RLock()
 	defer m.mu.RUnlock()

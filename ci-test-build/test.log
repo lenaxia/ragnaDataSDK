@@ -1,0 +1,14 @@
+# github.com/lenaxia/goKoreCalcSDK/examples/database_dual_mode
+examples/database_dual_mode/main.go:17:2: fmt.Println arg list ends with redundant newline
+# github.com/lenaxia/goKoreCalcSDK/examples/formula_comparison
+examples/formula_comparison/main.go:13:2: fmt.Println arg list ends with redundant newline
+# github.com/lenaxia/goKoreCalcSDK/examples/sdk_usage
+examples/sdk_usage/main.go:23:2: fmt.Println arg list ends with redundant newline
+# github.com/lenaxia/goKoreCalcSDK/examples/interactive-search
+examples/interactive-search/main.go:56:2: fmt.Println arg list ends with redundant newline
+examples/interactive-search/main.go:611:36: fmt.Printf format %.0f has arg result.PlayerDamage.Min of wrong type int
+examples/interactive-search/main.go:615:36: fmt.Printf format %.0f has arg result.MonsterDamage.Min of wrong type int
+# github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc/commands/output
+cmd/gokorecalc/commands/output/table.go:123:46: fmt.Fprintf format %d has arg result.PlayerDamage.Average of wrong type float64
+cmd/gokorecalc/commands/output/table.go:129:46: fmt.Fprintf format %d has arg result.MonsterDamage.Average of wrong type float64
+	github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc		coverage: 0.0% of statements

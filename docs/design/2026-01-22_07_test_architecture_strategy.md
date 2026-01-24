@@ -764,16 +764,16 @@ type StatTest struct {
 
 package helpers
 
-import "github.com/lenaxia/goKoreCalcSDK/pkg/iroanalyzer"
+import "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
 
 // CharacterBuilder provides fluent API for building test characters
 type CharacterBuilder struct {
-    char iroanalyzer.CharacterState
+    char ragnarokSDK.CharacterState
 }
 
 func NewCharacter() *CharacterBuilder {
     return &CharacterBuilder{
-        char: iroanalyzer.CharacterState{
+        char: ragnarokSDK.CharacterState{
             BaseLevel: 1,
             JobLevel:  1,
             JobClass:  "Novice",
@@ -817,7 +817,7 @@ func (b *CharacterBuilder) Weapon(name string) *CharacterBuilder {
     return b
 }
 
-func (b *CharacterBuilder) Build() iroanalyzer.CharacterState {
+func (b *CharacterBuilder) Build() ragnarokSDK.CharacterState {
     return b.char
 }
 
@@ -908,7 +908,7 @@ func AssertSuccessRateClose(t *testing.T, actual, expected, tolerance float64, m
 }
 
 // AssertMatchupResult validates a complete matchup result
-func AssertMatchupResult(t *testing.T, result *iroanalyzer.MatchupResult, expected *ExpectedMatchup) {
+func AssertMatchupResult(t *testing.T, result *ragnarokSDK.MatchupResult, expected *ExpectedMatchup) {
     t.Helper()
     
     // Damage ranges
@@ -1047,7 +1047,7 @@ func TestCalculator_CalculateMatchup_WithMockFormulas(t *testing.T) {
 
 func TestSDK_ItemHuntWorkflow_EndToEnd(t *testing.T) {
     // Use real test fixtures
-    sdk, err := iroanalyzer.NewSDK(iroanalyzer.Config{
+    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
         RathenaDBPath: "../fixtures/re",
         Mode:          "re",
         Region:        "iro",
@@ -1078,7 +1078,7 @@ func TestSDK_ItemHuntWorkflow_EndToEnd(t *testing.T) {
         Weapon("Falchion").
         Build()
     
-    result, err := sdk.CalculateMatchup(iroanalyzer.MatchupRequest{
+    result, err := sdk.CalculateMatchup(ragnarokSDK.MatchupRequest{
         MonsterName: "Poring",
         Character:   char,
     })

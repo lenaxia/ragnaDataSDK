@@ -59,9 +59,9 @@ Examples:
 	cmd.PersistentFlags().BoolVar(&jsonOutput, "json", false,
 		"output in JSON format")
 
-	viper.BindPFlag("verbose", cmd.PersistentFlags().Lookup("verbose"))
-	viper.BindPFlag("no_color", cmd.PersistentFlags().Lookup("no-color"))
-	viper.BindPFlag("json_output", cmd.PersistentFlags().Lookup("json"))
+	_ = viper.BindPFlag("verbose", cmd.PersistentFlags().Lookup("verbose"))
+	_ = viper.BindPFlag("no_color", cmd.PersistentFlags().Lookup("no-color"))
+	_ = viper.BindPFlag("json_output", cmd.PersistentFlags().Lookup("json"))
 
 	cmd.AddCommand(newVersionCommand())
 	cmd.AddCommand(newConfigCommand())
@@ -96,9 +96,9 @@ func initConfigForCmd(configFile string) {
 	viper.SetEnvPrefix("GOKORE")
 	viper.AutomaticEnv()
 
-	viper.BindEnv("database.path", "GOKORE_DATABASE_PATH")
-	viper.BindEnv("database.mode", "GOKORE_DATABASE_MODE")
-	viper.BindEnv("database.region", "GOKORE_DATABASE_REGION")
+	_ = viper.BindEnv("database.path", "GOKORE_DATABASE_PATH")
+	_ = viper.BindEnv("database.mode", "GOKORE_DATABASE_MODE")
+	_ = viper.BindEnv("database.region", "GOKORE_DATABASE_REGION")
 
 	if err := viper.ReadInConfig(); err == nil {
 		if verbose {

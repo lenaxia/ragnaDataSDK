@@ -1,7 +1,7 @@
 # goKoreCalcSDK - Project Status
 
-**Last Updated:** 2026-01-23  
-**Project Status:** ✅ PRODUCTION READY
+**Last Updated:** 2026-01-25  
+**Project Status:** ✅ PRODUCTION READY (v1.0.0)
 
 ---
 
@@ -13,12 +13,13 @@ goKoreCalcSDK is a **complete and production-ready** Go library and CLI tool for
 
 | Metric | Value | Status |
 |--------|-------|--------|
-| **Total Tests** | 1,306+ | ✅ 100% Pass |
+| **Total Tests** | 1,317+ | ✅ 100% Pass |
 | **Code Coverage** | 85%+ avg | ✅ Exceeds Target |
 | **Critical Path Coverage** | 90-100% | ✅ Excellent |
 | **Performance** | 3x-200x targets | ✅ Exceeds |
 | **Epics Completed** | 7/7 (100%) | ✅ Complete |
 | **Technical Debt** | Zero | ✅ Clean |
+| **NPCs Loaded** | 7,853 | ✅ Complete |
 
 ---
 
@@ -124,11 +125,12 @@ goKoreCalcSDK is a **complete and production-ready** Go library and CLI tool for
 ---
 
 ### Epic 6: SDK Public API ✅ COMPLETE
-**Status:** 189/189 tests passing, 90%+ coverage
+**Status:** 200+ tests passing, 90%+ coverage
 
 **Implemented:**
 - Clean, type-safe public API in `pkg/ragnarokSDK/`
 - Monster/item lookup by ID, name, or AegisName
+- NPC lookup and search (7,853 NPCs loaded)
 - Combat matchup analysis
 - Suitable monster finder
 - Drop source search
@@ -139,9 +141,18 @@ goKoreCalcSDK is a **complete and production-ready** Go library and CLI tool for
 - `pkg/ragnarokSDK/sdk.go` - Main SDK interface
 - `pkg/ragnarokSDK/monster.go` - Monster operations
 - `pkg/ragnarokSDK/item.go` - Item operations
+- `pkg/ragnarokSDK/npc_lookup.go` - NPC operations (new)
 - `pkg/ragnarokSDK/matchup.go` - Combat analysis
 - `pkg/ragnarokSDK/search.go` - Search operations
 - `pkg/ragnarokSDK/drops.go` - Drop queries
+- `internal/database/npc_loader.go` - NPC loader (325 lines)
+- `internal/database/npc_loader_test.go` - NPC tests (316 lines, 11 tests)
+
+**NPC Features:**
+- Load NPCs from rAthena script files
+- Search by name, map, category, unique ID
+- Efficient O(1) lookups with multiple indices
+- 7,853 interactive NPCs loaded from ~/rathena/npc/
 
 **API Design:** Pure data API - returns facts, never recommendations. Strategic decisions left to LLM consumers.
 
@@ -231,10 +242,39 @@ goKoreCalcSDK is a **complete and production-ready** Go library and CLI tool for
 - `cmd/gokorecalc/main.go` - CLI entry point
 - `cmd/gokorecalc/commands/*.go` - Command implementations
 - `cmd/gokorecalc/examples/*.sh` - Usage examples
+- `examples/interactive-search/main.go` - Interactive REPL tool (890 lines)
 - `Dockerfile` - Container build (67 lines)
 - `docker-compose.yml` - Deployment config (45 lines)
 - `deployments/docker/README.md` - Docker guide (412 lines)
 - `deployments/monitoring/*` - Prometheus/Grafana configs
+
+#### Interactive Search Tool ✅
+**Status:** Fully functional REPL with advanced features
+
+**Features:**
+- Wildcard pattern matching (`*` and `?`) for flexible searches
+- Combined filter queries (name + map/category)
+- Readline support (command history, arrow keys, Ctrl+R search)
+- Persistent history across sessions
+- Search monsters, items, NPCs, and drop sources
+- Combat matchup analysis
+- Find suitable farming targets
+
+**Usage:**
+```bash
+./interactive-search --db ~/rathena/db
+
+> /npc kafra*                           # 99 matches
+> /npc Kafra Employee map:prontera      # 6 matches in Prontera
+> /npc *guide*                          # 103 matches containing "guide"
+> /monster level:20-30 element:Fire     # Filtered monster search
+> /matchup character.json "Orc Warrior" # Combat analysis
+```
+
+**Documentation:**
+- `examples/interactive-search/README.md` - Complete usage guide (348 lines)
+- Example character files (swordman, mage, archer)
+- Wildcard syntax and filter examples
 
 ---
 
@@ -249,9 +289,9 @@ goKoreCalcSDK is a **complete and production-ready** Go library and CLI tool for
 | Epic 3: Calculator | 107 | 100% | 91.5% |
 | Epic 4: Search | N/A | N/A | Integrated |
 | Epic 5: Cache | 29 | 100% | 100% |
-| Epic 6: SDK API | 189 | 100% | 90%+ |
+| Epic 6: SDK API | 200+ | 100% | 90%+ |
 | Epic 7: CLI | 106 | 100% | 90%+ |
-| **Total** | **1,306+** | **100%** | **85%+** |
+| **Total** | **1,317+** | **100%** | **85%+** |
 
 ### By Package
 

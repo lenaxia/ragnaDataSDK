@@ -18,7 +18,7 @@ Build the public-facing SDK API layer that exposes clean, stable interfaces for 
 
 ## Goals
 
-- Define public API in `pkg/iroanalyzer`
+- Define public API in `pkg/ragnarokSDK`
 - Expose monster lookup and search methods
 - Expose item lookup and search methods
 - Expose matchup analysis methods
@@ -57,14 +57,14 @@ Build the public-facing SDK API layer that exposes clean, stable interfaces for 
 ```go
 package main
 
-import "github.com/lenaxia/goKoreCalcSDK/pkg/iroanalyzer"
+import "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
 
 func main() {
-    sdk, err := iroanalyzer.New(iroanalyzer.Config{
+    sdk, err := ragnarokSDK.New(ragnarokSDK.Config{
         RathenaDBPath: "~/rathena/db",
         Mode:          "re",      // Renewal
         Region:        "iro",     // iRO formulas
-        Cache: iroanalyzer.CacheConfig{
+        Cache: ragnarokSDK.CacheConfig{
             Enabled:    true,
             MaxSize:    1000,
             DefaultTTL: 5 * time.Minute,
@@ -122,7 +122,7 @@ poring, err := sdk.GetMonsterByName("Poring")
 
 **API:**
 ```go
-results, err := sdk.SearchMonsters(iroanalyzer.MonsterQuery{
+results, err := sdk.SearchMonsters(ragnarokSDK.MonsterQuery{
     LevelMin: 20,
     LevelMax: 30,
     Elements: []string{"Fire", "Earth"},
@@ -171,7 +171,7 @@ fmt.Printf("Found: %s (ATK: %d)\n", item.Name, item.Attack)
 
 **API:**
 ```go
-weapons, err := sdk.SearchItems(iroanalyzer.ItemQuery{
+weapons, err := sdk.SearchItems(ragnarokSDK.ItemQuery{
     Type:      "Weapon",
     SubType:   "Sword",
     AttackMin: 50,
@@ -227,12 +227,12 @@ type MonsterDrop struct {
 **API:**
 ```go
 result, err := sdk.AnalyzeMatchup(
-    iroanalyzer.CharacterInput{
+    ragnarokSDK.CharacterInput{
         BaseLevel: 25,
         JobLevel:  15,
         STR: 35, AGI: 20, VIT: 30,
         INT: 1,  DEX: 25, LUK: 1,
-        Equipment: iroanalyzer.EquipmentInput{
+        Equipment: ragnarokSDK.EquipmentInput{
             WeaponID: 1104, // Falchion
             ArmorID:  2314, // Chain Mail
         },
@@ -266,7 +266,7 @@ fmt.Printf("Damage: %d-%d (avg: %.0f)\n",
 ```go
 suitable, err := sdk.FindSuitableMonsters(
     myCharacter,
-    iroanalyzer.SuitabilityCriteria{
+    ragnarokSDK.SuitabilityCriteria{
         MinSuccessRate: 0.70,
         MaxTimeToKill:  30.0,
         SortBy:         "Efficiency",
@@ -290,7 +290,7 @@ for _, s := range suitable {
 **So that** the API is type-safe and serializable
 
 **Acceptance Criteria:**
-- All types in pkg/iroanalyzer
+- All types in pkg/ragnarokSDK
 - JSON struct tags on all fields
 - Omit empty fields where appropriate
 - No internal types exposed
@@ -353,7 +353,7 @@ type MatchupResult struct {
 **So that** I can diagnose issues
 
 **Acceptance Criteria:**
-- Define error types in pkg/iroanalyzer/errors.go
+- Define error types in pkg/ragnarokSDK/errors.go
 - Wrap internal errors with context
 - Standard error interface
 - Error codes for programmatic handling
@@ -452,13 +452,13 @@ func TestSDK_Integration_FullWorkflow(t *testing.T) {
 ## Technical Specifications
 
 ### Key Files
-- `pkg/iroanalyzer/sdk.go` - Main SDK struct
-- `pkg/iroanalyzer/types.go` - Public data types
-- `pkg/iroanalyzer/monster_api.go` - Monster methods
-- `pkg/iroanalyzer/item_api.go` - Item methods
-- `pkg/iroanalyzer/matchup_api.go` - Matchup methods
-- `pkg/iroanalyzer/errors.go` - Error types
-- `pkg/iroanalyzer/doc.go` - Package docs
+- `pkg/ragnarokSDK/sdk.go` - Main SDK struct
+- `pkg/ragnarokSDK/types.go` - Public data types
+- `pkg/ragnarokSDK/monster_api.go` - Monster methods
+- `pkg/ragnarokSDK/item_api.go` - Item methods
+- `pkg/ragnarokSDK/matchup_api.go` - Matchup methods
+- `pkg/ragnarokSDK/errors.go` - Error types
+- `pkg/ragnarokSDK/doc.go` - Package docs
 
 ### Internal Dependencies
 - `internal/database` - Database access

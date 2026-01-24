@@ -9,7 +9,7 @@
 - Set up directory structure following Go best practices:
   ```
   goKoreCalcSDK/
-  ├── pkg/iroanalyzer/        # Public API
+  ├── pkg/ragnarokSDK/        # Public API
   ├── internal/database/      # Private database layer
   ├── test/fixtures/          # Test data
   ├── docs/                   # Documentation
@@ -25,7 +25,7 @@
 - Code quality standards
 
 #### 3. Type System Implemented ✅
-- **Public types** in `pkg/iroanalyzer/types.go`:
+- **Public types** in `pkg/ragnarokSDK/types.go`:
   - `Config`, `MonsterInfo`, `ItemInfo`, `CharacterState`
   - `DamageStats`, `MatchupRequest`, `MatchupResult`
   - `MonsterDropSource`, `MonsterSearchQuery`, `ItemSearchQuery`
@@ -49,7 +49,7 @@
   - `SearchItems()` - Filter by name, type, attack, etc.
 
 #### 5. SDK Interface Implemented ✅
-- **Location**: `pkg/iroanalyzer/sdk.go`
+- **Location**: `pkg/ragnarokSDK/sdk.go`
 - **Public API**:
   - `NewSDK(config)` - Initialize SDK
   - `GetMonster(identifier)` - Get single monster
@@ -75,7 +75,7 @@
 ### Technical Decisions Made
 
 #### Import Cycle Resolution
-**Problem**: `pkg/iroanalyzer` imports `internal/database`, which wanted to import `pkg/iroanalyzer` for types.
+**Problem**: `pkg/ragnarokSDK` imports `internal/database`, which wanted to import `pkg/ragnarokSDK` for types.
 
 **Solution**: Duplicate types in `internal/database` and add conversion layer in SDK. This maintains clean architecture:
 - Internal types are private to database layer
@@ -122,8 +122,8 @@
 ### Files Created This Session
 
 ```
-pkg/iroanalyzer/types.go          - Public API types
-pkg/iroanalyzer/sdk.go             - Public SDK interface
+pkg/ragnarokSDK/types.go          - Public API types
+pkg/ragnarokSDK/sdk.go             - Public SDK interface
 internal/database/loader.go        - Database loader
 internal/database/loader_test.go   - Tests (23 tests)
 test/fixtures/re/mob_db.yml        - Test monsters
@@ -160,7 +160,7 @@ go test ./...
 go test ./... -cover
 
 # Build SDK
-go build ./pkg/iroanalyzer
+go build ./pkg/ragnarokSDK
 
 # Check current status
 git status
@@ -181,7 +181,7 @@ git status
 ```
 Bot (goKore)
     ↓ calls
-SDK (pkg/iroanalyzer)
+SDK (pkg/ragnarokSDK)
     ↓ uses
 Database (internal/database) → rAthena YAML files
     ↓ loads

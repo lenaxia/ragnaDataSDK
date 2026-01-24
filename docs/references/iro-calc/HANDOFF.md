@@ -23,7 +23,7 @@
 
 **Files Created:**
 ```
-pkg/iroanalyzer/
+pkg/ragnarokSDK/
   ├── types.go              (142 lines) - Public API types
   └── sdk.go                (243 lines) - SDK interface
 
@@ -57,7 +57,7 @@ QUICKSTART.md              - Quick start guide
 ```bash
 $ go test ./... -cover
 ok  	github.com/lenaxia/goKoreCalcSDK/internal/database	0.021s	coverage: 88.5%
-ok  	github.com/lenaxia/goKoreCalcSDK/pkg/iroanalyzer		coverage: 0.0%
+ok  	github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK		coverage: 0.0%
 ```
 
 All 23 tests passing ✅
@@ -129,7 +129,7 @@ results := sdk.SearchItems(ItemSearchQuery{
            │
            ▼
 ┌─────────────────────────────┐
-│   SDK (pkg/iroanalyzer)     │  ← Public API
+│   SDK (pkg/ragnarokSDK)     │  ← Public API
 │   - GetMonster()            │
 │   - SearchMonsters()        │
 │   - GetMonstersDropping()   │

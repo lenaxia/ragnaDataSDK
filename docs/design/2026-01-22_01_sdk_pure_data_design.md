@@ -34,7 +34,7 @@
                │ Query for facts
                │
 ┌──────────────▼──────────────────────────┐
-│       pkg/iroanalyzer (SDK)             │
+│       pkg/ragnarokSDK (SDK)             │
 │                                          │
 │  Pure Data Methods:                     │
 │  • GetMonster(id/name)                  │
@@ -60,7 +60,7 @@
 ### Core Interface
 
 ```go
-package iroanalyzer
+package ragnarokSDK
 
 // SDK provides factual combat analysis
 type SDK struct {
@@ -531,9 +531,9 @@ Drops:
 
 ```go
 // Calculate matchup
-result, err := sdk.CalculateMatchup(iroanalyzer.MatchupRequest{
+result, err := sdk.CalculateMatchup(ragnarokSDK.MatchupRequest{
     MonsterName: "Kukre",
-    Character: iroanalyzer.CharacterState{
+    Character: ragnarokSDK.CharacterState{
         BaseLevel: 25,
         JobLevel:  15,
         JobClass:  "Swordman",
@@ -649,7 +649,7 @@ CALCULATED STATS:
 
 ```go
 // Calculate fighting 3 Kukres at once
-result, err := sdk.CalculateMultiMonster(iroanalyzer.MultiMonsterRequest{
+result, err := sdk.CalculateMultiMonster(ragnarokSDK.MultiMonsterRequest{
     MonsterName: "Kukre",
     Count:       3,
     Character:   myChar,
@@ -782,7 +782,7 @@ for _, monster := range monsters {
 
 // Now calculate combat for specific ones
 myChar := getMyCharacterState()
-result, _ := sdk.CalculateMatchup(iroanalyzer.MatchupRequest{
+result, _ := sdk.CalculateMatchup(ragnarokSDK.MatchupRequest{
     MonsterName: "Poring",
     Character:   myChar,
 })
@@ -794,12 +794,12 @@ result, _ := sdk.CalculateMatchup(iroanalyzer.MatchupRequest{
 
 ```go
 // Build pure factual context for LLM
-func buildLLMContext(sdk *iroanalyzer.SDK, itemGoal string, myChar iroanalyzer.CharacterState) string {
+func buildLLMContext(sdk *ragnarokSDK.SDK, itemGoal string, myChar ragnarokSDK.CharacterState) string {
     // Get monsters that drop item
     dropSources, _ := sdk.GetMonstersDropping(itemGoal)
     
     // Get full monster info
-    var monsters []*iroanalyzer.MonsterInfo
+    var monsters []*ragnarokSDK.MonsterInfo
     for _, source := range dropSources {
         monster, _ := sdk.GetMonster(source.MonsterName)
         monsters = append(monsters, monster)
@@ -974,7 +974,7 @@ curl -X POST http://localhost:8080/api/v1/matchup/calculate \
 - [ ] Exp efficiency calculations
 
 ### Phase 5: Public SDK (Week 5-6)
-- [ ] Clean public API (`pkg/iroanalyzer`)
+- [ ] Clean public API (`pkg/ragnarokSDK`)
 - [ ] JSON serialization
 - [ ] Error handling
 - [ ] Documentation
@@ -1054,7 +1054,7 @@ This design provides pure, factual data. The SDK is a calculator, not an advisor
 
 ```go
 // Find all Fire element monsters level 10-20
-results, _ := sdk.SearchMonsters(iroanalyzer.MonsterSearchQuery{
+results, _ := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
     Element:  "Fire",
     MinLevel: 10,
     MaxLevel: 20,
@@ -1068,20 +1068,20 @@ for _, monster := range results {
 
 // Find all aggressive Brute monsters on a specific map
 isAggro := true
-results, _ = sdk.SearchMonsters(iroanalyzer.MonsterSearchQuery{
+results, _ = sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
     Race:         "Brute",
     IsAggressive: &isAggro,
     SpawnsOnMap:  "moc_fild02",
 })
 
 // Search by partial name
-results, _ = sdk.SearchMonsters(iroanalyzer.MonsterSearchQuery{
+results, _ = sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
     NameContains: "Orc",  // Finds Orc Warrior, Orc Zombie, High Orc, etc.
 })
 
 // Find all boss monsters
 isBoss := true
-results, _ = sdk.SearchMonsters(iroanalyzer.MonsterSearchQuery{
+results, _ = sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
     IsBoss: &isBoss,
     Limit:  10,  // Top 10 bosses
 })
@@ -1103,7 +1103,7 @@ for _, source := range item.DroppedBy {
 }
 
 // Search for weapons
-weapons, _ := sdk.SearchItems(iroanalyzer.ItemSearchQuery{
+weapons, _ := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
     Type:     "Weapon",
     SubType:  "1hSword",
     MinLevel: 15,
@@ -1112,13 +1112,13 @@ weapons, _ := sdk.SearchItems(iroanalyzer.ItemSearchQuery{
 })
 
 // Search items by partial name
-potions, _ := sdk.SearchItems(iroanalyzer.ItemSearchQuery{
+potions, _ := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
     NameContains: "Potion",
     Type:         "Usable",
 })
 
 // Find all items dropped by a specific monster
-items, _ := sdk.SearchItems(iroanalyzer.ItemSearchQuery{
+items, _ := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
     DroppedBy: "Poring",
 })
 ```

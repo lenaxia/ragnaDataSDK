@@ -79,7 +79,7 @@ rAthena database: `~/personal/rathena/db/` (YAML files)
 // ✅ Correct workflow:
 // 1. Write test FIRST
 func TestGetMonster_Success(t *testing.T) {
-    sdk, _ := iroanalyzer.NewSDK(testConfig)
+    sdk, _ := ragnarokSDK.NewSDK(testConfig)
     monster, err := sdk.GetMonster("Poring")
     
     assert.NoError(t, err)
@@ -324,7 +324,7 @@ goKoreCalcSDK/
 │       └── main.go
 │
 ├── pkg/                        # PUBLIC API (stable, exported)
-│   └── iroanalyzer/            # Main SDK package
+│   └── ragnarokSDK/            # Main SDK package
 │       ├── sdk.go              # SDK interface
 │       ├── types.go            # Public data structures
 │       ├── search.go           # Search queries
@@ -400,7 +400,7 @@ goKoreCalcSDK/
                  │ Calls SDK
                  ▼
 ┌─────────────────────────────────────────┐
-│     pkg/iroanalyzer (Public API)        │
+│     pkg/ragnarokSDK (Public API)        │
 │  • GetMonster()                          │
 │  • SearchMonsters()                      │
 │  • CalculateMatchup()                    │
@@ -443,7 +443,7 @@ goKoreCalcSDK/
 ### Core Concepts
 
 **1. SDK (Public API)**
-- Single entry point: `iroanalyzer.SDK`
+- Single entry point: `ragnarokSDK.SDK`
 - Stateful (holds database in memory)
 - Thread-safe for concurrent queries
 - Exposes only data queries, no business logic
@@ -531,17 +531,17 @@ go test ./... -v
 
 ```bash
 # 1. Write test FIRST
-vim pkg/iroanalyzer/search_test.go
+vim pkg/ragnarokSDK/search_test.go
 
 # 2. Run test (should fail)
-go test ./pkg/iroanalyzer -run TestSearchMonsters -v
+go test ./pkg/ragnarokSDK -run TestSearchMonsters -v
 
 # 3. Implement feature
-vim pkg/iroanalyzer/search.go
+vim pkg/ragnarokSDK/search.go
 vim internal/search/monsters.go
 
 # 4. Run test (should pass)
-go test ./pkg/iroanalyzer -run TestSearchMonsters -v
+go test ./pkg/ragnarokSDK -run TestSearchMonsters -v
 
 # 5. Run all tests
 go test ./...
@@ -588,7 +588,7 @@ go test ./...
 go test -timeout 30s ./...
 
 # Run specific test
-go test ./pkg/iroanalyzer -run TestGetMonster -v
+go test ./pkg/ragnarokSDK -run TestGetMonster -v
 
 # Run with coverage
 go test ./... -cover
@@ -608,7 +608,7 @@ go test -bench=. ./internal/calculator
 
 ```bash
 # Build SDK
-go build ./pkg/iroanalyzer
+go build ./pkg/ragnarokSDK
 
 # Build CLI tool (if exists)
 go build -o analyzer ./cmd/analyzer
@@ -847,12 +847,12 @@ package main
 
 import (
     "fmt"
-    "github.com/lenaxia/goKoreCalcSDK/pkg/iroanalyzer"
+    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
 )
 
 func main() {
     // Initialize SDK
-    sdk, err := iroanalyzer.NewSDK(iroanalyzer.Config{
+    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
         RathenaDBPath: "/home/user/rathena/db",
         Mode:          "re",
         CacheEnabled:  true,
@@ -865,7 +865,7 @@ func main() {
     sources, _ := sdk.GetMonstersDropping("Scallop")
     
     // 2. Analyze each monster
-    myChar := iroanalyzer.CharacterState{
+    myChar := ragnarokSDK.CharacterState{
         BaseLevel: 25,
         JobClass:  "Swordman",
         STR: 35, AGI: 20, VIT: 30,
@@ -873,7 +873,7 @@ func main() {
     }
     
     for _, source := range sources {
-        result, _ := sdk.CalculateMatchup(iroanalyzer.MatchupRequest{
+        result, _ := sdk.CalculateMatchup(ragnarokSDK.MatchupRequest{
             MonsterName: source.MonsterName,
             Character:   myChar,
         })

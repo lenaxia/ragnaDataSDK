@@ -25,7 +25,7 @@ go test ./internal/database -v
 ```
 goKoreCalcSDK/
 ├── README-LLM.md              ← LLM implementation guide (READ THIS FIRST)
-├── pkg/iroanalyzer/           ← Public API
+├── pkg/ragnarokSDK/           ← Public API
 │   ├── types.go               ← Data structures
 │   └── sdk.go                 ← SDK interface
 ├── internal/database/         ← Database loader (COMPLETE)
@@ -55,12 +55,12 @@ package main
 
 import (
     "fmt"
-    "github.com/lenaxia/goKoreCalcSDK/pkg/iroanalyzer"
+    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
 )
 
 func main() {
     // Initialize SDK
-    sdk, err := iroanalyzer.NewSDK(iroanalyzer.Config{
+    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
         RathenaDBPath: "/home/mikekao/personal/rathena/db",
         Mode:          "re",
     })
@@ -80,7 +80,7 @@ func main() {
     }
     
     // Search monsters
-    results, _ := sdk.SearchMonsters(iroanalyzer.MonsterSearchQuery{
+    results, _ := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
         MinLevel: 10,
         MaxLevel: 20,
         Elements: []string{"Fire"},

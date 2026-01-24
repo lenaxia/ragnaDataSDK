@@ -50,7 +50,7 @@ goKoreCalcSDK/
 ├── HANDOFF.md              ← Complete handoff summary
 ├── QUICKSTART.md           ← Quick start guide
 ├── README-LLM.md           ← Implementation standards
-├── pkg/iroanalyzer/        ← Public API (types.go, sdk.go)
+├── pkg/ragnarokSDK/        ← Public API (types.go, sdk.go)
 ├── internal/database/      ← Database loader (COMPLETE)
 ├── test/fixtures/          ← Test data
 ├── docs/                   ← Design documentation
@@ -61,8 +61,8 @@ goKoreCalcSDK/
 
 - `internal/database/loader.go` - Database implementation (401 lines)
 - `internal/database/loader_test.go` - 23 tests (all passing)
-- `pkg/iroanalyzer/types.go` - Public types
-- `pkg/iroanalyzer/sdk.go` - Public SDK interface
+- `pkg/ragnarokSDK/types.go` - Public types
+- `pkg/ragnarokSDK/sdk.go` - Public SDK interface
 
 ## Documentation
 

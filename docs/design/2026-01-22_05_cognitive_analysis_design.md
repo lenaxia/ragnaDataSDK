@@ -76,12 +76,12 @@ decision := llm.Query(llmPrompt)
 
 ## Module Structure
 
-### Package: `pkg/iroanalyzer` (Exposed as SDK)
+### Package: `pkg/ragnarokSDK` (Exposed as SDK)
 
 ```
 goKore/
 ├── pkg/
-│   └── iroanalyzer/              # PUBLIC API
+│   └── ragnarokSDK/              # PUBLIC API
 │       ├── analyzer.go           # Main analyzer interface
 │       ├── types.go              # Public data structures
 │       └── client.go             # HTTP client (if remote)
@@ -105,7 +105,7 @@ goKore/
 ### Core Analysis API
 
 ```go
-package iroanalyzer
+package ragnarokSDK
 
 // Analyzer provides strategic combat analysis for cognitive systems
 type Analyzer struct {
@@ -305,7 +305,7 @@ type DamageRange struct {
 // In cognitive behavior (runs every 5-10 seconds)
 func (cb *CognitiveBehavior) Analyze(ctx context.Context) {
     // 1. Gather context from bot state
-    req := iroanalyzer.SituationRequest{
+    req := ragnarokSDK.SituationRequest{
         Character: cb.GetCharacterState(),
         Location:  cb.GetCurrentLocation(),
         Radius:    20.0, // Analyze 20 cell radius
@@ -349,7 +349,7 @@ Provide reasoning for your decision.
     cb.ExecuteStrategicDecision(decision)
 }
 
-func buildLLMContext(analysis *iroanalyzer.SituationAnalysis) string {
+func buildLLMContext(analysis *ragnarokSDK.SituationAnalysis) string {
     return fmt.Sprintf(`
 ## Character Status
 - Level: %d
@@ -408,7 +408,7 @@ Can engage targets: %d/%d nearby monsters
 
 ```go
 // Example 1: Should I attack this specific monster?
-monsterAnalysis, _ := analyzer.AnalyzeMonster(iroanalyzer.MonsterRequest{
+monsterAnalysis, _ := analyzer.AnalyzeMonster(ragnarokSDK.MonsterRequest{
     MonsterID: 1002, // Poring
     Character: myChar,
 })
@@ -441,7 +441,7 @@ Should we engage?
 )
 
 // Example 2: Where should I farm?
-locationAnalysis, _ := analyzer.AnalyzeLocation(iroanalyzer.LocationRequest{
+locationAnalysis, _ := analyzer.AnalyzeLocation(ragnarokSDK.LocationRequest{
     MapName:   "prt_fild08",
     Character: myChar,
 })
@@ -480,7 +480,7 @@ Should we stay here or move to a different map?
 )
 
 // Example 3: What equipment should I use?
-equipRecs, _ := analyzer.GetEquipmentRecommendations(iroanalyzer.EquipmentRequest{
+equipRecs, _ := analyzer.GetEquipmentRecommendations(ragnarokSDK.EquipmentRequest{
     Character:    myChar,
     TargetMonster: "Orc Warrior",
     Goal:         "maximize_efficiency",
@@ -624,7 +624,7 @@ curl -X POST http://localhost:8080/api/v1/analyze/situation \
                      │ JSON API calls (every 5-10s)
                      │
 ┌────────────────────▼────────────────────────────────────┐
-│           pkg/iroanalyzer (Public API)                   │
+│           pkg/ragnarokSDK (Public API)                   │
 │                                                           │
 │  - AnalyzeSituation()                                    │
 │  - AnalyzeMonster()                                      │
@@ -665,7 +665,7 @@ curl -X POST http://localhost:8080/api/v1/analyze/situation \
 // File: internal/bot/cognitive/combat_strategy.go
 
 type CombatStrategyModule struct {
-    analyzer *iroanalyzer.Analyzer
+    analyzer *ragnarokSDK.Analyzer
     llm      LLMClient
     
     lastAnalysis time.Time
@@ -704,7 +704,7 @@ func (csm *CombatStrategyModule) Tick(ctx context.Context) error {
     return csm.executeDecision(decision, analysis)
 }
 
-func (csm *CombatStrategyModule) buildLLMContext(analysis *iroanalyzer.SituationAnalysis) LLMContext {
+func (csm *CombatStrategyModule) buildLLMContext(analysis *ragnarokSDK.SituationAnalysis) LLMContext {
     return LLMContext{
         SystemPrompt: `You are a strategic advisor for an MMORPG bot. 
 Analyze the combat situation and recommend actions based on:
@@ -885,7 +885,7 @@ ASSISTANT:
 - [ ] Format output for LLM consumption
 
 ### Phase 3: Public API (Week 3-4)
-- [ ] Design `pkg/iroanalyzer` public interface
+- [ ] Design `pkg/ragnarokSDK` public interface
 - [ ] Implement JSON serialization
 - [ ] Create builder functions for requests
 - [ ] Add documentation and examples

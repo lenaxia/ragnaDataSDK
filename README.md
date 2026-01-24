@@ -1,5 +1,8 @@
 # goKoreCalcSDK
 
+[![Go Reference](https://pkg.go.dev/badge/github.com/lenaxia/goKoreCalcSDK.svg)](https://pkg.go.dev/github.com/lenaxia/goKoreCalcSDK)
+[![Go Report Card](https://goreportcard.com/badge/github.com/lenaxia/goKoreCalcSDK)](https://goreportcard.com/report/github.com/lenaxia/goKoreCalcSDK)
+
 A pure data API SDK for Ragnarok Online combat analysis and game mechanics calculations.
 
 ## Overview
@@ -10,12 +13,36 @@ goKoreCalcSDK is a Go library that provides factual game data and combat calcula
 
 ## Features
 
-- **Data Queries**: Look up monsters, items, skills, and maps from rAthena database
-- **Combat Calculations**: Accurate damage formulas, hit rates, time-to-kill estimates
-- **Search & Filtering**: Complex queries by level, element, race, map location
-- **Item Hunting**: Find which monsters drop specific items
-- **Matchup Analysis**: Calculate 1v1, 1v2, 1v3 combat scenarios
-- **Pure Data API**: JSON-serializable results with no embedded opinions
+- **Monster Lookup & Search**: Query monsters by ID, name, or filters (level, element, race, etc.)
+- **Item Lookup & Search**: Query items with complex filters
+- **NPC Lookup & Search**: Find NPCs by name, map location, or category
+- **Drop Source Search**: Find which monsters drop specific items
+- **Matchup Analysis**: Calculate combat outcomes (success rate, time to kill, damage)
+- **Suitable Monster Finder**: Find optimal farming targets based on character stats
+- **Formula Support**: Renewal (RE) and Pre-Renewal (Pre-RE) mechanics
+- **Regional Variants**: iRO, kRO, jRO formula variations
+- **Pure Data API**: Returns facts, never recommendations
+- **CLI Tool**: Command-line interface for quick queries and analysis
+
+## Installation
+
+### As a Library
+
+```bash
+go get github.com/lenaxia/goKoreCalcSDK
+```
+
+### As a CLI Tool
+
+```bash
+go install github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc@latest
+```
+
+## Requirements
+
+- Go 1.21 or higher
+- rAthena database files (clone from https://github.com/rathena/rathena)
+- ~100MB memory for database
 
 ## Quick Start
 
@@ -24,89 +51,280 @@ package main
 
 import (
     "fmt"
-    "github.com/lenaxia/goKoreCalcSDK/pkg/iroanalyzer"
+    "log"
+    
+    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
 )
 
 func main() {
     // Initialize SDK
-    sdk, err := iroanalyzer.NewSDK(iroanalyzer.Config{
+    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
         RathenaDBPath: "/path/to/rathena/db",
-        Mode:          "re",  // or "pre-re"
-    })
-    if err != nil {
-        panic(err)
-    }
-    
-    // Look up a monster
-    monster, err := sdk.GetMonster("Poring")
-    if err != nil {
-        panic(err)
-    }
-    
-    fmt.Printf("%s - Level %d, HP %d\n", 
-        monster.Name, monster.Level, monster.HP)
-    
-    // Calculate combat matchup
-    result, err := sdk.CalculateMatchup(iroanalyzer.MatchupRequest{
-        MonsterName: "Poring",
-        Character: iroanalyzer.CharacterState{
-            BaseLevel: 10,
-            JobClass:  "Novice",
-            STR: 10, AGI: 10, VIT: 10,
+        Mode:          ragnarokSDK.FormulaModeRenewal, // Renewal mode
+        Region:        "iro",                          // iRO formulas
+        Cache: ragnarokSDK.CacheConfig{
+            Enabled: true,
+            MaxSize: 1000,
         },
     })
     if err != nil {
-        panic(err)
+        log.Fatal(err)
+    }
+    defer sdk.Close()
+    
+    // Look up a monster
+    monster, err := sdk.GetMonsterByName("Poring", ragnarokSDK.FormulaModeRenewal)
+    if err != nil {
+        log.Fatal(err)
+    }
+    
+    fmt.Printf("Monster: %s (Lv %d)\n", monster.Name, monster.Level)
+    fmt.Printf("HP: %d, Base Exp: %d\n", monster.HP, monster.BaseExp)
+    
+    // Analyze matchup
+    char := ragnarokSDK.CharacterInput{
+        BaseLevel: 25,
+        JobLevel:  15,
+        STR: 35, AGI: 20, VIT: 25,
+        INT: 1,  DEX: 25, LUK: 1,
+        JobClass:  "Swordman",
+        MaxHP:     1200,
+        Equipment: ragnarokSDK.EquipmentInput{
+            Weapon: &ragnarokSDK.ItemInput{ID: 1104}, // Falchion
+        },
+    }
+    
+    result, err := sdk.AnalyzeMatchup(char, 1002, ragnarokSDK.FormulaModeRenewal) // vs Poring
+    if err != nil {
+        log.Fatal(err)
     }
     
     fmt.Printf("Success Rate: %.1f%%\n", result.SuccessRate*100)
-    fmt.Printf("Time to Kill: %.1f seconds\n", result.TimeToKill)
+    fmt.Printf("Time to Kill: %.1fs\n", result.TimeToKill)
 }
 ```
 
-## Installation
+## CLI Usage
+
+### Quick Start
 
 ```bash
-go get github.com/lenaxia/goKoreCalcSDK
+# Query a monster
+gokorecalc monster Poring --db ~/rathena/db
+
+# Analyze combat matchup
+gokorecalc matchup character.json "Orc Warrior" --db ~/rathena/db
+
+# Find suitable monsters for your character
+gokorecalc find character.json --min-success 80 --db ~/rathena/db
+
+# Search for item drop sources
+gokorecalc drops Jellopy --db ~/rathena/db
 ```
 
-## Requirements
+### CLI Commands
 
-- Go 1.21 or higher
-- rAthena database files (YAML format)
+**Monster Query**
+```bash
+gokorecalc monster <name-or-id> [flags]
+
+Flags:
+  --db string     Path to rAthena database directory
+  --mode string   Formula mode: re (Renewal) or pre-re (Classic) (default "re")
+  --json          Output in JSON format
+```
+
+**Combat Matchup Analysis**
+```bash
+gokorecalc matchup <character-file> <monster-name> [flags]
+
+Flags:
+  --db string     Path to rAthena database directory
+  --mode string   Formula mode: re or pre-re (default "re")
+  --json          Output in JSON format
+```
+
+**Find Suitable Monsters**
+```bash
+gokorecalc find <character-file> [flags]
+
+Flags:
+  --db string           Path to rAthena database directory
+  --mode string         Formula mode (default "re")
+  --min-success float   Minimum success rate (0-100) (default 70)
+  --max-ttk float       Maximum time to kill in seconds
+  --limit int           Maximum number of results (default 10)
+```
+
+**Search Drop Sources**
+```bash
+gokorecalc drops <item-name> [flags]
+
+Flags:
+  --db string         Path to rAthena database directory
+  --mode string       Formula mode (default "re")
+  --min-rate float    Minimum drop rate (0-1.0)
+```
+
+### Configuration
+
+Create a config file at `~/.gokorecalc/config.yaml`:
+
+```yaml
+database:
+  path: /home/user/rathena/db
+  mode: re
+  region: iro
+
+output:
+  format: table  # or json
+  color: true
+  verbose: false
+```
+
+## Library Usage Examples
+
+### Monster Search
+
+```go
+results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+    MinLevel: 20,
+    MaxLevel: 30,
+    Elements: []string{"Fire"},
+    Races:    []string{"Demon"},
+    SortBy:   "base_exp",
+    Limit:    10,
+}, ragnarokSDK.FormulaModeRenewal)
+```
+
+### Item Search
+
+```go
+weapons, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
+    Type:      "Weapon",
+    SubType:   "Dagger",
+    MinAttack: 30,
+    SortBy:    "atk",
+}, ragnarokSDK.FormulaModeRenewal)
+```
+
+### Drop Source Search
+
+```go
+droppers, err := sdk.GetMonstersDropping(909, 0.10, ragnarokSDK.FormulaModeRenewal) // Jellopy, 10%+
+for _, dropper := range droppers {
+    fmt.Printf("%s: %.1f%%\n", dropper.Monster.Name, dropper.DropRate*100)
+}
+```
+
+### Find Suitable Monsters
+
+```go
+suitable, err := sdk.FindSuitableMonsters(char, ragnarokSDK.SuitabilityCriteria{
+    MinSuccessRate: 0.80,
+    MaxTimeToKill:  20.0,
+    MaxResults:     10,
+}, ragnarokSDK.FormulaModeRenewal)
+```
+
+### NPC Lookup
+
+```go
+// Find all Kafra Employees
+kafras, err := sdk.GetNPCsByName("Kafra Employee")
+for _, npc := range kafras {
+    fmt.Printf("%s at %s (%d,%d)\n", npc.Name, npc.Map, npc.X, npc.Y)
+}
+
+// Get all NPCs in Prontera
+npcs, err := sdk.GetNPCsByMap("prontera")
+
+// Get NPCs by category
+merchants := sdk.GetNPCsByCategory("merchants")
+```
 
 ## Documentation
 
-### For Users
-- **API Documentation**: See [docs/design/2026-01-22_01_sdk_pure_data_design.md](docs/design/2026-01-22_01_sdk_pure_data_design.md)
-- **Integration Guide**: See [docs/design/2026-01-22_02_integration_summary.md](docs/design/2026-01-22_02_integration_summary.md)
-- **Architecture**: See [docs/design/2026-01-22_03_architecture_diagrams.md](docs/design/2026-01-22_03_architecture_diagrams.md)
+- [API Reference](https://pkg.go.dev/github.com/lenaxia/goKoreCalcSDK) - Complete godoc documentation
+- [CLI Tool Guide](cmd/gokorecalc/examples/README.md) - CLI usage examples
+- [Interactive Search Tool](examples/interactive-search/README.md) - Sample application with slash commands
+- [Design Documents](docs/design/) - Architecture and design decisions
+- [User Stories](docs/user-stories/) - Feature specifications
 
-### For Developers & LLMs
-- **Implementation Guide**: See [README-LLM.md](README-LLM.md)
-- **Development Standards**: See [README-LLM.md](README-LLM.md#critical-guidelines--hard-rules)
-- **Testing Requirements**: See [README-LLM.md](README-LLM.md#testing-requirements)
+### For Developers
+- [README-LLM.md](README-LLM.md) - Development guidelines and standards
+- [PROJECT_STATUS.md](PROJECT_STATUS.md) - Complete project status and metrics
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Contributing guidelines
 
-### Additional Resources
-- **Design Documents**: [docs/design/](docs/design/)
-- **Work Logs**: [docs/worklog/](docs/worklog/)
-- **User Stories**: [docs/user-stories/](docs/user-stories/)
+## Formula Modes
 
-## Design Philosophy
+### Renewal (RE)
+Post-Episode 13.1 mechanics with revised stat formulas and damage calculations.
 
-### What This SDK Does ✅
-- Calculates success rate, time to kill, damage numbers
-- Provides monster data (element, race, size, behavior)
-- Analyzes combat scenarios with factual outcomes
-- Returns pure statistics and calculations
+### Pre-Renewal (Pre-RE)
+Classic RO mechanics before Episode 13.1.
 
-### What This SDK Does NOT Do ❌
-- Make recommendations ("you should hunt X")
-- Provide opinions ("this is easy/hard")
-- Filter or rank monsters by suitability
-- Make strategic decisions for the user
+Configure via `Config.Mode`: `FormulaModeRenewal` or `FormulaModeClassic`
 
-**The SDK provides facts. You provide strategy.**
+## Regional Variants
+
+- **iRO**: International Ragnarok Online
+- **kRO**: Korean Ragnarok Online
+- **jRO**: Japanese Ragnarok Online
+
+Configure via `Config.Region`: "iro", "kro", or "jro"
+
+## Pure Data Philosophy
+
+This SDK returns **ONLY factual data**, never recommendations:
+
+✓ "Success rate: 85%"  
+✓ "Time to kill: 12.3 seconds"  
+✓ "Drop rate: 0.45 (45%)"  
+
+✗ "This is a good monster to hunt"  
+✗ "You should farm here"  
+✗ "This equipment is better"  
+
+Strategic decisions are left to the LLM consumer.
+
+## Performance
+
+- Monster/Item lookup: < 1ms
+- Search operations: < 100ms
+- Matchup analysis: < 5ms
+- Cached operations: < 1ms
+
+## Thread Safety
+
+The SDK is thread-safe for concurrent reads after initialization.
+
+## Error Handling
+
+The SDK provides structured error handling:
+
+```go
+monster, err := sdk.GetMonsterByID(99999, ragnarokSDK.FormulaModeRenewal)
+if err != nil {
+    // Check error type
+    if ragnarokSDK.IsNotFoundError(err) {
+        // Handle not found case
+    }
+    
+    // Extract detailed error info
+    var sdkErr *ragnarokSDK.SDKError
+    if errors.As(err, &sdkErr) {
+        fmt.Printf("Operation: %s\n", sdkErr.Op)
+        fmt.Printf("Code: %s\n", sdkErr.Code)
+    }
+}
+```
+
+Error types:
+- `ErrNotFound` - Entity not found
+- `ErrInvalidInput` - Invalid parameters
+- `ErrInvalidConfig` - Invalid configuration
+- `ErrUnsupportedMode` - Invalid formula mode
 
 ## Testing
 
@@ -114,38 +332,15 @@ go get github.com/lenaxia/goKoreCalcSDK
 # Run all tests
 go test ./...
 
-# Run tests with coverage
+# Run with coverage
 go test -cover ./...
 
-# Run tests with timeout (recommended)
-go test -timeout 30s ./...
-
-# Run tests with race detector
+# Run with race detector
 go test -race ./...
+
+# View examples
+go test -v -run Example
 ```
-
-## Project Status
-
-**Current Version**: Early Development  
-**Test Coverage**: 80%+ target  
-**Formula Accuracy**: ±5% tolerance vs official RO mechanics
-
-### Completed
-- ✅ rAthena YAML database loader
-- ✅ Basic monster/item lookup APIs
-- ✅ Core damage calculation formulas
-- ✅ Search and filtering
-
-### In Progress
-- 🔨 Additional combat formulas
-- 🔨 Comprehensive test coverage
-- 🔨 Performance optimization
-
-### Planned
-- 📋 Equipment bonus script parsing
-- 📋 Skill damage calculations
-- 📋 Status effect simulation
-- 📋 Party combat scenarios
 
 ## Contributing
 
@@ -155,7 +350,7 @@ This project follows strict development standards:
 - **Formula Accuracy**: All calculations validated against official RO mechanics
 - **Zero Technical Debt**: Complete implementations only, no TODOs or stubs
 
-See [README-LLM.md](README-LLM.md) for complete development guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for complete development guidelines.
 
 ## License
 

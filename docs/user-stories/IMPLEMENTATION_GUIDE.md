@@ -368,11 +368,11 @@ If gaps exist, provide detailed gap report for resolution.
 **Story Sequence**: 12 stories covering initialization, lookups, matchup analysis, documentation.
 
 **Key Files**:
-- `pkg/iroanalyzer/sdk.go` - Main SDK
-- `pkg/iroanalyzer/types.go` - Public types
-- `pkg/iroanalyzer/monster_api.go` - Monster methods
-- `pkg/iroanalyzer/item_api.go` - Item methods
-- `pkg/iroanalyzer/matchup_api.go` - Matchup methods
+- `pkg/ragnarokSDK/sdk.go` - Main SDK
+- `pkg/ragnarokSDK/types.go` - Public types
+- `pkg/ragnarokSDK/monster_api.go` - Monster methods
+- `pkg/ragnarokSDK/item_api.go` - Item methods
+- `pkg/ragnarokSDK/matchup_api.go` - Matchup methods
 
 **Critical Requirements**:
 - All types JSON-serializable

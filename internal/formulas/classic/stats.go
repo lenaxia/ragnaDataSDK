@@ -37,7 +37,7 @@ package classic
 //	VIT 100, Equipment 50 → (50, 120) // 100 + (100/5) = 100 + 20 = 120
 //
 // Reference: https://irowiki.org/classic/Defense
-func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (int, int) {
+func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (hardDEF int, softDEF int) {
 	// Validate inputs
 	if vit < 1 {
 		vit = 1
@@ -47,13 +47,13 @@ func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (int, int) {
 	}
 
 	// Hard DEF comes directly from equipment
-	hardDEF := equipmentDEF
+	hardDEF = equipmentDEF
 
 	// Soft DEF calculated from VIT stat
 	// Pre-Renewal Formula: VIT + (VIT / 5)
 	// Use integer division: 50 VIT → 50 + 10 = 60
 	// Note: This is DIFFERENT from Renewal which uses VIT + (VIT / 2)
-	softDEF := vit + (vit / 5)
+	softDEF = vit + (vit / 5)
 
 	// baseLevel parameter unused but included for interface compatibility
 	_ = baseLevel
@@ -94,7 +94,7 @@ func (p *Provider) CalculateDEF(baseLevel, vit, equipmentDEF int) (int, int) {
 //	INT 100, Equipment 50 → (50, 120) // 100 + (100/5) = 100 + 20 = 120
 //
 // Reference: https://irowiki.org/classic/Magic_Defense
-func (p *Provider) CalculateMDEF(baseLevel, intelligence, equipmentMDEF int) (int, int) {
+func (p *Provider) CalculateMDEF(baseLevel, intelligence, equipmentMDEF int) (hardMDEF int, softMDEF int) {
 	// Validate inputs
 	if intelligence < 1 {
 		intelligence = 1
@@ -104,12 +104,12 @@ func (p *Provider) CalculateMDEF(baseLevel, intelligence, equipmentMDEF int) (in
 	}
 
 	// Hard MDEF comes directly from equipment
-	hardMDEF := equipmentMDEF
+	hardMDEF = equipmentMDEF
 
 	// Soft MDEF calculated from INT stat
 	// Pre-Renewal Formula: INT + (INT / 5)
 	// Use integer division: 50 INT → 50 + 10 = 60
-	softMDEF := intelligence + (intelligence / 5)
+	softMDEF = intelligence + (intelligence / 5)
 
 	// baseLevel parameter unused but included for interface compatibility
 	_ = baseLevel
