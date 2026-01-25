@@ -6,7 +6,7 @@ on:
       - 'v*.*.*'
 
 env:
-  GO_VERSION: '1.21'
+  GO_VERSION: '1.23'
   RATHENA_REPO: 'https://github.com/rathena/rathena.git'
   RATHENA_BRANCH: 'master'
 
@@ -32,7 +32,7 @@ jobs:
         sha256sum rathena-db-official.tar.gz > rathena-db-official.tar.gz.sha256
         
     - name: Upload database artifacts
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: databases
         path: |
@@ -74,7 +74,7 @@ jobs:
         cache: true
         
     - name: Download database artifacts
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v4
       with:
         name: databases
         path: ./databases
@@ -147,7 +147,7 @@ jobs:
         fi
         
     - name: Upload release artifacts
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: release-${{ matrix.goos }}-${{ matrix.goarch }}-${{ matrix.db_variant }}
         path: |
@@ -175,7 +175,7 @@ jobs:
         echo "TAG=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
         
     - name: Download all release artifacts
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v4
       with:
         path: ./artifacts
         
