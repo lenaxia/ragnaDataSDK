@@ -498,10 +498,13 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 	// Parse AI field for behavior flags (rAthena uses AI codes)
 	// AI is a hex/decimal string representing behavior flags
 	// Common AI values:
-	//   01, 02, 03, 04 = Passive (attacks when attacked)
-	//   05-20 = Various assist behaviors
+	//   01 = Attack/Assist/ChangeTargetMelee
+	//   02 = Attack only (but some races like Insect assist anyway)
+	//   03 = Attack/Assist
+	//   04 = Attack/ChangeTargetMelee
+	//   05 = Attack/Assist/ChangeTargetMelee
+	//   17-20 = Various aggressive behaviors
 	//   21+ = Aggressive (attacks on sight) + various flags
-	// Simplified heuristic: AI >= 17 (decimal) typically means aggressive
 	if m.Ai != "" {
 		var aiNum int
 		fmt.Sscanf(m.Ai, "%d", &aiNum) // Try decimal first
@@ -511,13 +514,18 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 		}
 
 		// AI codes 17+ generally indicate aggressive behavior
-		// AI codes with certain bits indicate assist
-		// This is a simplified interpretation - full decoding would need bit flags
 		if aiNum >= 17 {
 			isAggressive = true
 		}
-		// AI 01, 03, 05, and others in 01-20 range often have assist
+
+		// Assist behavior: AI 01, 03, 05, or aggressive mobs
 		if aiNum == 1 || aiNum == 3 || aiNum == 5 || (aiNum >= 17 && aiNum <= 25) {
+			canAssist = true
+		}
+
+		// Special case: Insects with AI 02 typically assist each other
+		// This is race-based behavior in rAthena
+		if aiNum == 2 && m.Race == "Insect" {
 			canAssist = true
 		}
 	}
