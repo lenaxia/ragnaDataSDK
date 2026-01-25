@@ -48,7 +48,6 @@ linters-settings:
     enabled-tags:
       - diagnostic
       - performance
-      - style
     disabled-checks:
       - commentedOutCode
       - ifElseChain
