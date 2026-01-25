@@ -83,6 +83,16 @@ issues:
         - unused
         - unparam
         
+    # Exclude dupl from formula providers (intentional similar implementations)
+    - path: internal/formulas/
+      linters:
+        - dupl
+        
+    # Exclude dupl from database (intentional similar index building patterns)
+    - path: internal/database/
+      linters:
+        - dupl
+        
     # Exclude long lines in generated code
     - path: (pkg/ragnarokSDK/types\.go|internal/database/types\.go)
       linters:
