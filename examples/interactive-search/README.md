@@ -11,6 +11,7 @@ This is a sample application demonstrating the ragnaDataSDK in action. It provid
 - 🔍 **Monster Search** - Find monsters by name, ID, level, element, race, or size
 - 🗡️ **Item Search** - Find items by name, ID, type, attack, defense, or slots
 - 👥 **NPC Search** - Find NPCs by name (with wildcard support), map location, or category
+- 📍 **Spawn Location Tracking** - Find where monsters spawn and what spawns on each map
 - 💎 **Drop Source Search** - Find which monsters drop specific items
 - ⚔️ **Combat Matchup Analysis** - Analyze combat effectiveness against specific monsters
 - 🎯 **Suitable Monster Finder** - Find optimal farming targets for your character
@@ -62,6 +63,29 @@ go build -o interactive-search main.go
 /monster race:Demon
 /monster level:20-30 element:Fire race:Demon
 ```
+
+### Spawn Location Commands
+
+**Find where a monster spawns:**
+```
+/spawns Poring
+/spawns "Thief Bug Female"
+/spawns id:1002
+```
+
+**Find all monsters on a map:**
+```
+/map prt_fild08
+/map gef_dun00
+/map prontera
+```
+
+These commands show:
+- Which maps a monster spawns on
+- How many monsters spawn at each location
+- Spawn coordinates and areas
+- Respawn times
+- Total monster counts per map
 
 ### Item Commands
 
@@ -200,12 +224,51 @@ Found 231 NPC(s) on prontera:
 │ Behavior:  Aggro: false, Assist: false, Boss: false
 │ Rewards:   Base Exp: 2, Job Exp: 1
 │
+│ Spawn Locations:
+│   - prt_fild08
+│   - prt_fild01
+│   - prt_fild06
+│   ... and 17 more map(s) (use /spawns Poring for details)
+│
 │ Drops (9 items):
 │   - Jellopy                      (70.00%)
 │   - Sticky Mucus                 (10.00%)
 │   - Apple                        (7.50%)
 │   - Empty Bottle                 (5.00%)
 │   - Poring Card                  (0.01%)
+└─────────────────────────────────────────────────────────────────────────────
+
+> /spawns Poring
+
+┌─ Spawn Locations for Poring (ID: 1002) ────────────────────────────────
+│ Found on 20 map(s): prt_fild01, prt_fild06, prt_fild08, ...
+│
+│ Map: prt_fild08 (Total: 110 monsters)
+│   - Amount: 20 | Location: Anywhere on map | Respawn: 5s
+│   - Amount: 2 | Location: (305,233) ±(10,10) | Respawn: 15s
+│   - Amount: 5 | Location: (271,249) ±(20,20) | Respawn: 15s
+│
+│ Map: prt_fild01 (Total: 42 monsters)
+│   - Amount: 42 | Location: Anywhere on map | Respawn: 5s
+│
+│ Map: prt_fild06 (Total: 32 monsters)
+│   - Amount: 32 | Location: Anywhere on map | Respawn: 5s
+│
+└─────────────────────────────────────────────────────────────────────────────
+
+> /map prt_fild08
+
+┌─ Monster Spawns on prt_fild08 ────────────────────────────────────────
+│ Found 6 different monster type(s):
+│
+│ Monster                                   Count  Spawn Points
+│ ───────────────────────────────────────────────────────────────────────
+│ Poring                                      110            3
+│ Lunatic                                     110            3
+│ Fabre                                        60            3
+│ Condor                                       20            1
+│ Willow                                       10            1
+│ Spore                                        10            1
 └─────────────────────────────────────────────────────────────────────────────
 
 > /drops Jellopy

@@ -16,6 +16,7 @@ ragnaDataSDK is a Go library that provides factual game data and combat calculat
 - **Monster Lookup & Search**: Query monsters by ID, name, or filters (level, element, race, etc.)
 - **Item Lookup & Search**: Query items with complex filters
 - **NPC Lookup & Search**: Find NPCs by name, map location, or category
+- **Spawn Location Tracking**: Find where monsters spawn and what spawns on each map
 - **Drop Source Search**: Find which monsters drop specific items
 - **Matchup Analysis**: Calculate combat outcomes (success rate, time to kill, damage)
 - **Suitable Monster Finder**: Find optimal farming targets based on character stats
@@ -126,6 +127,9 @@ func main() {
 # Query a monster
 ragnadata monster Poring --db ~/rathena/db
 
+# Find where a monster spawns
+ragnadata spawns Poring --db ~/rathena/db
+
 # Analyze combat matchup
 ragnadata matchup character.json "Orc Warrior" --db ~/rathena/db
 
@@ -146,6 +150,21 @@ Flags:
   --db string     Path to rAthena database directory
   --mode string   Formula mode: re (Renewal) or pre-re (Classic) (default "re")
   --json          Output in JSON format
+```
+
+**Spawn Location Query**
+```bash
+ragnadata spawns <monster-name-or-id> [flags]
+
+Flags:
+  --db string     Path to rAthena database directory
+  --mode string   Formula mode: re or pre-re (default "re")
+  --json          Output in JSON format
+
+Examples:
+  ragnadata spawns Poring
+  ragnadata spawns 1002
+  ragnadata spawns "Thief Bug Female" --json
 ```
 
 **Combat Matchup Analysis**
@@ -228,6 +247,29 @@ weapons, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
 droppers, err := sdk.GetMonstersDropping(909, 0.10, ragnarokSDK.FormulaModeRenewal) // Jellopy, 10%+
 for _, dropper := range droppers {
     fmt.Printf("%s: %.1f%%\n", dropper.Monster.Name, dropper.DropRate*100)
+}
+```
+
+### Spawn Location Queries
+
+```go
+// Find where a monster spawns
+locations, err := sdk.GetMonsterSpawnLocations(1002, ragnarokSDK.FormulaModeRenewal) // Poring
+if err == nil {
+    fmt.Printf("%s spawns on %d maps\n", locations.MonsterName, len(locations.Maps))
+    for _, spawn := range locations.Spawns {
+        fmt.Printf("  - %s: %d monsters\n", spawn.Map, spawn.Amount)
+    }
+}
+
+// Find all monsters on a map
+mapSpawns, err := sdk.GetMapSpawns("prt_fild08", ragnarokSDK.FormulaModeRenewal)
+if err == nil {
+    fmt.Printf("Found %d monster types on %s:\n", len(mapSpawns.Monsters), mapSpawns.Map)
+    for _, monster := range mapSpawns.Monsters {
+        fmt.Printf("  - %s: %d total (%d spawn points)\n", 
+            monster.MonsterName, monster.TotalCount, monster.SpawnLocations)
+    }
 }
 ```
 
