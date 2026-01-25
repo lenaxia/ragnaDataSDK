@@ -213,6 +213,10 @@ Combat Analysis:
   /matchup <char-file> <monster>     - Analyze combat matchup
   /find <char-file>                  - Find suitable monsters for character
   /find <char-file> success:<min>    - Filter by min success rate (0-100)
+  /find <char-file> ttk:<max>        - Filter by max time to kill (seconds)
+  /find <char-file> spawns:<min>     - Filter by min total spawn count
+  /find <char-file> maps:<min>       - Filter by min number of maps
+  /find <char-file> map:<name>       - Filter to specific map
 
 Utility:
   /help                              - Show this help message
@@ -234,6 +238,7 @@ Examples:
   /drops Jellopy rate:5                 # Common drops at 5%+
   /matchup character.json "Orc Warrior"
   /find character.json success:80
+  /find character.json success:80 spawns:100 map:prt_fild08
 
 Tips:
   - Use quotes for names with spaces: /monster "Orc Warrior"
@@ -701,8 +706,8 @@ func (t *SearchTool) analyzeMatchup(args []string) {
 
 func (t *SearchTool) findSuitable(args []string) {
 	if len(args) == 0 {
-		fmt.Println("Usage: /find <character-file> [success:<min>] [ttk:<max>]")
-		fmt.Println("Example: /find character.json success:80 ttk:15")
+		fmt.Println("Usage: /find <character-file> [success:<min>] [ttk:<max>] [spawns:<min>] [maps:<min>] [map:<name>]")
+		fmt.Println("Example: /find character.json success:80 ttk:15 spawns:100 map:prt_fild08")
 		return
 	}
 
@@ -710,6 +715,9 @@ func (t *SearchTool) findSuitable(args []string) {
 	mode := ragnarokSDK.FormulaMode(t.mode)
 	minSuccess := 70.0
 	maxTTK := 0.0
+	minSpawns := 0
+	minMaps := 0
+	spawnMap := ""
 
 	// Parse filters
 	for _, arg := range args[1:] {
@@ -721,6 +729,16 @@ func (t *SearchTool) findSuitable(args []string) {
 			if val, err := strconv.ParseFloat(strings.TrimPrefix(arg, "ttk:"), 64); err == nil {
 				maxTTK = val
 			}
+		} else if strings.HasPrefix(arg, "spawns:") {
+			if val, err := strconv.Atoi(strings.TrimPrefix(arg, "spawns:")); err == nil {
+				minSpawns = val
+			}
+		} else if strings.HasPrefix(arg, "maps:") {
+			if val, err := strconv.Atoi(strings.TrimPrefix(arg, "maps:")); err == nil {
+				minMaps = val
+			}
+		} else if strings.HasPrefix(arg, "map:") {
+			spawnMap = strings.TrimPrefix(arg, "map:")
 		}
 	}
 
@@ -744,6 +762,36 @@ func (t *SearchTool) findSuitable(args []string) {
 		return
 	}
 
+	// Apply spawn location filters if specified
+	if minSpawns > 0 || minMaps > 0 || spawnMap != "" {
+		filtered := make([]ragnarokSDK.SuitableMonster, 0)
+		for _, result := range results {
+			// Check minimum spawn count
+			if minSpawns > 0 && result.Monster.TotalSpawnCount < minSpawns {
+				continue
+			}
+			// Check minimum map count
+			if minMaps > 0 && result.Monster.SpawnMapCount < minMaps {
+				continue
+			}
+			// Check specific map
+			if spawnMap != "" {
+				found := false
+				for _, spawn := range result.Monster.SpawnLocations {
+					if spawn.Map == spawnMap {
+						found = true
+						break
+					}
+				}
+				if !found {
+					continue
+				}
+			}
+			filtered = append(filtered, result)
+		}
+		results = filtered
+	}
+
 	if len(results) == 0 {
 		fmt.Println("No suitable monsters found matching criteria")
 		return
@@ -754,6 +802,15 @@ func (t *SearchTool) findSuitable(args []string) {
 	fmt.Printf("(Min success: %.0f%%", minSuccess)
 	if maxTTK > 0 {
 		fmt.Printf(", Max TTK: %.0fs", maxTTK)
+	}
+	if minSpawns > 0 {
+		fmt.Printf(", Min spawns: %d", minSpawns)
+	}
+	if minMaps > 0 {
+		fmt.Printf(", Min maps: %d", minMaps)
+	}
+	if spawnMap != "" {
+		fmt.Printf(", Map: %s", spawnMap)
 	}
 	fmt.Println(")")
 	fmt.Println(strings.Repeat("─", 90))

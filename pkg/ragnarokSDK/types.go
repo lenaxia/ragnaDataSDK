@@ -901,6 +901,23 @@ type MonsterSearchQuery struct {
 	// nil = ignore, true = only plants, false = only non-plants
 	IsPlant *bool `json:"is_plant,omitempty"`
 
+	// ===== Spawn Location Filtering =====
+
+	// MinSpawnCount is the minimum total spawn count across all maps (inclusive).
+	// 0 = no minimum.
+	// Useful for finding common monsters with many spawns.
+	MinSpawnCount int `json:"min_spawn_count,omitempty"`
+
+	// MinMapCount is the minimum number of unique maps where the monster spawns (inclusive).
+	// 0 = no minimum.
+	// Useful for finding widely available monsters.
+	MinMapCount int `json:"min_map_count,omitempty"`
+
+	// SpawnMap filters to monsters that spawn on a specific map.
+	// Empty = no map filtering.
+	// Example: "prt_fild08"
+	SpawnMap string `json:"spawn_map,omitempty"`
+
 	// ===== Pagination =====
 
 	// Limit is the maximum number of results (0 = no limit).

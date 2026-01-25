@@ -220,6 +220,7 @@ output:
 ### Monster Search
 
 ```go
+// Basic search by level and element
 results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
     MinLevel: 20,
     MaxLevel: 30,
@@ -227,6 +228,19 @@ results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
     Races:    []string{"Demon"},
     SortBy:   "base_exp",
     Limit:    10,
+}, ragnarokSDK.FormulaModeRenewal)
+
+// Search by spawn availability
+commonMonsters, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+    MinSpawnCount: 100,  // At least 100 total spawns
+    MinMapCount:   5,    // Spawns on at least 5 different maps
+    SortBy:        "level",
+}, ragnarokSDK.FormulaModeRenewal)
+
+// Find monsters on a specific map
+fieldMonsters, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+    SpawnMap: "prt_fild08",  // Only monsters spawning on Prontera Field 08
+    MaxLevel: 30,
 }, ragnarokSDK.FormulaModeRenewal)
 ```
 

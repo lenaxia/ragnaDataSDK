@@ -164,11 +164,17 @@ The `rate` filter is the minimum drop rate (0.0-1.0 where 0.01 = 1%).
 /find character-swordman.json
 /find character-archer.json success:80
 /find character-mage.json success:70 ttk:15
+/find character-acolyte.json success:80 spawns:100
+/find character-merchant.json success:75 map:prt_fild08
+/find character-thief.json success:80 spawns:50 maps:5
 ```
 
 Filters:
 - `success:<min>` - Minimum success rate (0-100), default: 70
 - `ttk:<max>` - Maximum time to kill in seconds
+- `spawns:<min>` - Minimum total spawn count across all maps
+- `maps:<min>` - Minimum number of unique maps where monster spawns
+- `map:<name>` - Only monsters that spawn on the specified map
 
 ### Utility Commands
 

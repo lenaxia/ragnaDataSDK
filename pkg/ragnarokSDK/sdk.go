@@ -162,6 +162,26 @@ func (s *SDK) SearchMonsters(query MonsterSearchQuery, mode FormulaMode) ([]*Mon
 			continue
 		}
 
+		// Apply spawn location filters
+		if query.MinSpawnCount > 0 && monsterInfo.TotalSpawnCount < query.MinSpawnCount {
+			continue
+		}
+		if query.MinMapCount > 0 && monsterInfo.SpawnMapCount < query.MinMapCount {
+			continue
+		}
+		if query.SpawnMap != "" {
+			found := false
+			for _, spawn := range monsterInfo.SpawnLocations {
+				if spawn.Map == query.SpawnMap {
+					found = true
+					break
+				}
+			}
+			if !found {
+				continue
+			}
+		}
+
 		monsters = append(monsters, monsterInfo)
 	}
 

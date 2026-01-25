@@ -1279,3 +1279,247 @@ func BenchmarkSearchMonsters_ComplexQuery(b *testing.B) {
 		}
 	}
 }
+
+// =============================================================================
+// Spawn Location Filtering Tests
+// =============================================================================
+
+// TestSearchMonsters_SpawnCountFilter tests filtering by minimum spawn count
+func TestSearchMonsters_SpawnCountFilter(t *testing.T) {
+	sdk := setupTestSDK(t)
+
+	tests := []struct {
+		name          string
+		minSpawnCount int
+		wantErr       bool
+	}{
+		{
+			name:          "at least 100 spawns",
+			minSpawnCount: 100,
+			wantErr:       false,
+		},
+		{
+			name:          "at least 500 spawns",
+			minSpawnCount: 500,
+			wantErr:       false,
+		},
+		{
+			name:          "at least 1000 spawns",
+			minSpawnCount: 1000,
+			wantErr:       false,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			results, err := sdk.SearchMonsters(MonsterSearchQuery{
+				MinSpawnCount: tt.minSpawnCount,
+			}, FormulaModeRenewal)
+
+			if tt.wantErr {
+				if err == nil {
+					t.Error("Expected error but got none")
+				}
+				return
+			}
+
+			if err != nil {
+				t.Fatalf("SearchMonsters failed: %v", err)
+			}
+
+			// Verify all results meet minimum spawn count
+			for _, monster := range results {
+				if monster.TotalSpawnCount < tt.minSpawnCount {
+					t.Errorf("Monster %s has %d spawns, expected at least %d",
+						monster.Name, monster.TotalSpawnCount, tt.minSpawnCount)
+				}
+			}
+		})
+	}
+}
+
+// TestSearchMonsters_MapCountFilter tests filtering by minimum map count
+func TestSearchMonsters_MapCountFilter(t *testing.T) {
+	sdk := setupTestSDK(t)
+
+	tests := []struct {
+		name        string
+		minMapCount int
+		wantErr     bool
+	}{
+		{
+			name:        "at least 5 maps",
+			minMapCount: 5,
+			wantErr:     false,
+		},
+		{
+			name:        "at least 10 maps",
+			minMapCount: 10,
+			wantErr:     false,
+		},
+		{
+			name:        "at least 20 maps",
+			minMapCount: 20,
+			wantErr:     false,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			results, err := sdk.SearchMonsters(MonsterSearchQuery{
+				MinMapCount: tt.minMapCount,
+			}, FormulaModeRenewal)
+
+			if tt.wantErr {
+				if err == nil {
+					t.Error("Expected error but got none")
+				}
+				return
+			}
+
+			if err != nil {
+				t.Fatalf("SearchMonsters failed: %v", err)
+			}
+
+			// Verify all results meet minimum map count
+			for _, monster := range results {
+				if monster.SpawnMapCount < tt.minMapCount {
+					t.Errorf("Monster %s spawns on %d maps, expected at least %d",
+						monster.Name, monster.SpawnMapCount, tt.minMapCount)
+				}
+			}
+		})
+	}
+}
+
+// TestSearchMonsters_SpawnMapFilter tests filtering by specific map
+func TestSearchMonsters_SpawnMapFilter(t *testing.T) {
+	sdk := setupTestSDK(t)
+
+	tests := []struct {
+		name     string
+		spawnMap string
+		wantErr  bool
+	}{
+		{
+			name:     "prt_fild08",
+			spawnMap: "prt_fild08",
+			wantErr:  false,
+		},
+		{
+			name:     "gef_fild00",
+			spawnMap: "gef_fild00",
+			wantErr:  false,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			results, err := sdk.SearchMonsters(MonsterSearchQuery{
+				SpawnMap: tt.spawnMap,
+			}, FormulaModeRenewal)
+
+			if tt.wantErr {
+				if err == nil {
+					t.Error("Expected error but got none")
+				}
+				return
+			}
+
+			if err != nil {
+				t.Fatalf("SearchMonsters failed: %v", err)
+			}
+
+			// Verify all results spawn on the specified map
+			for _, monster := range results {
+				found := false
+				for _, spawn := range monster.SpawnLocations {
+					if spawn.Map == tt.spawnMap {
+						found = true
+						break
+					}
+				}
+				if !found {
+					t.Errorf("Monster %s does not spawn on map %s",
+						monster.Name, tt.spawnMap)
+				}
+			}
+		})
+	}
+}
+
+// TestSearchMonsters_CombinedSpawnFilters tests combining multiple spawn filters
+func TestSearchMonsters_CombinedSpawnFilters(t *testing.T) {
+	sdk := setupTestSDK(t)
+
+	// Find monsters with at least 100 spawns on at least 5 maps
+	results, err := sdk.SearchMonsters(MonsterSearchQuery{
+		MinSpawnCount: 100,
+		MinMapCount:   5,
+	}, FormulaModeRenewal)
+
+	if err != nil {
+		t.Fatalf("SearchMonsters failed: %v", err)
+	}
+
+	// Verify all results meet both criteria
+	for _, monster := range results {
+		if monster.TotalSpawnCount < 100 {
+			t.Errorf("Monster %s has %d spawns, expected at least 100",
+				monster.Name, monster.TotalSpawnCount)
+		}
+		if monster.SpawnMapCount < 5 {
+			t.Errorf("Monster %s spawns on %d maps, expected at least 5",
+				monster.Name, monster.SpawnMapCount)
+		}
+	}
+}
+
+// TestSearchMonsters_SpawnFiltersWithOtherFilters tests spawn filters combined with other filters
+func TestSearchMonsters_SpawnFiltersWithOtherFilters(t *testing.T) {
+	sdk := setupTestSDK(t)
+
+	// Find Fire element monsters with at least 50 spawns
+	results, err := sdk.SearchMonsters(MonsterSearchQuery{
+		Elements:      []string{"Fire"},
+		MinSpawnCount: 50,
+	}, FormulaModeRenewal)
+
+	if err != nil {
+		t.Fatalf("SearchMonsters failed: %v", err)
+	}
+
+	// Verify all results meet both criteria
+	for _, monster := range results {
+		if monster.Element != "Fire" {
+			t.Errorf("Monster %s has element %s, expected Fire",
+				monster.Name, monster.Element)
+		}
+		if monster.TotalSpawnCount < 50 {
+			t.Errorf("Monster %s has %d spawns, expected at least 50",
+				monster.Name, monster.TotalSpawnCount)
+		}
+	}
+}
+
+// TestSearchMonsters_NoSpawnData tests filtering when some monsters have no spawn data
+func TestSearchMonsters_NoSpawnData(t *testing.T) {
+	sdk := setupTestSDK(t)
+
+	// Search with spawn filters should exclude monsters with no spawn data
+	results, err := sdk.SearchMonsters(MonsterSearchQuery{
+		MinSpawnCount: 1,
+	}, FormulaModeRenewal)
+
+	if err != nil {
+		t.Fatalf("SearchMonsters failed: %v", err)
+	}
+
+	// Verify all results have at least some spawn data
+	for _, monster := range results {
+		if monster.TotalSpawnCount == 0 {
+			t.Errorf("Monster %s has no spawn data but passed MinSpawnCount=1 filter",
+				monster.Name)
+		}
+	}
+}
