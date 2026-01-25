@@ -14,7 +14,6 @@ linters:
     - gofmt         # Check formatting
     - goimports     # Check imports
     - misspell      # Check for misspelled words
-    - gocritic      # Opinionated Go linter
     - gocyclo       # Cyclomatic complexity
     - dupl          # Duplicate code detection
     - gosec         # Security issues
@@ -23,6 +22,7 @@ linters:
     
   disable:
     - typecheck     # Disabled because it conflicts with generics in some cases
+    - gocritic      # Disabled - produces too many style suggestions
 
 linters-settings:
   errcheck:
