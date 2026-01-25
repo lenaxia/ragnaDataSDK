@@ -309,9 +309,9 @@ func (t *SearchTool) searchMonster(args []string) {
 	fmt.Printf("Found %d monster(s):\n", len(results))
 	fmt.Println(strings.Repeat("─", 80))
 	for i, m := range results {
-		fmt.Printf("%2d. %-20s [ID: %5d] Lv %-3d | %s/%s/%s | HP: %-7d | Exp: %d/%d\n",
+		fmt.Printf("%2d. %-20s [ID: %5d] Lv %-3d | %s%d/%s/%s | HP: %-7d | Exp: %d/%d\n",
 			i+1, m.Name, m.ID, m.Level,
-			m.Element, m.Race, m.Size,
+			m.Element, m.ElementLevel, m.Race, m.Size,
 			m.HP, m.BaseExp, m.JobExp)
 	}
 }
@@ -594,13 +594,14 @@ func (t *SearchTool) searchDrops(args []string) {
 	fmt.Println(strings.Repeat("─", 80))
 
 	for i, drop := range results {
-		fmt.Printf("%2d. %-25s [ID: %5d] Lv %-3d | Drop: %6.4f%% | %s/%s\n",
+		fmt.Printf("%2d. %-25s [ID: %5d] Lv %-3d | Drop: %6.4f%% | %s%d/%s\n",
 			i+1,
 			drop.Monster.Name,
 			drop.Monster.ID,
 			drop.Monster.Level,
 			drop.DropRate*100,
 			drop.Monster.Element,
+			drop.Monster.ElementLevel,
 			drop.Monster.Race)
 	}
 }
@@ -726,14 +727,15 @@ func (t *SearchTool) findSuitable(args []string) {
 	fmt.Println(strings.Repeat("─", 90))
 
 	for i, result := range results {
-		fmt.Printf("%2d. %-20s Lv %-3d | Success: %5.1f%% | TTK: %5.1fs | Exp/s: %6.1f | %s\n",
+		fmt.Printf("%2d. %-20s Lv %-3d | Success: %5.1f%% | TTK: %5.1fs | Exp/s: %6.1f | %s%d\n",
 			i+1,
 			result.Monster.Name,
 			result.Monster.Level,
 			result.Matchup.SuccessRate*100,
 			result.Matchup.TimeToKill,
 			result.ExpPerSecond,
-			result.Monster.Element)
+			result.Monster.Element,
+			result.Monster.ElementLevel)
 	}
 }
 
