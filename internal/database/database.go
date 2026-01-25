@@ -94,7 +94,8 @@ func (db *Database) Load(dbPath string) error {
 	}
 
 	// Build drop index (US-1.5)
-	if err := db.buildDropTables(); err != nil {
+	err = db.buildDropTables()
+	if err != nil {
 		return fmt.Errorf("failed to build drop tables: %w", err)
 	}
 

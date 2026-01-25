@@ -320,7 +320,13 @@ func (c *Calculator) normalizeElement(element string, level int) (string, int) {
 	}
 
 	// Normalize to Title case for case-insensitive matching
-	normalized := strings.Title(strings.ToLower(element))
+	var normalized string
+	lower := strings.ToLower(element)
+	if len(lower) > 0 {
+		normalized = strings.ToUpper(string(lower[0])) + lower[1:]
+	} else {
+		normalized = ""
+	}
 
 	validElements := map[string]bool{
 		"Neutral": true, "Water": true, "Earth": true, "Fire": true,

@@ -587,22 +587,8 @@ func TestSearchMonsters_Sorting(t *testing.T) {
 
 			// Verify sorting
 			for i := 0; i < len(results)-1; i++ {
-				var lessFunc bool
-				switch tt.sortBy {
-				case "level", "": // Default is level
-					lessFunc = results[i].Level <= results[i+1].Level
-				case "base_exp":
-					lessFunc = results[i].BaseExp <= results[i+1].BaseExp
-				case "name":
-					lessFunc = results[i].Name <= results[i+1].Name
-				}
-
-				if tt.sortOrder == "desc" {
-					lessFunc = !lessFunc
-				}
-
 				// For ascending: current should be <= next
-				// For descending: current should be >= next (inverted lessFunc)
+				// For descending: current should be >= next
 				if tt.sortOrder == "asc" {
 					switch tt.sortBy {
 					case "level", "":
