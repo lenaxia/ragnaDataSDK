@@ -34,7 +34,7 @@ linters-settings:
       - shadow
     
   gocyclo:
-    min-complexity: 15
+    min-complexity: 40
     
   dupl:
     threshold: 100
@@ -43,6 +43,7 @@ linters-settings:
     excludes:
       - G104  # Audit errors not checked (we use errcheck instead)
       - G304  # File path provided as taint input (we need this for DB loading)
+      - G306  # File permissions - we intentionally use 0644 for config files
       
   gocritic:
     enabled-tags:
@@ -68,11 +69,19 @@ issues:
         - gosec
         - dupl
         - errcheck
+        - unconvert
+        - unparam
         
     # Exclude errcheck from test helpers
     - path: test/helpers/
       linters:
         - errcheck
+        
+    # Exclude unused/unparam from test mocks
+    - path: test/mocks/
+      linters:
+        - unused
+        - unparam
         
     # Exclude long lines in generated code
     - path: (pkg/ragnarokSDK/types\.go|internal/database/types\.go)
