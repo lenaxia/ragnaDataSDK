@@ -111,8 +111,40 @@ func (t *SearchTool) run() {
 	}
 }
 
+// parseArgs splits a command line into arguments, respecting quoted strings.
+// Example: `/drops "Orc Warrior Card" rate:0.01` returns ["/drops", "Orc Warrior Card", "rate:0.01"]
+func parseArgs(input string) []string {
+	var args []string
+	var current strings.Builder
+	inQuotes := false
+
+	for i := 0; i < len(input); i++ {
+		c := input[i]
+
+		switch c {
+		case '"':
+			inQuotes = !inQuotes
+		case ' ', '\t':
+			if inQuotes {
+				current.WriteByte(c)
+			} else if current.Len() > 0 {
+				args = append(args, current.String())
+				current.Reset()
+			}
+		default:
+			current.WriteByte(c)
+		}
+	}
+
+	if current.Len() > 0 {
+		args = append(args, current.String())
+	}
+
+	return args
+}
+
 func (t *SearchTool) handleCommand(input string) {
-	parts := strings.Fields(input)
+	parts := parseArgs(input)
 	if len(parts) == 0 {
 		return
 	}
