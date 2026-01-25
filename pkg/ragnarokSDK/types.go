@@ -344,6 +344,13 @@ type MonsterInfo struct {
 	// Only awarded to the player who dealt the most damage.
 	// Empty for non-boss monsters.
 	MvpDrops []ItemDrop `json:"mvp_drops,omitempty"`
+
+	// ===== Spawn Locations =====
+
+	// SpawnLocations is the list of maps where this monster spawns.
+	// Includes spawn counts, coordinates, and respawn times.
+	// Empty if no spawn data is available or loaded.
+	SpawnLocations []SpawnInfo `json:"spawn_locations,omitempty"`
 }
 
 // ItemDrop represents an item drop from a monster.

@@ -556,6 +556,25 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 		canAssist = (mode & MD_ASSIST) != 0
 	}
 
+	// Get spawn locations for this monster
+	spawnLocations := make([]SpawnInfo, 0)
+	internalSpawns := s.dbMgr.GetSpawnsByMonsterID(m.ID, toInternalMode(mode))
+	for _, spawn := range internalSpawns {
+		spawnLocations = append(spawnLocations, SpawnInfo{
+			MonsterID:       spawn.MonsterID,
+			MonsterName:     spawn.MonsterName,
+			Map:             spawn.Map,
+			X:               spawn.X,
+			Y:               spawn.Y,
+			Width:           spawn.Width,
+			Height:          spawn.Height,
+			Amount:          spawn.Amount,
+			RespawnTime:     spawn.RespawnTime,
+			RespawnVariance: spawn.RespawnVariance,
+			SourceFile:      spawn.SourceFile,
+		})
+	}
+
 	return &MonsterInfo{
 		ID:              m.ID,
 		AegisName:       m.AegisName,
@@ -599,6 +618,7 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 		IsPlant:         isPlant,
 		Drops:           drops,
 		MvpDrops:        mvpDrops,
+		SpawnLocations:  spawnLocations,
 	}
 }
 
