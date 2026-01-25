@@ -40,9 +40,23 @@ go install github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc@latest
 
 ## Requirements
 
-- Go 1.21 or higher
+- Go 1.23 or higher
 - rAthena database files (clone from https://github.com/rathena/rathena)
 - ~100MB memory for database
+
+## For Contributors
+
+**Quick setup:**
+```bash
+git clone https://github.com/lenaxia/goKoreCalcSDK.git
+cd goKoreCalcSDK
+make setup  # Installs tools and sets up pre-commit hooks
+make ci     # Runs full CI checks locally
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+
+**For LLM Agents:** Always run `make fmt` before committing. See [CONTRIBUTING.md](CONTRIBUTING.md) for common pitfalls.
 
 ## Quick Start
 

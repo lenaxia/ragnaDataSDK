@@ -16,11 +16,29 @@ Thank you for your interest in contributing to goKoreCalcSDK! This document prov
 
 This project follows professional software engineering standards. Be respectful, collaborative, and constructive in all interactions.
 
+## For LLM Agents 🤖
+
+**Quick Commands for AI Assistants:**
+```bash
+make setup      # Setup everything (first time)
+make fmt        # Format code (ALWAYS before commit)
+make ci         # Run full CI locally
+make pre-commit # Pre-commit checks (fmt + lint + test)
+```
+
+**Common Pitfalls:**
+- ⚠️ Run `gofmt -s -w .` before every commit
+- ⚠️ Use `=` not `:=` when reusing error variables (shadow check)
+- ⚠️ Example tests match EXACT output (database changes break them)
+- ⚠️ Use `internal/logger` not `fmt.Fprintf(os.Stderr, ...)` for warnings
+
+See [Linting Philosophy](#linting-philosophy) section below for details.
+
 ## Getting Started
 
 ### Prerequisites
 
-- Go 1.21 or higher
+- Go 1.23 or higher (pinned version)
 - rAthena database files for testing
 - Git for version control
 - Familiarity with Ragnarok Online game mechanics
@@ -32,11 +50,15 @@ This project follows professional software engineering standards. Be respectful,
 git clone https://github.com/lenaxia/goKoreCalcSDK.git
 cd goKoreCalcSDK
 
-# Install dependencies
+# Install dependencies and setup hooks
+make setup
+
+# Or manually:
 go mod download
+./scripts/setup-hooks.sh
 
 # Run tests to verify setup
-go test ./...
+make test
 ```
 
 ## Development Standards
@@ -108,20 +130,87 @@ return &MatchupResult{
 
 Follow standard Go conventions:
 
-- Use `gofmt` for formatting
-- Use `golint` for linting
+- Use `gofmt -s` for formatting (simplified)
+- Use `golangci-lint` for linting
 - Follow [Effective Go](https://golang.org/doc/effective_go)
 - Follow [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments)
 
 ```bash
-# Format code
-go fmt ./...
+# Format code (ALWAYS run before commit)
+make fmt
 
 # Run linter
-golint ./...
+make lint
 
-# Run vet
-go vet ./...
+# Run everything
+make ci
+```
+
+## Linting Philosophy
+
+We balance **code quality** with **practicality**:
+
+### ✅ Enabled Linters (Keep These Clean)
+- **errcheck**: Catch unchecked errors (critical)
+- **govet**: Catch common mistakes and bugs  
+- **staticcheck**: Static analysis for bugs
+- **gosec**: Security vulnerability detection
+- **gofmt**: Code formatting consistency
+- **goimports**: Import statement formatting
+- **gocyclo**: Complexity check (threshold: 40)
+- **gosimple**: Simplification suggestions
+- **unused**: Dead code detection
+
+### ❌ Disabled Linters (Intentionally)
+- **gocritic (style rules)**: Too opinionated, creates maintenance burden
+  - We keep diagnostic/performance but disable style checks
+- **dupl (in formulas/)**: Physical and magical damage use same formula (intentional)
+- **dupl (in database/)**: Index building has similar patterns (intentional)  
+- **unused/unparam (in test/mocks/)**: Mocks implement full interfaces (required)
+- **G306 (gosec)**: File permissions - we intentionally use 0644 for config files
+
+**Why?** Focus on correctness over style. Reduce LLM/developer friction.
+
+### Common Issues & Solutions
+
+#### Shadow Variables ⚠️
+```go
+// ❌ BAD - creates shadow
+err := doThing1()
+if err := doThing2(); err != nil { // shadows outer err!
+    return err
+}
+
+// ✅ GOOD - reuse variable  
+err := doThing1()
+if err != nil {
+    return err
+}
+err = doThing2()
+if err != nil {
+    return err
+}
+```
+
+#### Example Tests Are Fragile ⚠️
+```go
+// Example tests match EXACT output
+func ExampleSDK_SearchMonsters() {
+    // ... code ...
+    // Output:
+    // Red Plant (Level 1)  // Must match exactly, including whitespace!
+}
+```
+**Impact**: Changing database data or adding warnings breaks example tests.
+
+#### Logger Usage ⚠️
+```go
+// ❌ Don't use fmt for warnings (breaks example tests)
+fmt.Fprintf(os.Stderr, "Warning: %s\n", msg)
+
+// ✅ Use logger (respects GOKORECALC_DEBUG env var)
+import "github.com/lenaxia/goKoreCalcSDK/internal/logger"
+logger.Warnf("Warning: %s", msg)
 ```
 
 ### 5. Error Handling
@@ -276,29 +365,35 @@ func ExampleSDK_GetMonsterByID() {
 
 ### 1. Before Submitting
 
-- [ ] All tests pass: `go test ./...`
-- [ ] Code is formatted: `go fmt ./...`
-- [ ] Linter passes: `golint ./...`
-- [ ] Test coverage is adequate
+Run the pre-commit checks:
+```bash
+make pre-commit
+```
+
+This runs:
+- [ ] Code formatting: `gofmt -s -w .`
+- [ ] All tests pass: `go test -short ./...`
+- [ ] Linter passes: `golangci-lint run`
+- [ ] Test coverage is adequate (80%+)
 - [ ] Documentation is updated
 - [ ] Examples are provided for new features
 
 ### 2. Commit Messages
 
-Use clear, descriptive commit messages:
-
+Use conventional commits format:
 ```
-Add FindSuitableMonsters API
+feat: add FindSuitableMonsters API
 
 Implements US-6.8 to find monsters suitable for farming based on
-character stats and efficiency criteria. Includes sorting by
-exp/sec and configurable success rate thresholds.
+character stats and efficiency criteria.
 
 - Add FindSuitableMonsters method
-- Add SuitabilityCriteria type
-- Add SuitableMonster result type
+- Add SuitabilityCriteria type  
 - Add comprehensive tests
+- Update documentation
 ```
+
+Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`
 
 ### 3. Pull Request Template
 
@@ -363,6 +458,26 @@ func calculateDamage(atk, str int, elem, size float64) int {
     // Implementation
 }
 ```
+
+## Makefile Commands
+
+All common development tasks have Makefile targets:
+
+| Command | Description |
+|---------|-------------|
+| `make setup` | Install tools and setup pre-commit hooks (first time) |
+| `make fmt` | Format all Go files with `gofmt -s` |
+| `make lint` | Run golangci-lint |
+| `make test` | Run all tests |
+| `make test-short` | Run tests without race detector (faster) |
+| `make test-race` | Run tests with race detector (slower, thorough) |
+| `make ci` | Run full CI checks locally (fmt + lint + test) |
+| `make build` | Build the CLI tool |
+| `make clean` | Remove build artifacts |
+| `make pre-commit` | Run pre-commit checks (use before `git commit`) |
+| `make help` | Show all available commands |
+
+**For LLMs:** Always run `make fmt` before generating code diffs.
 
 ## Questions?
 
