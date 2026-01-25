@@ -53,6 +53,12 @@ linters-settings:
       - commentedOutCode
       - ifElseChain
       - hugeParam
+      - rangeValCopy
+      - ptrToRefParam
+      - preferStringWriter
+      - equalFold
+      - paramTypeCombine
+      - unnamedResult
       
 issues:
   exclude-rules:
