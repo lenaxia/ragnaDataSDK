@@ -28,10 +28,10 @@ Shows success rate, time to kill, and farming efficiency for each monster.
 Results are sorted by efficiency (exp per second) by default.
 
 Examples:
-  gokorecalc find char.json
-  gokorecalc find char.json --min-success 80
-  gokorecalc find char.json --max-level 50
-  gokorecalc find char.json --format csv --output targets.csv`,
+  ragnadata find char.json
+  ragnadata find char.json --min-success 80
+  ragnadata find char.json --max-level 50
+  ragnadata find char.json --format csv --output targets.csv`,
 		Args: cobra.ExactArgs(1),
 		RunE: runFindCommand,
 	}

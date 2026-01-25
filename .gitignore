@@ -1,1 +1,30 @@
 /node_modules
+
+# Compiled binaries
+/bin/
+gokorecalc
+ragnadata
+*.exe
+*.test
+*.out
+
+# Test coverage
+coverage.txt
+coverage.out
+coverage.html
+*.coverprofile
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/

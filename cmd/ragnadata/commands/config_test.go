@@ -87,7 +87,7 @@ func TestConfigCommand(t *testing.T) {
 		err := cmd.Execute()
 		require.NoError(t, err)
 
-		configFile := filepath.Join(tmpHome, ".gokorecalc", "config.yaml")
+		configFile := filepath.Join(tmpHome, ".ragnadata", "config.yaml")
 		assert.FileExists(t, configFile)
 
 		content, err := os.ReadFile(configFile)
@@ -101,7 +101,7 @@ func TestConfigCommand(t *testing.T) {
 		os.Setenv("HOME", tmpHome)
 		defer os.Unsetenv("HOME")
 
-		configDir := filepath.Join(tmpHome, ".gokorecalc")
+		configDir := filepath.Join(tmpHome, ".ragnadata")
 		configFile := filepath.Join(configDir, "config.yaml")
 		err := os.MkdirAll(configDir, 0755)
 		require.NoError(t, err)

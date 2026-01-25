@@ -35,10 +35,10 @@ func newMatchupCommand() *cobra.Command {
 Load character from JSON file or specify inline with flags.
 
 Examples:
-  gokorecalc matchup char.json "Orc Warrior"
-  gokorecalc matchup --level 50 --str 50 --weapon-id 1104 "Poring"
-  gokorecalc matchup char.json "Orc Warrior" --output results.json
-  gokorecalc matchup char.json "Poring" --json`,
+  ragnadata matchup char.json "Orc Warrior"
+  ragnadata matchup --level 50 --str 50 --weapon-id 1104 "Poring"
+  ragnadata matchup char.json "Orc Warrior" --output results.json
+  ragnadata matchup char.json "Poring" --json`,
 		Args: cobra.RangeArgs(1, 2),
 		RunE: runMatchupCommand,
 	}

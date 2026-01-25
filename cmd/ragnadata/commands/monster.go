@@ -24,10 +24,10 @@ func newMonsterCommand() *cobra.Command {
 Supports wildcards with --list flag to search for multiple monsters.
 
 Examples:
-  gokorecalc monster Poring
-  gokorecalc monster 1002
-  gokorecalc monster "Orc*" --list
-  gokorecalc monster Poring --json`,
+  ragnadata monster Poring
+  ragnadata monster 1002
+  ragnadata monster "Orc*" --list
+  ragnadata monster Poring --json`,
 		Args: cobra.ExactArgs(1),
 		RunE: runMonsterCommand,
 	}

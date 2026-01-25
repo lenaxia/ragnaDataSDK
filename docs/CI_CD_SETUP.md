@@ -217,7 +217,7 @@ go build \
 **Display:**
 ```bash
 $ ./ragnadata version
-goKoreCalc 1.0.0
+ragnaData 1.0.0
   Build Date: 2026-01-25T12:00:00Z
   Git Commit: 8df86dc
   Database Variant: official

@@ -16,7 +16,7 @@ func TestRootCommand(t *testing.T) {
 	t.Run("root command exists", func(t *testing.T) {
 		cmd := getRootCommandForTest()
 		assert.NotNil(t, cmd)
-		assert.Equal(t, "gokorecalc", cmd.Name())
+		assert.Equal(t, "ragnadata", cmd.Name())
 	})
 
 	t.Run("root command has help text", func(t *testing.T) {
@@ -37,7 +37,7 @@ func TestRootCommand(t *testing.T) {
 		require.NoError(t, err)
 
 		output := buf.String()
-		assert.Contains(t, output, "gokorecalc")
+		assert.Contains(t, output, "ragnadata")
 		assert.Contains(t, output, "Usage:")
 		assert.Contains(t, output, "Available Commands:")
 		assert.Contains(t, output, "Flags:")

@@ -160,7 +160,7 @@ Filters:
 $ ./interactive-search --db ~/rathena/db
 
 ╔════════════════════════════════════════════════════════════╗
-║   goKoreCalc - Interactive Database Search Tool           ║
+║   ragnaData - Interactive Database Search Tool           ║
 ║   Type /help for available commands                        ║
 ╚════════════════════════════════════════════════════════════╝
 

@@ -20,7 +20,7 @@ var (
 
 func newRootCommand() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "gokorecalc",
+		Use:   "ragnadata",
 		Short: "Ragnarok Online Combat Calculator CLI",
 		Long: `goKoreCalc is a command-line tool for analyzing Ragnarok Online combat matchups.
 
@@ -28,10 +28,10 @@ It provides commands to query monster information, analyze combat effectiveness,
 find suitable hunting targets, and search for item drop sources.
 
 Examples:
-  gokorecalc monster Poring
-  gokorecalc matchup character.json "Orc Warrior"
-  gokorecalc find character.json --min-success 80
-  gokorecalc drops Jellopy`,
+  ragnadata monster Poring
+  ragnadata matchup character.json "Orc Warrior"
+  ragnadata find character.json --min-success 80
+  ragnadata drops Jellopy`,
 
 		PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 			if shouldSkipSDKInit(cmd) {
@@ -51,7 +51,7 @@ Examples:
 	cobra.OnInitialize(func() { initConfigForCmd(cfgFile) })
 
 	cmd.PersistentFlags().StringVar(&cfgFile, "config", "",
-		"config file (default is $HOME/.gokorecalc/config.yaml)")
+		"config file (default is $HOME/.ragnadata/config.yaml)")
 	cmd.PersistentFlags().BoolVarP(&verbose, "verbose", "v", false,
 		"verbose output")
 	cmd.PersistentFlags().BoolVar(&noColor, "no-color", false,
@@ -87,7 +87,7 @@ func initConfigForCmd(configFile string) {
 			return
 		}
 
-		configDir := filepath.Join(home, ".gokorecalc")
+		configDir := filepath.Join(home, ".ragnadata")
 		viper.AddConfigPath(configDir)
 		viper.SetConfigType("yaml")
 		viper.SetConfigName("config")

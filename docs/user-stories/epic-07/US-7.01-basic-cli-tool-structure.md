@@ -20,7 +20,7 @@
 ## User Story Statement
 
 **As a** CLI user  
-**I want to** use goKoreCalc from the command line  
+**I want to** use ragnaData from the command line  
 **So that** I can analyze monsters and matchups without writing code
 
 ---
@@ -188,7 +188,7 @@ var (
 var rootCmd = &cobra.Command{
 	Use:   "ragnadata",
 	Short: "Ragnarok Online Combat Calculator CLI",
-	Long: `goKoreCalc is a command-line tool for analyzing Ragnarok Online combat matchups.
+	Long: `ragnaData is a command-line tool for analyzing Ragnarok Online combat matchups.
 	
 It provides commands to query monster information, analyze combat effectiveness,
 find suitable hunting targets, and search for item drop sources.
@@ -357,7 +357,7 @@ var versionCmd = &cobra.Command{
 	Short: "Print version information",
 	Long:  `Print the version number, build date, and commit hash of ragnadata`,
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Printf("goKoreCalc %s\n", version.Version)
+		fmt.Printf("ragnaData %s\n", version.Version)
 		fmt.Printf("  Build Date: %s\n", version.BuildDate)
 		fmt.Printf("  Git Commit: %s\n", version.GitCommit)
 		fmt.Printf("  Go Version: %s\n", runtime.Version())
@@ -464,7 +464,7 @@ var configInitCmd = &cobra.Command{
 		}
 		
 		// Write default config
-		defaultConfig := `# goKoreCalc Configuration File
+		defaultConfig := `# ragnaData Configuration File
 
 database:
   path: ~/personal/rathena/db  # Path to rAthena database

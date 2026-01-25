@@ -39,7 +39,7 @@ Provide CLI tools for SDK usage, comprehensive examples, and production-ready de
 
 ### US-7.1: Basic CLI Tool Structure
 **As a** CLI user  
-**I want to** use goKoreCalc from command line  
+**I want to** use ragnaData from command line  
 **So that** I can analyze monsters without writing code
 
 **Acceptance Criteria:**
@@ -303,7 +303,7 @@ ragnadata item recommend char.json --type Weapon
 ```bash
 $ ragnadata interactive
 
-goKoreCalc v1.0.0 (Interactive Mode)
+ragnaData v1.0.0 (Interactive Mode)
 Type 'help' for commands, 'exit' to quit
 
 > load character char.json

@@ -15,7 +15,7 @@ import (
 
 const banner = `
 ╔════════════════════════════════════════════════════════════╗
-║   goKoreCalc - Interactive Database Search Tool           ║
+║   ragnaData - Interactive Database Search Tool           ║
 ║   Type /help for available commands                        ║
 ╚════════════════════════════════════════════════════════════╝
 `
@@ -61,7 +61,7 @@ func main() {
 	// Create readline instance with history
 	rl, err := readline.NewEx(&readline.Config{
 		Prompt:          "> ",
-		HistoryFile:     "/tmp/.gokorecalc_history",
+		HistoryFile:     "/tmp/.ragnadata_history",
 		InterruptPrompt: "^C",
 		EOFPrompt:       "exit",
 	})

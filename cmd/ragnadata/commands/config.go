@@ -13,7 +13,7 @@ func newConfigCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "config",
 		Short: "Manage CLI configuration",
-		Long:  `View and modify gokorecalc configuration settings`,
+		Long:  `View and modify ragnadata configuration settings`,
 	}
 
 	cmd.AddCommand(newConfigShowCommand())
@@ -63,7 +63,7 @@ func newConfigInitCommand() *cobra.Command {
 				return fmt.Errorf("could not find home directory: %w", err)
 			}
 
-			configDir := filepath.Join(home, ".gokorecalc")
+			configDir := filepath.Join(home, ".ragnadata")
 			configFile := filepath.Join(configDir, "config.yaml")
 
 			if err := os.MkdirAll(configDir, 0755); err != nil {
@@ -71,7 +71,7 @@ func newConfigInitCommand() *cobra.Command {
 			}
 
 			if _, err := os.Stat(configFile); err == nil {
-				return fmt.Errorf("config file already exists: %s\nUse 'gokorecalc config reset' to overwrite", configFile)
+				return fmt.Errorf("config file already exists: %s\nUse 'ragnadata config reset' to overwrite", configFile)
 			}
 
 			defaultConfig := `# goKoreCalc Configuration File
@@ -82,7 +82,7 @@ database:
   region: iro                  # Regional formulas: "iro", "kro", "jro"
 
 defaults:
-  character: ~/.gokorecalc/characters/main.json  # Default character file
+  character: ~/.ragnadata/characters/main.json  # Default character file
   min_success_rate: 70         # Minimum success rate for monster search
   max_results: 20              # Maximum results to display
 
