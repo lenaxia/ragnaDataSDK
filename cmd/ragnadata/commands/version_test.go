@@ -34,7 +34,7 @@ func TestVersionCommand(t *testing.T) {
 		require.NoError(t, err)
 
 		output := buf.String()
-		assert.Contains(t, output, "goKoreCalc")
+		assert.Contains(t, output, "ragnaData")
 		assert.Contains(t, output, "Build Date:")
 		assert.Contains(t, output, "Git Commit:")
 		assert.Contains(t, output, "Go Version:")
@@ -82,8 +82,8 @@ func TestVersionShortFlag(t *testing.T) {
 		err := cmd.Execute()
 		output := buf.String()
 
-		if err == nil || strings.Contains(output, "goKoreCalc") {
-			assert.Contains(t, output, "goKoreCalc")
+		if err == nil || strings.Contains(output, "ragnaData") {
+			assert.Contains(t, output, "ragnaData")
 		}
 	})
 }

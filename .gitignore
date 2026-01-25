@@ -2,8 +2,8 @@
 
 # Compiled binaries
 /bin/
-gokorecalc
-ragnadata
+/gokorecalc
+/ragnadata
 *.exe
 *.test
 *.out
