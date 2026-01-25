@@ -4,7 +4,7 @@ An interactive command-line tool for searching and analyzing the Ragnarok Online
 
 ## Overview
 
-This is a sample application demonstrating the goKoreCalcSDK in action. It provides an interactive REPL (Read-Eval-Print Loop) interface for querying monsters, items, drop sources, and performing combat analysis.
+This is a sample application demonstrating the ragnaDataSDK in action. It provides an interactive REPL (Read-Eval-Print Loop) interface for querying monsters, items, drop sources, and performing combat analysis.
 
 ## Features
 
@@ -375,10 +375,10 @@ suitable, err := sdk.FindSuitableMonsters(character, criteria, mode)
 
 ## License
 
-This example tool is part of the goKoreCalcSDK project and is released under the MIT License.
+This example tool is part of the ragnaDataSDK project and is released under the MIT License.
 
 ## See Also
 
-- [goKoreCalcSDK Documentation](../../README.md)
-- [SDK API Reference](https://pkg.go.dev/github.com/lenaxia/goKoreCalcSDK)
+- [ragnaDataSDK Documentation](../../README.md)
+- [SDK API Reference](https://pkg.go.dev/github.com/lenaxia/ragnaDataSDK)
 - [rAthena Project](https://github.com/rathena/rathena)

@@ -50,7 +50,7 @@ Enhanced the interactive-search example tool with wildcard pattern matching and 
 **Features Available:**
 - Arrow keys (Up/Down) for command history navigation
 - Ctrl+R for history search
-- Persistent history saved to `/tmp/.gokorecalc_history`
+- Persistent history saved to `/tmp/.ragnadata_history`
 - Line editing with standard readline shortcuts
 - EOFPrompt and InterruptPrompt handling
 
@@ -224,7 +224,7 @@ Found 57 NPC(s) on geffen:
 ### Readline Features
 - ✅ Arrow Up/Down - Navigate command history
 - ✅ Ctrl+R - Search history
-- ✅ Persistent history file (`/tmp/.gokorecalc_history`)
+- ✅ Persistent history file (`/tmp/.ragnadata_history`)
 - ✅ Line editing (Home, End, Ctrl+A, Ctrl+E, etc.)
 - ✅ Ctrl+C - Interrupt prompt
 - ✅ Ctrl+D or /exit - Exit tool

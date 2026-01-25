@@ -457,4 +457,4 @@ Epic 1: Database Loader Foundation has been successfully completed with all 6 us
 
 **Signed:** OpenCode AI Assistant  
 **Date:** January 22, 2026  
-**Project:** goKoreCalcSDK
+**Project:** ragnaDataSDK

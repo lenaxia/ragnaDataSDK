@@ -5,9 +5,9 @@ import (
 	"log"
 	"path/filepath"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/calculator"
-	"github.com/lenaxia/goKoreCalcSDK/internal/database"
-	"github.com/lenaxia/goKoreCalcSDK/internal/types"
+	"github.com/lenaxia/ragnaDataSDK/internal/calculator"
+	"github.com/lenaxia/ragnaDataSDK/internal/database"
+	"github.com/lenaxia/ragnaDataSDK/internal/types"
 )
 
 // This example demonstrates the DatabaseManager's dual-mode capability,

@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 )
@@ -96,9 +96,9 @@ func initConfigForCmd(configFile string) {
 	viper.SetEnvPrefix("GOKORE")
 	viper.AutomaticEnv()
 
-	_ = viper.BindEnv("database.path", "GOKORE_DATABASE_PATH")
-	_ = viper.BindEnv("database.mode", "GOKORE_DATABASE_MODE")
-	_ = viper.BindEnv("database.region", "GOKORE_DATABASE_REGION")
+	_ = viper.BindEnv("database.path", "RAGNADATA_DATABASE_PATH")
+	_ = viper.BindEnv("database.mode", "RAGNADATA_DATABASE_MODE")
+	_ = viper.BindEnv("database.region", "RAGNADATA_DATABASE_REGION")
 
 	if err := viper.ReadInConfig(); err == nil {
 		if verbose {
@@ -121,7 +121,7 @@ func setDefaults() {
 func initSDK() error {
 	dbPath := viper.GetString("database.path")
 	if dbPath == "" {
-		return fmt.Errorf("database path not configured. Set via config file or GOKORE_DATABASE_PATH")
+		return fmt.Errorf("database path not configured. Set via config file or RAGNADATA_DATABASE_PATH")
 	}
 
 	if len(dbPath) >= 2 && dbPath[:2] == "~/" {

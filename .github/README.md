@@ -1,6 +1,6 @@
 # CI/CD Documentation
 
-This directory contains GitHub Actions workflows for automated testing, building, and releasing goKoreCalcSDK.
+This directory contains GitHub Actions workflows for automated testing, building, and releasing ragnaDataSDK.
 
 ## Workflows
 
@@ -126,7 +126,7 @@ build_matrix:
 1. **Update Version**:
    ```bash
    # Update version in code if needed
-   vim cmd/gokorecalc/version/version.go
+   vim cmd/ragnadata/version/version.go
    ```
 
 2. **Create and Push Tag**:
@@ -143,7 +143,7 @@ build_matrix:
 
 4. **Download Artifacts**:
    ```
-   https://github.com/lenaxia/goKoreCalcSDK/releases/tag/v1.0.1
+   https://github.com/lenaxia/ragnaDataSDK/releases/tag/v1.0.1
    ```
 
 ### Manual Release (Custom Databases)
@@ -173,17 +173,17 @@ Each release includes:
 
 ### Binary Packages
 
-**Format**: `gokorecalc-{version}-{os}-{arch}-{db_variant}.{ext}`
+**Format**: `ragnadata-{version}-{os}-{arch}-{db_variant}.{ext}`
 
 **Example**:
 ```
-gokorecalc-v1.0.0-linux-amd64-official.tar.gz
-gokorecalc-v1.0.0-darwin-arm64-official.tar.gz
-gokorecalc-v1.0.0-windows-amd64-official.zip
+ragnadata-v1.0.0-linux-amd64-official.tar.gz
+ragnadata-v1.0.0-darwin-arm64-official.tar.gz
+ragnadata-v1.0.0-windows-amd64-official.zip
 ```
 
 **Contents**:
-- Binary executable (`gokorecalc` or `gokorecalc.exe`)
+- Binary executable (`ragnadata` or `ragnadata.exe`)
 - Bundled database (`db/` directory)
 - `README.md` - Main documentation
 - `QUICKSTART.txt` - Quick start guide
@@ -194,12 +194,12 @@ gokorecalc-v1.0.0-windows-amd64-official.zip
 
 Each package includes a SHA256 checksum:
 ```
-gokorecalc-v1.0.0-linux-amd64-official.tar.gz.sha256
+ragnadata-v1.0.0-linux-amd64-official.tar.gz.sha256
 ```
 
 **Verify**:
 ```bash
-sha256sum -c gokorecalc-v1.0.0-linux-amd64-official.tar.gz.sha256
+sha256sum -c ragnadata-v1.0.0-linux-amd64-official.tar.gz.sha256
 ```
 
 ---
@@ -396,10 +396,10 @@ export GOOS=linux
 export GOARCH=amd64
 export CGO_ENABLED=0
 
-go build -ldflags="-s -w" -o gokorecalc ./cmd/gokorecalc
+go build -ldflags="-s -w" -o ragnadata ./cmd/ragnadata
 
 # Verify
-./gokorecalc --version
+./ragnadata --version
 ```
 
 ---

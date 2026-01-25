@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/lenaxia/goKoreCalcSDK/test/mocks"
+	"github.com/lenaxia/ragnaDataSDK/test/mocks"
 )
 
 // DamageAssertion provides custom assertions for damage calculations

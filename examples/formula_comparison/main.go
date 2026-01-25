@@ -3,9 +3,9 @@ package main
 import (
 	"fmt"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/calculator"
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas/classic"
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas/iro"
+	"github.com/lenaxia/ragnaDataSDK/internal/calculator"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas/classic"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas/iro"
 )
 
 func main() {

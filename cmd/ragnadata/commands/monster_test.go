@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -1,6 +1,6 @@
-# goKoreCalcSDK - LLM Implementation Guide
+# ragnaDataSDK - LLM Implementation Guide
 
-**Project**: goKoreCalcSDK - Ragnarok Online Damage Calculator SDK  
+**Project**: ragnaDataSDK - Ragnarok Online Damage Calculator SDK  
 **Purpose**: Prompt templates and guidelines for LLM-driven implementation  
 **Version**: 1.0  
 **Status**: Ready for Use
@@ -9,7 +9,7 @@
 
 ## Overview
 
-This document provides standardized prompt templates for implementing user stories in goKoreCalcSDK using LLM agents. All stories follow **Test-Driven Development (TDD)** methodology and have comprehensive documentation.
+This document provides standardized prompt templates for implementing user stories in ragnaDataSDK using LLM agents. All stories follow **Test-Driven Development (TDD)** methodology and have comprehensive documentation.
 
 **Architecture**: Pure data SDK with clean separation between domains (Database, Formulas, Calculator, Search, Cache, API).
 
@@ -32,7 +32,7 @@ This document provides standardized prompt templates for implementing user stori
 
 ## Prompt 1: Story Implementation
 
-Use this prompt to implement any user story in goKoreCalcSDK:
+Use this prompt to implement any user story in ragnaDataSDK:
 
 ```
 Start with ./README-LLM.md to familiarize yourself with this repo.
@@ -585,7 +585,7 @@ mockDB, err := helpers.LoadMockDatabase("minimal") // or "rathena"
 ## Document Locations
 
 ```
-goKoreCalcSDK/
+ragnaDataSDK/
 ├── README-LLM.md (project overview)
 ├── docs/
 │   ├── design/ (14 design documents)
@@ -637,4 +637,4 @@ goKoreCalcSDK/
 
 ---
 
-**This guide provides standardized prompts and guidelines for implementing all stories in goKoreCalcSDK following TDD methodology and achieving high code quality.**
+**This guide provides standardized prompts and guidelines for implementing all stories in ragnaDataSDK following TDD methodology and achieving high code quality.**

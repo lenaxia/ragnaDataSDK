@@ -10,7 +10,7 @@ import (
 	"strings"
 
 	"github.com/chzyer/readline"
-	"github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 const banner = `

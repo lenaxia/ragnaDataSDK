@@ -5,7 +5,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/types"
+	"github.com/lenaxia/ragnaDataSDK/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

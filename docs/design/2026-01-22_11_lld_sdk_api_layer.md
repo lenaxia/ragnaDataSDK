@@ -12,7 +12,7 @@
 
 ## Purpose
 
-The SDK API Layer is the **only public-facing interface** of goKoreCalcSDK. It:
+The SDK API Layer is the **only public-facing interface** of ragnaDataSDK. It:
 1. **Exposes clean, stable API** for external consumers
 2. **Coordinates internal domains** (Database, Calculator, Search, Cache)
 3. **Enforces pure data philosophy** (no recommendations, only facts)
@@ -55,7 +55,7 @@ package ragnarokSDK // pkg/ragnarokSDK - EXPORTED/PUBLIC
 ### SDK Struct
 
 ```go
-// SDK is the main entry point for goKoreCalcSDK
+// SDK is the main entry point for ragnaDataSDK
 type SDK struct {
     // Internal dependencies (not exported)
     db         *database.Database

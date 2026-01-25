@@ -302,7 +302,7 @@ type FormulaProvider interface {
 ```go
 package mocks
 
-import "github.com/yourusername/goKoreCalcSDK/internal/formulas"
+import "github.com/yourusername/ragnaDataSDK/internal/formulas"
 
 // MockFormulaProvider is a mock implementation of FormulaProvider
 type MockFormulaProvider struct {
@@ -507,8 +507,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/yourusername/goKoreCalcSDK/internal/formulas"
-	"github.com/yourusername/goKoreCalcSDK/test/mocks"
+	"github.com/yourusername/ragnaDataSDK/internal/formulas"
+	"github.com/yourusername/ragnaDataSDK/test/mocks"
 )
 
 func TestFormulaProvider_Interface(t *testing.T) {

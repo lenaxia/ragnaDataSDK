@@ -263,7 +263,7 @@ func GenerateMatchupKey(req *calculator.MatchupRequest) string {
 // internal/calculator/calculator.go
 package calculator
 
-import "github.com/lenaxia/goKoreCalcSDK/internal/cache"
+import "github.com/lenaxia/ragnaDataSDK/internal/cache"
 
 func (c *Calculator) CalculateMatchup(req MatchupRequest) (*MatchupResult, error) {
     // Check cache
@@ -430,7 +430,7 @@ func (c *Calculator) calculateMonsterStats(monster *database.Monster) *CombatSta
 **Corrections:**
 
 1. **Import Paths** - Standardize to full paths:
-   - Use: `github.com/lenaxia/goKoreCalcSDK/internal/calculator`
+   - Use: `github.com/lenaxia/ragnaDataSDK/internal/calculator`
    - Not: `calculator.Calculator`
 
 2. **Units Specification** - Add to Database Doc (08):

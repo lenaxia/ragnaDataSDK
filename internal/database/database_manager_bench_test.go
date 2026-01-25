@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/types"
+	"github.com/lenaxia/ragnaDataSDK/internal/types"
 )
 
 // Benchmark DatabaseManager creation

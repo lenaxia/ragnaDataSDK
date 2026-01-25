@@ -1,4 +1,4 @@
-# goKoreCalcSDK - Project Completion Summary
+# ragnaDataSDK - Project Completion Summary
 
 **Date:** January 23, 2026  
 **Status:** Production-Ready  
@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-The **goKoreCalcSDK** is a pure data API SDK for Ragnarok Online combat analysis. After comprehensive development, testing, and gap remediation, the project has reached production-ready status with:
+The **ragnaDataSDK** is a pure data API SDK for Ragnarok Online combat analysis. After comprehensive development, testing, and gap remediation, the project has reached production-ready status with:
 
 - ✅ **6 Complete Epics** (Epics 1-6 plus Epic 7 core features)
 - ✅ **1,300+ Tests Passing** (100% pass rate)
@@ -237,20 +237,20 @@ The **goKoreCalcSDK** is a pure data API SDK for Ragnarok Online combat analysis
 **CLI Usage Examples:**
 ```bash
 # Basic queries
-gokorecalc monster Poring
-gokorecalc monster 1002 --json
+ragnadata monster Poring
+ragnadata monster 1002 --json
 
 # Matchup analysis
-gokorecalc matchup char.json "Orc Warrior"
-gokorecalc matchup --level 50 --str 70 "Poring"
+ragnadata matchup char.json "Orc Warrior"
+ragnadata matchup --level 50 --str 70 "Poring"
 
 # Find suitable monsters
-gokorecalc find char.json --min-success 80
-gokorecalc find char.json --format csv --output targets.csv
+ragnadata find char.json --min-success 80
+ragnadata find char.json --format csv --output targets.csv
 
 # Config management
-gokorecalc config init
-gokorecalc config show
+ragnadata config init
+ragnadata config show
 ```
 
 **Pending Features (Optional):**
@@ -264,9 +264,9 @@ gokorecalc config show
 - US-7.12: Production Monitoring
 
 **Files:**
-- `cmd/gokorecalc/main.go` - CLI entry point
-- `cmd/gokorecalc/commands/` - All command implementations
-- `cmd/gokorecalc/version/` - Version constants
+- `cmd/ragnadata/main.go` - CLI entry point
+- `cmd/ragnadata/commands/` - All command implementations
+- `cmd/ragnadata/version/` - Version constants
 
 ---
 
@@ -338,7 +338,7 @@ The SDK supports both Renewal and Pre-Renewal (Classic) modes:
 
 ### 3. Production-Ready CLI Tool
 
-The `gokorecalc` CLI provides:
+The `ragnadata` CLI provides:
 - Monster and item queries
 - Combat matchup analysis
 - Suitable monster finder
@@ -359,9 +359,9 @@ All operations significantly exceed requirements:
 ## Project Structure
 
 ```
-goKoreCalcSDK/
+ragnaDataSDK/
 ├── cmd/
-│   └── gokorecalc/              # CLI tool
+│   └── ragnadata/              # CLI tool
 │       ├── main.go
 │       ├── commands/            # CLI commands
 │       └── version/             # Version info
@@ -413,7 +413,7 @@ github.com/stretchr/testify         # Testing framework
 ### SDK Usage
 
 ```go
-import "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+import "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 
 // Initialize SDK
 config := ragnarokSDK.Config{
@@ -448,19 +448,19 @@ result, err := sdk.AnalyzeMatchup(character, 1002, ragnarokSDK.FormulaModeRenewa
 
 ```bash
 # Build
-go build -o gokorecalc ./cmd/gokorecalc
+go build -o ragnadata ./cmd/ragnadata
 
 # Initialize config
-./gokorecalc config init
+./ragnadata config init
 
 # Query monster
-./gokorecalc monster Poring
+./ragnadata monster Poring
 
 # Analyze matchup
-./gokorecalc matchup character.json "Orc Warrior"
+./ragnadata matchup character.json "Orc Warrior"
 
 # Find suitable monsters
-./gokorecalc find character.json --min-success 80
+./ragnadata find character.json --min-success 80
 ```
 
 ---
@@ -538,7 +538,7 @@ These limitations are by design for the MVP scope and can be addressed in future
 
 ## Conclusion
 
-The **goKoreCalcSDK** is production-ready with:
+The **ragnaDataSDK** is production-ready with:
 
 ✅ **Complete Core Functionality** (Epics 1-6 + Epic 7 core)  
 ✅ **1,235+ Tests Passing** (100% pass rate)  

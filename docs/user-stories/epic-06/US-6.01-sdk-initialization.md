@@ -21,7 +21,7 @@
 ## User Story Statement
 
 **As a** SDK consumer (developer)  
-**I want to** initialize the goKoreCalcSDK with configuration options  
+**I want to** initialize the ragnaDataSDK with configuration options  
 **So that** I can load the rAthena database and start using combat analysis features
 
 ---
@@ -166,12 +166,12 @@ package ragnarokSDK
 import (
     "fmt"
     
-    "github.com/lenaxia/goKoreCalcSDK/internal/cache"
-    "github.com/lenaxia/goKoreCalcSDK/internal/calculator"
-    "github.com/lenaxia/goKoreCalcSDK/internal/database"
+    "github.com/lenaxia/ragnaDataSDK/internal/cache"
+    "github.com/lenaxia/ragnaDataSDK/internal/calculator"
+    "github.com/lenaxia/ragnaDataSDK/internal/database"
 )
 
-// SDK is the main entry point for goKoreCalcSDK
+// SDK is the main entry point for ragnaDataSDK
 type SDK struct {
     config     Config
     db         *database.Database
@@ -550,7 +550,7 @@ package main
 import (
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -583,7 +583,7 @@ package main
 import (
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -608,7 +608,7 @@ package main
 import (
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -640,7 +640,7 @@ import (
     "errors"
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func initializeSDK(dbPath string) (*ragnarokSDK.SDK, error) {
@@ -681,7 +681,7 @@ import (
     "log"
     "os"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {

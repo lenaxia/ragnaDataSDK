@@ -1,6 +1,6 @@
 package iro
 
-import "github.com/lenaxia/goKoreCalcSDK/internal/formulas"
+import "github.com/lenaxia/ragnaDataSDK/internal/formulas"
 
 // CalculatePhysicalDamage calculates physical damage with variance and modifiers.
 //

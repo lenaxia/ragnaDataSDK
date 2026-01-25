@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 // initTestSDK creates a test SDK instance for examples.

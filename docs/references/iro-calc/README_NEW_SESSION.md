@@ -1,9 +1,9 @@
-# Starting a New Session in goKoreCalcSDK
+# Starting a New Session in ragnaDataSDK
 
 ## Quick Start
 
 ```bash
-cd ~/personal/goKoreCalcSDK
+cd ~/personal/ragnaDataSDK
 ```
 
 ## Essential Reading (in order)
@@ -46,7 +46,7 @@ See **HANDOFF.md** for detailed next steps.
 ## Project Structure
 
 ```
-goKoreCalcSDK/
+ragnaDataSDK/
 ├── HANDOFF.md              ← Complete handoff summary
 ├── QUICKSTART.md           ← Quick start guide
 ├── README-LLM.md           ← Implementation standards
@@ -70,7 +70,7 @@ All docs in `docs/` folder:
 - SDK_PURE_DATA_DESIGN.md (primary API spec)
 - INTEGRATION_SUMMARY.md (quick reference)
 - ARCHITECTURE_DIAGRAMS.md (visual guide)
-- GOKORE_INTEGRATION_DESIGN.md (bot integration)
+- RAGNADATA_INTEGRATION_DESIGN.md (bot integration)
 - COGNITIVE_ANALYSIS_DESIGN.md (LLM reasoning)
 
 ## Test Results
@@ -83,7 +83,7 @@ All docs in `docs/` folder:
 
 ## Git
 
-Remote: `ssh://git@git.thekao.cloud:2222/mike/goKoreCalcSDK.git`
+Remote: `ssh://git@git.thekao.cloud:2222/mike/ragnaDataSDK.git`
 
 ---
 

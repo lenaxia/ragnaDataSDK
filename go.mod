@@ -1,4 +1,4 @@
-module github.com/lenaxia/goKoreCalcSDK
+module github.com/lenaxia/ragnaDataSDK
 
 go 1.23.0
 

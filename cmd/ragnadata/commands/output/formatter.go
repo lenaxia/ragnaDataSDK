@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 type Formatter interface {

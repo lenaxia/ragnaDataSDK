@@ -158,12 +158,12 @@ func TestConfigLoading(t *testing.T) {
 	t.Run("respects environment variables", func(t *testing.T) {
 		resetViper()
 		testPath := "/env/path/to/db"
-		os.Setenv("GOKORE_DATABASE_PATH", testPath)
-		defer os.Unsetenv("GOKORE_DATABASE_PATH")
+		os.Setenv("RAGNADATA_DATABASE_PATH", testPath)
+		defer os.Unsetenv("RAGNADATA_DATABASE_PATH")
 
 		viper.SetEnvPrefix("GOKORE")
 		viper.AutomaticEnv()
-		viper.BindEnv("database.path", "GOKORE_DATABASE_PATH")
+		viper.BindEnv("database.path", "RAGNADATA_DATABASE_PATH")
 
 		assert.Equal(t, testPath, viper.GetString("database.path"))
 	})

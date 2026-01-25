@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/logger"
+	"github.com/lenaxia/ragnaDataSDK/internal/logger"
 )
 
 // NPCInfo represents an NPC (Non-Player Character) from rAthena script files.

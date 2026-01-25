@@ -1,6 +1,6 @@
 # Test Infrastructure Documentation
 
-This directory contains the comprehensive test infrastructure for goKoreCalcSDK.
+This directory contains the comprehensive test infrastructure for ragnaDataSDK.
 
 ## Directory Structure
 

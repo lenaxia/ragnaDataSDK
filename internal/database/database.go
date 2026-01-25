@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/logger"
-	"github.com/lenaxia/goKoreCalcSDK/internal/types"
+	"github.com/lenaxia/ragnaDataSDK/internal/logger"
+	"github.com/lenaxia/ragnaDataSDK/internal/types"
 )
 
 // Database holds all game data with fast O(1) lookup indices.

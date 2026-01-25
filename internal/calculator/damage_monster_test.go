@@ -3,7 +3,7 @@ package calculator_test
 import (
 	"testing"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/calculator"
+	"github.com/lenaxia/ragnaDataSDK/internal/calculator"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

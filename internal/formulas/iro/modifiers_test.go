@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas/iro"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas/iro"
 	"github.com/stretchr/testify/assert"
 )
 

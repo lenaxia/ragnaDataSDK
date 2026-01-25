@@ -14,7 +14,7 @@
 
 ## Overview
 
-Build the public-facing SDK API layer that exposes clean, stable interfaces for external consumers. This is the only exported package from goKoreCalcSDK.
+Build the public-facing SDK API layer that exposes clean, stable interfaces for external consumers. This is the only exported package from ragnaDataSDK.
 
 ## Goals
 
@@ -57,7 +57,7 @@ Build the public-facing SDK API layer that exposes clean, stable interfaces for 
 ```go
 package main
 
-import "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+import "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 
 func main() {
     sdk, err := ragnarokSDK.New(ragnarokSDK.Config{

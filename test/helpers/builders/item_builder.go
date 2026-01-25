@@ -1,7 +1,7 @@
 package builders
 
 import (
-	"github.com/lenaxia/goKoreCalcSDK/test/mocks"
+	"github.com/lenaxia/ragnaDataSDK/test/mocks"
 )
 
 // ItemBuilder provides a fluent API for building test items

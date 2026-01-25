@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/database"
+	"github.com/lenaxia/ragnaDataSDK/internal/database"
 )
 
 const (

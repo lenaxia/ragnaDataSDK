@@ -247,14 +247,14 @@ go mod tidy
 
 **Before:**
 ```go
-import "github.com/lenaxia/goKoreCalcSDK/pkg/iroanalyzer"
+import "github.com/lenaxia/ragnaDataSDK/pkg/iroanalyzer"
 
 sdk, err := iroanalyzer.NewSDK(iroanalyzer.Config{...})
 ```
 
 **After:**
 ```go
-import "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+import "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 
 sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{...})
 ```

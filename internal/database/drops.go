@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/logger"
+	"github.com/lenaxia/ragnaDataSDK/internal/logger"
 )
 
 // buildDropTables generates reverse index: item name → monsters that drop it.

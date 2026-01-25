@@ -9,7 +9,7 @@
 
 ## Purpose
 
-Define the complete test architecture for goKoreCalcSDK BEFORE implementing low-level designs. This ensures all domains are designed with testability in mind and establishes consistent testing patterns across the codebase.
+Define the complete test architecture for ragnaDataSDK BEFORE implementing low-level designs. This ensures all domains are designed with testability in mind and establishes consistent testing patterns across the codebase.
 
 ---
 
@@ -703,7 +703,7 @@ import (
     "encoding/json"
     "os"
     "testing"
-    "github.com/lenaxia/goKoreCalcSDK/internal/database"
+    "github.com/lenaxia/ragnaDataSDK/internal/database"
     "github.com/stretchr/testify/require"
 )
 
@@ -764,7 +764,7 @@ type StatTest struct {
 
 package helpers
 
-import "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+import "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 
 // CharacterBuilder provides fluent API for building test characters
 type CharacterBuilder struct {

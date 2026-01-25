@@ -136,7 +136,7 @@ import (
     "fmt"
     "sort"
     
-    "github.com/lenaxia/goKoreCalcSDK/internal/database"
+    "github.com/lenaxia/ragnaDataSDK/internal/database"
 )
 
 // GetMonstersDropping finds all monsters that drop the specified item
@@ -477,7 +477,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -522,7 +522,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -557,7 +557,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -592,7 +592,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -623,7 +623,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {

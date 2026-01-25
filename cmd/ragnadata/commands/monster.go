@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc/commands/output"
-	"github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/commands/output"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 	"github.com/spf13/cobra"
 )
 
@@ -95,7 +95,7 @@ func searchMonsters(pattern string, mode ragnarokSDK.FormulaMode, cmd *cobra.Com
 }
 
 func getCurrentMode() string {
-	mode := os.Getenv("GOKORE_DATABASE_MODE")
+	mode := os.Getenv("RAGNADATA_DATABASE_MODE")
 	if mode == "" {
 		mode = "re"
 	}

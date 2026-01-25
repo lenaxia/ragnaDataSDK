@@ -23,9 +23,9 @@ func init() {
 }
 
 // NewLogger creates a new logger instance
-// By default, warnings and info are disabled unless GOKORECALC_DEBUG is set
+// By default, warnings and info are disabled unless RAGNADATA_DEBUG is set
 func NewLogger() *Logger {
-	debugEnabled := os.Getenv("GOKORECALC_DEBUG") == "1"
+	debugEnabled := os.Getenv("RAGNADATA_DEBUG") == "1"
 
 	var debugOut, warnOut, infoOut io.Writer
 
@@ -47,17 +47,17 @@ func NewLogger() *Logger {
 	}
 }
 
-// Debug logs a debug message (only when GOKORECALC_DEBUG=1)
+// Debug logs a debug message (only when RAGNADATA_DEBUG=1)
 func (l *Logger) Debug(format string, v ...interface{}) {
 	l.debug.Printf(format, v...)
 }
 
-// Warn logs a warning message (only when GOKORECALC_DEBUG=1)
+// Warn logs a warning message (only when RAGNADATA_DEBUG=1)
 func (l *Logger) Warn(format string, v ...interface{}) {
 	l.warn.Printf(format, v...)
 }
 
-// Info logs an info message (only when GOKORECALC_DEBUG=1)
+// Info logs an info message (only when RAGNADATA_DEBUG=1)
 func (l *Logger) Info(format string, v ...interface{}) {
 	l.info.Printf(format, v...)
 }

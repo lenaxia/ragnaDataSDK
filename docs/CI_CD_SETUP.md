@@ -8,7 +8,7 @@
 
 ## Overview
 
-Implemented comprehensive CI/CD pipelines using GitHub Actions for automated testing, building, and releasing goKoreCalcSDK with bundled rAthena databases.
+Implemented comprehensive CI/CD pipelines using GitHub Actions for automated testing, building, and releasing ragnaDataSDK with bundled rAthena databases.
 
 ---
 
@@ -45,9 +45,9 @@ Implemented comprehensive CI/CD pipelines using GitHub Actions for automated tes
 
 **Artifact Format:**
 ```
-gokorecalc-v1.0.0-linux-amd64-official.tar.gz
-gokorecalc-v1.0.0-darwin-arm64-official.tar.gz
-gokorecalc-v1.0.0-windows-amd64-official.zip
+ragnadata-v1.0.0-linux-amd64-official.tar.gz
+ragnadata-v1.0.0-darwin-arm64-official.tar.gz
+ragnadata-v1.0.0-windows-amd64-official.zip
 ```
 
 **Package Contents:**
@@ -211,12 +211,12 @@ go build \
     -X 'main.Version=1.0.0' \
     -X 'main.BuildDate=2026-01-25T12:00:00Z' \
     -X 'main.DBVariant=official'" \
-  -o gokorecalc ./cmd/gokorecalc
+  -o ragnadata ./cmd/ragnadata
 ```
 
 **Display:**
 ```bash
-$ ./gokorecalc version
+$ ./ragnadata version
 goKoreCalc 1.0.0
   Build Date: 2026-01-25T12:00:00Z
   Git Commit: 8df86dc
@@ -277,7 +277,7 @@ goKoreCalc 1.0.0
 
 .golangci.yml                    # Linter configuration
 
-cmd/gokorecalc/
+cmd/ragnadata/
 ├── main.go                      # Version info handling
 ├── version/version.go           # Version package
 └── commands/version.go          # Version command
@@ -371,7 +371,7 @@ release:
 go test -v -race ./...
 
 # Build for target platform
-GOOS=linux GOARCH=amd64 go build ./cmd/gokorecalc
+GOOS=linux GOARCH=amd64 go build ./cmd/ragnadata
 
 # Run linter
 golangci-lint run
@@ -414,7 +414,7 @@ git push origin v1.0.1
 #    - Creates release
 
 # 5. Download from:
-#    https://github.com/lenaxia/goKoreCalcSDK/releases/tag/v1.0.1
+#    https://github.com/lenaxia/ragnaDataSDK/releases/tag/v1.0.1
 ```
 
 ### Example 2: Custom Database Release
@@ -439,7 +439,7 @@ git tag -a v1.0.1-myserver -m "Release for my server"
 git push origin v1.0.1-myserver
 
 # 4. Artifact created:
-#    gokorecalc-v1.0.1-myserver-linux-amd64-myserver.tar.gz
+#    ragnadata-v1.0.1-myserver-linux-amd64-myserver.tar.gz
 ```
 
 ### Example 3: Multi-Database Release

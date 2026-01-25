@@ -1,6 +1,6 @@
-# goKoreCalcSDK Project Roadmap
+# ragnaDataSDK Project Roadmap
 
-**Project:** goKoreCalcSDK - Ragnarok Online Damage Calculator SDK  
+**Project:** ragnaDataSDK - Ragnarok Online Damage Calculator SDK  
 **Version:** 1.0.0  
 **Timeline:** 8-10 weeks  
 **Status:** Planning Complete, Ready to Build
@@ -18,7 +18,7 @@
 
 ## Project Overview
 
-goKoreCalcSDK is a pure data SDK for Ragnarok Online combat analysis. It provides accurate damage calculations, monster matchups, and farming efficiency analysis while maintaining strict data-only philosophy (no recommendations or gameplay advice).
+ragnaDataSDK is a pure data SDK for Ragnarok Online combat analysis. It provides accurate damage calculations, monster matchups, and farming efficiency analysis while maintaining strict data-only philosophy (no recommendations or gameplay advice).
 
 ### Key Features
 - ✅ **Pure Data Philosophy**: Facts only, no gameplay recommendations

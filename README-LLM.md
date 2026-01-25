@@ -1,4 +1,4 @@
-# goKoreCalcSDK - LLM Implementation Guide
+# ragnaDataSDK - LLM Implementation Guide
 
 **Version:** 1.1  
 **Last Updated:** 2026-01-22  
@@ -22,7 +22,7 @@
 
 ## Project Overview
 
-**goKoreCalcSDK** is a pure data API SDK for Ragnarok Online combat analysis. It provides factual game data and combat calculations for LLM-based bot decision making, **without making recommendations or strategic decisions**.
+**ragnaDataSDK** is a pure data API SDK for Ragnarok Online combat analysis. It provides factual game data and combat calculations for LLM-based bot decision making, **without making recommendations or strategic decisions**.
 
 ### Core Purpose
 
@@ -313,7 +313,7 @@ Do not guess, assume, or implement workarounds.
 ## Repository Structure
 
 ```
-goKoreCalcSDK/
+ragnaDataSDK/
 ├── README.md                    # User-facing project README
 ├── README-LLM.md               # This file - LLM implementation guide
 ├── go.mod                      # Go module definition
@@ -479,7 +479,7 @@ goKoreCalcSDK/
 
 ```go
 // go.mod
-module github.com/lenaxia/goKoreCalcSDK
+module github.com/lenaxia/ragnaDataSDK
 
 go 1.21
 
@@ -847,7 +847,7 @@ package main
 
 import (
     "fmt"
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {

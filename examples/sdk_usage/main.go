@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {

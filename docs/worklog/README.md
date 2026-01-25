@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This folder contains daily work logs tracking progress, decisions, and implementation notes for the goKoreCalcSDK project.
+This folder contains daily work logs tracking progress, decisions, and implementation notes for the ragnaDataSDK project.
 
 ## Naming Convention
 

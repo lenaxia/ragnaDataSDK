@@ -43,7 +43,7 @@ Provide CLI tools for SDK usage, comprehensive examples, and production-ready de
 **So that** I can analyze monsters without writing code
 
 **Acceptance Criteria:**
-- CLI binary `gokorecalc` available after build
+- CLI binary `ragnadata` available after build
 - Help text shows available commands
 - Version flag shows SDK version
 - Config file support (JSON/YAML)
@@ -53,13 +53,13 @@ Provide CLI tools for SDK usage, comprehensive examples, and production-ready de
 
 **Commands:**
 ```bash
-gokorecalc --help
-gokorecalc --version
-gokorecalc --config config.json
-gokorecalc monster <name|id>
-gokorecalc matchup <character.json> <monster>
-gokorecalc find-monsters <criteria.json>
-gokorecalc drops <item-name>
+ragnadata --help
+ragnadata --version
+ragnadata --config config.json
+ragnadata monster <name|id>
+ragnadata matchup <character.json> <monster>
+ragnadata find-monsters <criteria.json>
+ragnadata drops <item-name>
 ```
 
 ---
@@ -70,7 +70,7 @@ gokorecalc drops <item-name>
 **So that** I can inspect monster stats quickly
 
 **Acceptance Criteria:**
-- `gokorecalc monster <identifier>` shows monster details
+- `ragnadata monster <identifier>` shows monster details
 - Supports ID, name, and Aegis name lookups
 - Output includes stats, element, race, size, drops
 - JSON output mode for scripting (`--json`)
@@ -81,7 +81,7 @@ gokorecalc drops <item-name>
 **Examples:**
 ```bash
 # By name
-gokorecalc monster Poring
+ragnadata monster Poring
 # Output:
 # Poring (ID: 1002)
 # Level: 1 | HP: 55 | Element: Water 1
@@ -92,14 +92,14 @@ gokorecalc monster Poring
 #   ...
 
 # By ID
-gokorecalc monster 1002
+ragnadata monster 1002
 
 # JSON output
-gokorecalc monster Poring --json
+ragnadata monster Poring --json
 # {"id": 1002, "name": "Poring", "level": 1, ...}
 
 # Search pattern
-gokorecalc monster "Orc*" --list
+ragnadata monster "Orc*" --list
 # Orc Warrior, Orc Skeleton, High Orc, Orc Lord
 ```
 
@@ -111,7 +111,7 @@ gokorecalc monster "Orc*" --list
 **So that** I can test character builds
 
 **Acceptance Criteria:**
-- `gokorecalc matchup <char> <monster>` shows analysis
+- `ragnadata matchup <char> <monster>` shows analysis
 - Character from JSON file or inline params
 - Shows success rate, time to kill, damage ranges
 - Supports equipment specification
@@ -140,7 +140,7 @@ gokorecalc monster "Orc*" --list
 **Examples:**
 ```bash
 # Analyze matchup
-gokorecalc matchup char.json "Orc Warrior"
+ragnadata matchup char.json "Orc Warrior"
 # Output:
 # Character vs Orc Warrior
 # ━━━━━━━━━━━━━━━━━━━━━━━━
@@ -153,13 +153,13 @@ gokorecalc matchup char.json "Orc Warrior"
 # Recommendation: Favorable matchup
 
 # Inline character
-gokorecalc matchup --level 50 --str 50 --agi 40 --weapon 1101 "Poring"
+ragnadata matchup --level 50 --str 50 --agi 40 --weapon 1101 "Poring"
 
 # Compare multiple monsters
-gokorecalc matchup char.json "Orc*" --compare
+ragnadata matchup char.json "Orc*" --compare
 
 # Save results
-gokorecalc matchup char.json "Orc Warrior" --output results.json
+ragnadata matchup char.json "Orc Warrior" --output results.json
 ```
 
 ---
@@ -170,7 +170,7 @@ gokorecalc matchup char.json "Orc Warrior" --output results.json
 **So that** I can identify good hunting targets
 
 **Acceptance Criteria:**
-- `gokorecalc find <char>` shows suitable monsters
+- `ragnadata find <char>` shows suitable monsters
 - Filters by success rate, exp/hour, level range
 - Sorted by efficiency (exp per second)
 - Shows matchup summary for each monster
@@ -181,7 +181,7 @@ gokorecalc matchup char.json "Orc Warrior" --output results.json
 **Examples:**
 ```bash
 # Find suitable monsters
-gokorecalc find char.json
+ragnadata find char.json
 # Output:
 # Suitable Monsters (Success Rate ≥ 70%)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -194,16 +194,16 @@ gokorecalc find char.json
 #    Efficiency: 36.8 exp/sec | Map: Orc Dungeon B2
 
 # With criteria
-gokorecalc find char.json --min-success 80 --max-level 50
+ragnadata find char.json --min-success 80 --max-level 50
 
 # Interactive mode
-gokorecalc find char.json --interactive
+ragnadata find char.json --interactive
 # What minimum success rate? [70]: 85
 # What level range? [±10]: ±5
 # Include boss monsters? [no]: no
 
 # Export
-gokorecalc find char.json --format csv --output targets.csv
+ragnadata find char.json --format csv --output targets.csv
 ```
 
 ---
@@ -214,7 +214,7 @@ gokorecalc find char.json --format csv --output targets.csv
 **So that** I can farm items efficiently
 
 **Acceptance Criteria:**
-- `gokorecalc drops <item>` shows drop sources
+- `ragnadata drops <item>` shows drop sources
 - Sorted by drop rate (highest first)
 - Shows monster level and location
 - Filter by minimum drop rate
@@ -224,7 +224,7 @@ gokorecalc find char.json --format csv --output targets.csv
 **Examples:**
 ```bash
 # Find drop sources
-gokorecalc drops "Jellopy"
+ragnadata drops "Jellopy"
 # Output:
 # Monsters Dropping: Jellopy
 # ━━━━━━━━━━━━━━━━━━━━━━━━
@@ -237,13 +237,13 @@ gokorecalc drops "Jellopy"
 #    Map: Prontera Field
 
 # With minimum rate
-gokorecalc drops "Card" --min-rate 1.0
+ragnadata drops "Card" --min-rate 1.0
 
 # With matchup analysis
-gokorecalc drops "Jellopy" --with-matchup char.json
+ragnadata drops "Jellopy" --with-matchup char.json
 
 # Search pattern
-gokorecalc drops "*Card" --list
+ragnadata drops "*Card" --list
 ```
 
 ---
@@ -254,7 +254,7 @@ gokorecalc drops "*Card" --list
 **So that** I can find equipment and consumables
 
 **Acceptance Criteria:**
-- `gokorecalc item <query>` shows item details
+- `ragnadata item <query>` shows item details
 - Search by name, ID, type, stats
 - Filter by level requirement, slots
 - Show where to obtain (drops, shops, quests)
@@ -264,7 +264,7 @@ gokorecalc drops "*Card" --list
 **Examples:**
 ```bash
 # Search by name
-gokorecalc item "Sword"
+ragnadata item "Sword"
 # Output:
 # Sword (ID: 1101)
 # Type: Weapon (One-Handed Sword)
@@ -275,13 +275,13 @@ gokorecalc item "Sword"
 # Price: 100z
 
 # Search by criteria
-gokorecalc item --type Weapon --min-atk 100 --slots 2
+ragnadata item --type Weapon --min-atk 100 --slots 2
 
 # Compare items
-gokorecalc item compare 1101 1104 1107
+ragnadata item compare 1101 1104 1107
 
 # Best for character
-gokorecalc item recommend char.json --type Weapon
+ragnadata item recommend char.json --type Weapon
 ```
 
 ---
@@ -292,7 +292,7 @@ gokorecalc item recommend char.json --type Weapon
 **So that** I don't need to remember all commands
 
 **Acceptance Criteria:**
-- `gokorecalc interactive` starts REPL
+- `ragnadata interactive` starts REPL
 - Tab completion for commands
 - Command history (up/down arrows)
 - Persistent character context
@@ -301,7 +301,7 @@ gokorecalc item recommend char.json --type Weapon
 
 **Interactive Session:**
 ```bash
-$ gokorecalc interactive
+$ ragnadata interactive
 
 goKoreCalc v1.0.0 (Interactive Mode)
 Type 'help' for commands, 'exit' to quit
@@ -334,12 +334,12 @@ Goodbye!
 **So that** I don't repeat settings
 
 **Acceptance Criteria:**
-- Config file in `~/.gokorecalc/config.yaml`
+- Config file in `~/.ragnadata/config.yaml`
 - Store rAthena DB path, formula mode, region
 - Store default character profile
 - Store output preferences (color, format)
 - CLI flags override config file
-- `gokorecalc config` command to manage
+- `ragnadata config` command to manage
 
 **Config File:**
 ```yaml
@@ -349,7 +349,7 @@ database:
   region: iro
 
 defaults:
-  character: ~/.gokorecalc/characters/main.json
+  character: ~/.ragnadata/characters/main.json
   min_success_rate: 70
   max_results: 20
 
@@ -362,16 +362,16 @@ output:
 **Commands:**
 ```bash
 # Show config
-gokorecalc config show
+ragnadata config show
 
 # Set value
-gokorecalc config set database.path ~/rathena/db
+ragnadata config set database.path ~/rathena/db
 
 # Reset to defaults
-gokorecalc config reset
+ragnadata config reset
 
 # Validate config
-gokorecalc config validate
+ragnadata config validate
 ```
 
 ---
@@ -439,16 +439,16 @@ examples/
 FROM golang:1.21-alpine AS builder
 WORKDIR /build
 COPY . .
-RUN go build -o gokorecalc ./cmd/gokorecalc
+RUN go build -o ragnadata ./cmd/ragnadata
 
 # Runtime stage
 FROM alpine:latest
 RUN apk --no-cache add ca-certificates
 WORKDIR /app
-COPY --from=builder /build/gokorecalc .
+COPY --from=builder /build/ragnadata .
 COPY --from=builder /build/testdata/rathena-db /app/db
 
-ENTRYPOINT ["/app/gokorecalc"]
+ENTRYPOINT ["/app/ragnadata"]
 CMD ["--help"]
 ```
 
@@ -456,14 +456,14 @@ CMD ["--help"]
 ```yaml
 version: '3.8'
 services:
-  gokorecalc:
+  ragnadata:
     build: .
     volumes:
       - ./config:/config
       - ./data:/data
     environment:
-      - GOKORE_DB_PATH=/app/db
-      - GOKORE_MODE=re
+      - RAGNADATA_DB_PATH=/app/db
+      - RAGNADATA_MODE=re
 ```
 
 ---
@@ -474,7 +474,7 @@ services:
 **So that** I can optimize bottlenecks
 
 **Acceptance Criteria:**
-- `gokorecalc profile <command>` profiles execution
+- `ragnadata profile <command>` profiles execution
 - CPU profiling with pprof
 - Memory profiling with pprof
 - Benchmark mode for repeated operations
@@ -485,21 +485,21 @@ services:
 **Commands:**
 ```bash
 # CPU profile
-gokorecalc profile --cpu cpu.prof matchup char.json "Orc Warrior"
+ragnadata profile --cpu cpu.prof matchup char.json "Orc Warrior"
 go tool pprof cpu.prof
 
 # Memory profile
-gokorecalc profile --mem mem.prof find char.json
+ragnadata profile --mem mem.prof find char.json
 
 # Benchmark mode
-gokorecalc benchmark matchup char.json --iterations 1000
+ragnadata benchmark matchup char.json --iterations 1000
 # Output:
 # Benchmark: matchup (1000 iterations)
 # Min: 142μs | Max: 289μs | Avg: 156μs
 # p50: 152μs | p95: 189μs | p99: 245μs
 
 # Compare modes
-gokorecalc benchmark --compare-modes matchup char.json
+ragnadata benchmark --compare-modes matchup char.json
 # Renewal: avg 156μs
 # Classic: avg 148μs
 ```
@@ -549,9 +549,9 @@ gokore_errors_total{type="not_found"} 12
 ## Technical Specifications
 
 ### Key Files
-- `cmd/gokorecalc/main.go` - CLI entry point
-- `cmd/gokorecalc/commands/` - CLI command implementations
-- `cmd/gokorecalc/config.go` - Config management
+- `cmd/ragnadata/main.go` - CLI entry point
+- `cmd/ragnadata/commands/` - CLI command implementations
+- `cmd/ragnadata/config.go` - Config management
 - `examples/*/main.go` - Example programs
 - `Dockerfile` - Container image
 - `docker-compose.yml` - Stack deployment

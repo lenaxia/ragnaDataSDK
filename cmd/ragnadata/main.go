@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc/commands"
-	"github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc/version"
+	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/commands"
+	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/version"
 )
 
 // Version information (set by ldflags during build)

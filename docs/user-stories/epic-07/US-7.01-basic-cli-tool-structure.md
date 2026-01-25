@@ -27,7 +27,7 @@
 
 ## Context & Background
 
-The CLI tool provides a user-friendly interface to the goKoreCalcSDK library. It enables users to:
+The CLI tool provides a user-friendly interface to the ragnaDataSDK library. It enables users to:
 
 1. **Query monster information** quickly from terminal
 2. **Analyze combat matchups** with simple commands
@@ -50,23 +50,23 @@ The CLI tool provides a user-friendly interface to the goKoreCalcSDK library. It
 ### Functional Requirements
 
 - [ ] **AC1:** CLI binary builds successfully
-  - `go build -o gokorecalc ./cmd/gokorecalc` creates executable
+  - `go build -o ragnadata ./cmd/ragnadata` creates executable
   - Binary runs on Linux, macOS, Windows
   - Cross-compilation works for all platforms
   
 - [ ] **AC2:** Help text shows available commands
-  - `gokorecalc --help` displays usage information
+  - `ragnadata --help` displays usage information
   - Lists all available commands
   - Shows global flags
   - Provides examples
   
 - [ ] **AC3:** Version flag shows SDK version
-  - `gokorecalc --version` prints version info
+  - `ragnadata --version` prints version info
   - Includes build date and commit hash
   - Shows Go version used to build
   
 - [ ] **AC4:** Config file support
-  - Loads config from `~/.gokorecalc/config.yaml`
+  - Loads config from `~/.ragnadata/config.yaml`
   - `--config <path>` flag overrides default location
   - Validates config file format
   - Provides clear errors for invalid config
@@ -114,7 +114,7 @@ The CLI tool provides a user-friendly interface to the goKoreCalcSDK library. It
 
 ```
 cmd/
-  gokorecalc/
+  ragnadata/
     main.go              # Entry point
     commands/
       root.go            # Root command setup
@@ -138,7 +138,7 @@ cmd/
 
 ### Step 2: Main Entry Point
 
-**File:** `cmd/gokorecalc/main.go`
+**File:** `cmd/ragnadata/main.go`
 
 ```go
 package main
@@ -147,7 +147,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc/commands"
+	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/commands"
 )
 
 func main() {
@@ -160,7 +160,7 @@ func main() {
 
 ### Step 3: Root Command Setup
 
-**File:** `cmd/gokorecalc/commands/root.go`
+**File:** `cmd/ragnadata/commands/root.go`
 
 ```go
 package commands
@@ -173,7 +173,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 	
-	"github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 var (
@@ -186,7 +186,7 @@ var (
 
 // rootCmd represents the base command
 var rootCmd = &cobra.Command{
-	Use:   "gokorecalc",
+	Use:   "ragnadata",
 	Short: "Ragnarok Online Combat Calculator CLI",
 	Long: `goKoreCalc is a command-line tool for analyzing Ragnarok Online combat matchups.
 	
@@ -194,10 +194,10 @@ It provides commands to query monster information, analyze combat effectiveness,
 find suitable hunting targets, and search for item drop sources.
 
 Examples:
-  gokorecalc monster Poring
-  gokorecalc matchup character.json "Orc Warrior"
-  gokorecalc find character.json --min-success 80
-  gokorecalc drops Jellopy`,
+  ragnadata monster Poring
+  ragnadata matchup character.json "Orc Warrior"
+  ragnadata find character.json --min-success 80
+  ragnadata drops Jellopy`,
 	
 	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 		// Initialize SDK only when needed
@@ -225,7 +225,7 @@ func init() {
 
 	// Global flags
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", 
-		"config file (default is $HOME/.gokorecalc/config.yaml)")
+		"config file (default is $HOME/.ragnadata/config.yaml)")
 	rootCmd.PersistentFlags().BoolVarP(&verbose, "verbose", "v", false, 
 		"verbose output")
 	rootCmd.PersistentFlags().BoolVar(&noColor, "no-color", false, 
@@ -252,8 +252,8 @@ func initConfig() {
 			return
 		}
 
-		// Search config in home directory with name ".gokorecalc"
-		configDir := filepath.Join(home, ".gokorecalc")
+		// Search config in home directory with name ".ragnadata"
+		configDir := filepath.Join(home, ".ragnadata")
 		viper.AddConfigPath(configDir)
 		viper.SetConfigType("yaml")
 		viper.SetConfigName("config")
@@ -287,7 +287,7 @@ func setDefaults() {
 func initSDK() error {
 	dbPath := viper.GetString("database.path")
 	if dbPath == "" {
-		return fmt.Errorf("database path not configured. Set via config file or GOKORE_DATABASE_PATH")
+		return fmt.Errorf("database path not configured. Set via config file or RAGNADATA_DATABASE_PATH")
 	}
 	
 	// Expand home directory
@@ -338,7 +338,7 @@ func IsColorEnabled() bool {
 
 ### Step 4: Version Command
 
-**File:** `cmd/gokorecalc/commands/version.go`
+**File:** `cmd/ragnadata/commands/version.go`
 
 ```go
 package commands
@@ -349,13 +349,13 @@ import (
 
 	"github.com/spf13/cobra"
 	
-	"github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc/version"
+	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/version"
 )
 
 var versionCmd = &cobra.Command{
 	Use:   "version",
 	Short: "Print version information",
-	Long:  `Print the version number, build date, and commit hash of gokorecalc`,
+	Long:  `Print the version number, build date, and commit hash of ragnadata`,
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Printf("goKoreCalc %s\n", version.Version)
 		fmt.Printf("  Build Date: %s\n", version.BuildDate)
@@ -370,7 +370,7 @@ func init() {
 }
 ```
 
-**File:** `cmd/gokorecalc/version/version.go`
+**File:** `cmd/ragnadata/version/version.go`
 
 ```go
 package version
@@ -389,7 +389,7 @@ var (
 
 ### Step 5: Config Command
 
-**File:** `cmd/gokorecalc/commands/config_cmd.go`
+**File:** `cmd/ragnadata/commands/config_cmd.go`
 
 ```go
 package commands
@@ -406,7 +406,7 @@ import (
 var configCmd = &cobra.Command{
 	Use:   "config",
 	Short: "Manage CLI configuration",
-	Long:  `View and modify gokorecalc configuration settings`,
+	Long:  `View and modify ragnadata configuration settings`,
 }
 
 var configShowCmd = &cobra.Command{
@@ -447,7 +447,7 @@ var configInitCmd = &cobra.Command{
 			os.Exit(1)
 		}
 		
-		configDir := filepath.Join(home, ".gokorecalc")
+		configDir := filepath.Join(home, ".ragnadata")
 		configFile := filepath.Join(configDir, "config.yaml")
 		
 		// Create directory if it doesn't exist
@@ -459,7 +459,7 @@ var configInitCmd = &cobra.Command{
 		// Check if config already exists
 		if _, err := os.Stat(configFile); err == nil {
 			fmt.Fprintf(os.Stderr, "Config file already exists: %s\n", configFile)
-			fmt.Fprintf(os.Stderr, "Use 'gokorecalc config reset' to overwrite\n")
+			fmt.Fprintf(os.Stderr, "Use 'ragnadata config reset' to overwrite\n")
 			os.Exit(1)
 		}
 		
@@ -472,7 +472,7 @@ database:
   region: iro                  # Regional formulas: "iro", "kro", "jro"
 
 defaults:
-  character: ~/.gokorecalc/characters/main.json  # Default character file
+  character: ~/.ragnadata/characters/main.json  # Default character file
   min_success_rate: 70         # Minimum success rate for monster search
   max_results: 20              # Maximum results to display
 
@@ -505,7 +505,7 @@ func init() {
 
 ### Unit Tests
 
-**File:** `cmd/gokorecalc/commands/root_test.go`
+**File:** `cmd/ragnadata/commands/root_test.go`
 
 ```go
 package commands
@@ -567,7 +567,7 @@ func TestIsColorEnabled(t *testing.T) {
 
 ### Integration Tests
 
-**File:** `cmd/gokorecalc/commands/integration_test.go`
+**File:** `cmd/ragnadata/commands/integration_test.go`
 
 ```go
 package commands
@@ -582,8 +582,8 @@ import (
 
 func TestCLIIntegration(t *testing.T) {
 	// Set up test database path
-	os.Setenv("GOKORE_DATABASE_PATH", "../../testdata/rathena-db")
-	defer os.Unsetenv("GOKORE_DATABASE_PATH")
+	os.Setenv("RAGNADATA_DATABASE_PATH", "../../testdata/rathena-db")
+	defer os.Unsetenv("RAGNADATA_DATABASE_PATH")
 	
 	t.Run("full command execution", func(t *testing.T) {
 		// Redirect stdout
@@ -617,28 +617,28 @@ func TestCLIIntegration(t *testing.T) {
 
 ```bash
 # Show help
-gokorecalc --help
+ragnadata --help
 
 # Show version
-gokorecalc --version
+ragnadata --version
 
 # Initialize config
-gokorecalc config init
+ragnadata config init
 
 # Show current config
-gokorecalc config show
+ragnadata config show
 
 # Use custom config
-gokorecalc --config /path/to/config.yaml monster Poring
+ragnadata --config /path/to/config.yaml monster Poring
 
 # Enable verbose output
-gokorecalc -v monster Poring
+ragnadata -v monster Poring
 
 # JSON output
-gokorecalc --json monster Poring
+ragnadata --json monster Poring
 
 # Disable colors
-gokorecalc --no-color monster Poring
+ragnadata --no-color monster Poring
 ```
 
 ### Scripting Examples
@@ -647,14 +647,14 @@ gokorecalc --no-color monster Poring
 #!/bin/bash
 
 # Get monster info as JSON
-MONSTER_DATA=$(gokorecalc --json monster "Orc Warrior")
+MONSTER_DATA=$(ragnadata --json monster "Orc Warrior")
 
 # Parse JSON with jq
 MONSTER_HP=$(echo $MONSTER_DATA | jq -r '.hp')
 echo "Orc Warrior HP: $MONSTER_HP"
 
 # Check exit code
-if gokorecalc monster "NonExistent" 2>/dev/null; then
+if ragnadata monster "NonExistent" 2>/dev/null; then
     echo "Monster found"
 else
     echo "Monster not found (exit code: $?)"

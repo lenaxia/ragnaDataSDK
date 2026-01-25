@@ -160,7 +160,7 @@ jobs:
         GOARCH: ${{ matrix.goarch }}
         CGO_ENABLED: 0
       run: |
-        BINARY_NAME="gokorecalc"
+        BINARY_NAME="ragnadata"
         if [ "${{ matrix.goos }}" = "windows" ]; then
           BINARY_NAME="${BINARY_NAME}.exe"
         fi
@@ -168,19 +168,19 @@ jobs:
         go build \
           -ldflags="-s -w -X 'main.Version=${{ steps.get_version.outputs.VERSION }}' -X 'main.BuildDate=$(date -u +%Y-%m-%dT%H:%M:%SZ)' -X 'main.DBVariant=${{ matrix.db_variant }}'" \
           -o "${BINARY_NAME}" \
-          ./cmd/gokorecalc
+          ./cmd/ragnadata
           
     - name: Create release package
       run: |
-        PACKAGE_NAME="gokorecalc-${{ steps.get_version.outputs.TAG }}-${{ matrix.goos }}-${{ matrix.goarch }}-${{ matrix.db_variant }}"
+        PACKAGE_NAME="ragnadata-${{ steps.get_version.outputs.TAG }}-${{ matrix.goos }}-${{ matrix.goarch }}-${{ matrix.db_variant }}"
         mkdir -p "${PACKAGE_NAME}"
         
         # Copy binary
         if [ "${{ matrix.goos }}" = "windows" ]; then
-          cp gokorecalc.exe "${PACKAGE_NAME}/"
+          cp ragnadata.exe "${PACKAGE_NAME}/"
         else
-          cp gokorecalc "${PACKAGE_NAME}/"
-          chmod +x "${PACKAGE_NAME}/gokorecalc"
+          cp ragnadata "${PACKAGE_NAME}/"
+          chmod +x "${PACKAGE_NAME}/ragnadata"
         fi
         
         # Copy database
@@ -195,17 +195,17 @@ jobs:
         
         # Create quickstart guide
         cat > "${PACKAGE_NAME}/QUICKSTART.txt" << 'EOFQS'
-        goKoreCalcSDK Quick Start
+        ragnaDataSDK Quick Start
         =========================
         
         The database is bundled - no additional downloads needed!
         
         Basic Usage:
-          ./gokorecalc monster Poring
-          ./gokorecalc matchup character.json "Orc Warrior"
-          ./gokorecalc find character.json --min-success 80
+          ./ragnadata monster Poring
+          ./ragnadata matchup character.json "Orc Warrior"
+          ./ragnadata find character.json --min-success 80
         
-        Documentation: https://github.com/lenaxia/goKoreCalcSDK
+        Documentation: https://github.com/lenaxia/ragnaDataSDK
         EOFQS
         
         # Create archive
@@ -222,10 +222,10 @@ jobs:
       with:
         name: release-${{ matrix.goos }}-${{ matrix.goarch }}-${{ matrix.db_variant }}
         path: |
-          gokorecalc-*.tar.gz
-          gokorecalc-*.tar.gz.sha256
-          gokorecalc-*.zip
-          gokorecalc-*.zip.sha256
+          ragnadata-*.tar.gz
+          ragnadata-*.tar.gz.sha256
+          ragnadata-*.zip
+          ragnadata-*.zip.sha256
         retention-days: 7
 
   create-release:
@@ -258,7 +258,7 @@ jobs:
     - name: Generate release notes
       run: |
         cat > release_notes.md << 'EOFNOTES'
-        ## goKoreCalcSDK Release
+        ## ragnaDataSDK Release
         
         ### What's Included
         
@@ -294,9 +294,9 @@ jobs:
         
         ### Documentation
         
-        - Full Documentation: https://github.com/lenaxia/goKoreCalcSDK
-        - API Reference: https://pkg.go.dev/github.com/lenaxia/goKoreCalcSDK
-        - Examples: https://github.com/lenaxia/goKoreCalcSDK/tree/master/examples
+        - Full Documentation: https://github.com/lenaxia/ragnaDataSDK
+        - API Reference: https://pkg.go.dev/github.com/lenaxia/ragnaDataSDK
+        - Examples: https://github.com/lenaxia/ragnaDataSDK/tree/master/examples
         EOFNOTES
         
     - name: Create Release

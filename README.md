@@ -1,13 +1,13 @@
-# goKoreCalcSDK
+# ragnaDataSDK
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/lenaxia/goKoreCalcSDK.svg)](https://pkg.go.dev/github.com/lenaxia/goKoreCalcSDK)
-[![Go Report Card](https://goreportcard.com/badge/github.com/lenaxia/goKoreCalcSDK)](https://goreportcard.com/report/github.com/lenaxia/goKoreCalcSDK)
+[![Go Reference](https://pkg.go.dev/badge/github.com/lenaxia/ragnaDataSDK.svg)](https://pkg.go.dev/github.com/lenaxia/ragnaDataSDK)
+[![Go Report Card](https://goreportcard.com/badge/github.com/lenaxia/ragnaDataSDK)](https://goreportcard.com/report/github.com/lenaxia/ragnaDataSDK)
 
 A pure data API SDK for Ragnarok Online combat analysis and game mechanics calculations.
 
 ## Overview
 
-goKoreCalcSDK is a Go library that provides factual game data and combat calculations for Ragnarok Online. It loads rAthena database files and exposes a clean API for querying monster information, calculating damage, and analyzing combat matchups.
+ragnaDataSDK is a Go library that provides factual game data and combat calculations for Ragnarok Online. It loads rAthena database files and exposes a clean API for querying monster information, calculating damage, and analyzing combat matchups.
 
 **Key Design Principle:** This SDK returns pure data and calculations—no recommendations, no opinions, no strategic decisions. It's a calculator, not an advisor.
 
@@ -29,13 +29,13 @@ goKoreCalcSDK is a Go library that provides factual game data and combat calcula
 ### As a Library
 
 ```bash
-go get github.com/lenaxia/goKoreCalcSDK
+go get github.com/lenaxia/ragnaDataSDK
 ```
 
 ### As a CLI Tool
 
 ```bash
-go install github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc@latest
+go install github.com/lenaxia/ragnaDataSDK/cmd/ragnadata@latest
 ```
 
 ## Requirements
@@ -48,8 +48,8 @@ go install github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc@latest
 
 **Quick setup:**
 ```bash
-git clone https://github.com/lenaxia/goKoreCalcSDK.git
-cd goKoreCalcSDK
+git clone https://github.com/lenaxia/ragnaDataSDK.git
+cd ragnaDataSDK
 make setup  # Installs tools and sets up pre-commit hooks
 make ci     # Runs full CI checks locally
 ```
@@ -67,7 +67,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -124,23 +124,23 @@ func main() {
 
 ```bash
 # Query a monster
-gokorecalc monster Poring --db ~/rathena/db
+ragnadata monster Poring --db ~/rathena/db
 
 # Analyze combat matchup
-gokorecalc matchup character.json "Orc Warrior" --db ~/rathena/db
+ragnadata matchup character.json "Orc Warrior" --db ~/rathena/db
 
 # Find suitable monsters for your character
-gokorecalc find character.json --min-success 80 --db ~/rathena/db
+ragnadata find character.json --min-success 80 --db ~/rathena/db
 
 # Search for item drop sources
-gokorecalc drops Jellopy --db ~/rathena/db
+ragnadata drops Jellopy --db ~/rathena/db
 ```
 
 ### CLI Commands
 
 **Monster Query**
 ```bash
-gokorecalc monster <name-or-id> [flags]
+ragnadata monster <name-or-id> [flags]
 
 Flags:
   --db string     Path to rAthena database directory
@@ -150,7 +150,7 @@ Flags:
 
 **Combat Matchup Analysis**
 ```bash
-gokorecalc matchup <character-file> <monster-name> [flags]
+ragnadata matchup <character-file> <monster-name> [flags]
 
 Flags:
   --db string     Path to rAthena database directory
@@ -160,7 +160,7 @@ Flags:
 
 **Find Suitable Monsters**
 ```bash
-gokorecalc find <character-file> [flags]
+ragnadata find <character-file> [flags]
 
 Flags:
   --db string           Path to rAthena database directory
@@ -172,7 +172,7 @@ Flags:
 
 **Search Drop Sources**
 ```bash
-gokorecalc drops <item-name> [flags]
+ragnadata drops <item-name> [flags]
 
 Flags:
   --db string         Path to rAthena database directory
@@ -182,7 +182,7 @@ Flags:
 
 ### Configuration
 
-Create a config file at `~/.gokorecalc/config.yaml`:
+Create a config file at `~/.ragnadata/config.yaml`:
 
 ```yaml
 database:
@@ -259,8 +259,8 @@ merchants := sdk.GetNPCsByCategory("merchants")
 
 ## Documentation
 
-- [API Reference](https://pkg.go.dev/github.com/lenaxia/goKoreCalcSDK) - Complete godoc documentation
-- [CLI Tool Guide](cmd/gokorecalc/examples/README.md) - CLI usage examples
+- [API Reference](https://pkg.go.dev/github.com/lenaxia/ragnaDataSDK) - Complete godoc documentation
+- [CLI Tool Guide](cmd/ragnadata/examples/README.md) - CLI usage examples
 - [Interactive Search Tool](examples/interactive-search/README.md) - Sample application with slash commands
 - [Design Documents](docs/design/) - Architecture and design decisions
 - [User Stories](docs/user-stories/) - Feature specifications

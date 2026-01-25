@@ -1,8 +1,8 @@
-# goKoreCalcSDK - Quick Start
+# ragnaDataSDK - Quick Start
 
 ## Location
 ```bash
-cd ~/personal/goKoreCalcSDK
+cd ~/personal/ragnaDataSDK
 ```
 
 ## Project Status
@@ -23,7 +23,7 @@ go test ./internal/database -v
 
 ## Project Structure
 ```
-goKoreCalcSDK/
+ragnaDataSDK/
 ├── README-LLM.md              ← LLM implementation guide (READ THIS FIRST)
 ├── pkg/ragnarokSDK/           ← Public API
 │   ├── types.go               ← Data structures
@@ -55,7 +55,7 @@ package main
 
 import (
     "fmt"
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -105,7 +105,7 @@ func main() {
 ## Git Remote
 ```bash
 git remote -v
-# origin: ssh://git@git.thekao.cloud:2222/mike/goKoreCalcSDK.git
+# origin: ssh://git@git.thekao.cloud:2222/mike/ragnaDataSDK.git
 ```
 
 ## Dependencies

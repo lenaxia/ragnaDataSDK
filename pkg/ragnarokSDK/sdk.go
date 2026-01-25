@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/cache"
-	"github.com/lenaxia/goKoreCalcSDK/internal/calculator"
-	"github.com/lenaxia/goKoreCalcSDK/internal/database"
-	"github.com/lenaxia/goKoreCalcSDK/internal/logger"
-	"github.com/lenaxia/goKoreCalcSDK/internal/types"
+	"github.com/lenaxia/ragnaDataSDK/internal/cache"
+	"github.com/lenaxia/ragnaDataSDK/internal/calculator"
+	"github.com/lenaxia/ragnaDataSDK/internal/database"
+	"github.com/lenaxia/ragnaDataSDK/internal/logger"
+	"github.com/lenaxia/ragnaDataSDK/internal/types"
 )
 
 // SDK is the main entry point for the Ragnarok Online SDK.
@@ -549,7 +549,7 @@ func (s *SDK) resolveItemID(itemName string, mode FormulaMode) int {
 	if err != nil {
 		// Item not found - return -1 to indicate unresolved
 		// Silently ignore unknown items (they may be from future updates)
-		// To enable warnings, set GOKORECALC_DEBUG=1 environment variable
+		// To enable warnings, set RAGNADATA_DEBUG=1 environment variable
 		logger.Warn("monster drops unknown item: %s", itemName)
 		return -1
 	}

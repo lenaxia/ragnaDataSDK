@@ -173,7 +173,7 @@ package calculator
 
 import (
 	"fmt"
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas"
 )
 
 // Calculator performs combat calculations and matchup analysis
@@ -593,8 +593,8 @@ package calculator_test
 import (
 	"testing"
 	
-	"github.com/lenaxia/goKoreCalcSDK/internal/calculator"
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas/iro"
+	"github.com/lenaxia/ragnaDataSDK/internal/calculator"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas/iro"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

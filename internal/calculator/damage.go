@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas"
 )
 
 // CalculatePlayerDamage calculates damage dealt by player to monster.

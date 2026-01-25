@@ -1,4 +1,4 @@
-# goKoreCalcSDK Documentation
+# ragnaDataSDK Documentation
 
 ## Core Documentation
 
@@ -24,7 +24,7 @@
 - Component interactions
 - Module relationships
 
-### 4. [GOKORE_INTEGRATION_DESIGN.md](GOKORE_INTEGRATION_DESIGN.md)
+### 4. [RAGNADATA_INTEGRATION_DESIGN.md](RAGNADATA_INTEGRATION_DESIGN.md)
 **Integration with goKore bot framework**
 - How SDK connects to goKore
 - Cognitive module design
@@ -51,7 +51,7 @@
 3. **SDK_PURE_DATA_DESIGN.md** - Learn the API
 4. **ARCHITECTURE_DIAGRAMS.md** - See the big picture
 5. **INTEGRATION_SUMMARY.md** - Quick reference
-6. **GOKORE_INTEGRATION_DESIGN.md** - How it connects to the bot
+6. **RAGNADATA_INTEGRATION_DESIGN.md** - How it connects to the bot
 7. **COGNITIVE_ANALYSIS_DESIGN.md** - How LLM uses the data
 
 ## Key Principles

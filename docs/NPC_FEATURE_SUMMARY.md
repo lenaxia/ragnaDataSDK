@@ -8,7 +8,7 @@
 
 ## Overview
 
-Added complete NPC (Non-Player Character) support to goKoreCalcSDK, enabling users to search and query all interactive NPCs from the Ragnarok Online game world. NPCs are loaded from rAthena script files and made available through a clean, searchable API.
+Added complete NPC (Non-Player Character) support to ragnaDataSDK, enabling users to search and query all interactive NPCs from the Ragnarok Online game world. NPCs are loaded from rAthena script files and made available through a clean, searchable API.
 
 ## What Was Implemented
 
@@ -190,7 +190,7 @@ package main
 
 import (
     "fmt"
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -437,7 +437,7 @@ if idx := strings.Index(name, "::"); idx != -1 {
 
 ## Conclusion
 
-Successfully implemented complete NPC cataloging and search functionality for goKoreCalcSDK. The feature is:
+Successfully implemented complete NPC cataloging and search functionality for ragnaDataSDK. The feature is:
 
 - ✅ **Fully functional** - All core operations working
 - ✅ **Well-tested** - 11 tests, 100% pass rate

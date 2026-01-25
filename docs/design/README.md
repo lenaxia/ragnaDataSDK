@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This folder contains design documents for the goKoreCalcSDK project, including architecture decisions, technical specifications, and API designs.
+This folder contains design documents for the ragnaDataSDK project, including architecture decisions, technical specifications, and API designs.
 
 ## Naming Convention
 

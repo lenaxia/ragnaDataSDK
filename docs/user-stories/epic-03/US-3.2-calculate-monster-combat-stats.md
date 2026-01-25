@@ -128,7 +128,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
-	"github.com/lenaxia/goKoreCalcSDK/internal/database"
+	"github.com/lenaxia/ragnaDataSDK/internal/database"
 )
 
 // CalculateMonsterStats extracts combat stats from monster data

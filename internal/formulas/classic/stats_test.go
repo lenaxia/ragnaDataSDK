@@ -3,7 +3,7 @@ package classic_test
 import (
 	"testing"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas/classic"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas/classic"
 	"github.com/stretchr/testify/assert"
 )
 

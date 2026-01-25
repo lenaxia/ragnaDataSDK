@@ -3,10 +3,10 @@ package calculator
 import (
 	"fmt"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas"
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas/classic"
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas/iro"
-	"github.com/lenaxia/goKoreCalcSDK/internal/types"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas/classic"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas/iro"
+	"github.com/lenaxia/ragnaDataSDK/internal/types"
 )
 
 // Re-export FormulaMode from types package for backward compatibility

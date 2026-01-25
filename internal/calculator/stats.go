@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/lenaxia/goKoreCalcSDK/internal/database"
+	"github.com/lenaxia/ragnaDataSDK/internal/database"
 )
 
 // CalculatePlayerStats computes comprehensive combat statistics for a character based on the provided input.

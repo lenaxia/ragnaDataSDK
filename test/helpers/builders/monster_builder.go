@@ -1,7 +1,7 @@
 package builders
 
 import (
-	"github.com/lenaxia/goKoreCalcSDK/test/mocks"
+	"github.com/lenaxia/ragnaDataSDK/test/mocks"
 )
 
 // MonsterBuilder provides a fluent API for building test monsters

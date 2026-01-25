@@ -1,7 +1,7 @@
 package calculator
 
 import (
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas"
 )
 
 // CharacterInput represents the complete character configuration for combat stat calculations.

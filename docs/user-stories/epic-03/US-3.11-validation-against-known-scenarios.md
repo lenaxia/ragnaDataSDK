@@ -294,9 +294,9 @@ import (
 	"os"
 	"testing"
 	
-	"github.com/lenaxia/goKoreCalcSDK/internal/calculator"
-	"github.com/lenaxia/goKoreCalcSDK/internal/database"
-	"github.com/lenaxia/goKoreCalcSDK/internal/formulas/iro"
+	"github.com/lenaxia/ragnaDataSDK/internal/calculator"
+	"github.com/lenaxia/ragnaDataSDK/internal/database"
+	"github.com/lenaxia/ragnaDataSDK/internal/formulas/iro"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

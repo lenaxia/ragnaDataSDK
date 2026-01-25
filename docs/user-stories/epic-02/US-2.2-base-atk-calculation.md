@@ -96,7 +96,7 @@ Total ATK = Base ATK + Weapon ATK + Equipment ATK
 ```go
 package iro
 
-import "github.com/yourusername/goKoreCalcSDK/internal/formulas"
+import "github.com/yourusername/ragnaDataSDK/internal/formulas"
 
 // Provider implements FormulaProvider for iRO Renewal
 type Provider struct {
@@ -246,7 +246,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/yourusername/goKoreCalcSDK/internal/formulas/iro"
+	"github.com/yourusername/ragnaDataSDK/internal/formulas/iro"
 )
 
 func TestCalculateATK_ValidInputs(t *testing.T) {
@@ -396,7 +396,7 @@ package iro_test
 import (
 	"testing"
 
-	"github.com/yourusername/goKoreCalcSDK/internal/formulas/iro"
+	"github.com/yourusername/ragnaDataSDK/internal/formulas/iro"
 )
 
 func BenchmarkCalculateATK(b *testing.B) {

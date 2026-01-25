@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/lenaxia/goKoreCalcSDK/test/mocks"
+	"github.com/lenaxia/ragnaDataSDK/test/mocks"
 	"gopkg.in/yaml.v3"
 )
 

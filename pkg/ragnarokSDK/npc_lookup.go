@@ -1,7 +1,7 @@
 package ragnarokSDK
 
 import (
-	"github.com/lenaxia/goKoreCalcSDK/internal/database"
+	"github.com/lenaxia/ragnaDataSDK/internal/database"
 )
 
 // =============================================================================

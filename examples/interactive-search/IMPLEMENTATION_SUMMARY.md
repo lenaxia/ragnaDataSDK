@@ -1,13 +1,13 @@
 # Interactive Search Tool - Implementation Summary
 
 **Created:** 2026-01-23  
-**Purpose:** Sample application demonstrating goKoreCalcSDK usage
+**Purpose:** Sample application demonstrating ragnaDataSDK usage
 
 ---
 
 ## Overview
 
-Created a fully functional interactive command-line tool that demonstrates how to use the goKoreCalcSDK for database searching and combat analysis. The tool provides a REPL interface with slash commands, making it easy to explore the Ragnarok Online database interactively.
+Created a fully functional interactive command-line tool that demonstrates how to use the ragnaDataSDK for database searching and combat analysis. The tool provides a REPL interface with slash commands, making it easy to explore the Ragnarok Online database interactively.
 
 ## What Was Created
 

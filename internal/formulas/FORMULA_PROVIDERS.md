@@ -6,8 +6,8 @@ This SDK supports both **Renewal** and **Classic (Pre-Renewal)** Ragnarok Online
 
 ```go
 import (
-    "github.com/lenaxia/goKoreCalcSDK/internal/formulas/iro"     // Renewal
-    "github.com/lenaxia/goKoreCalcSDK/internal/formulas/classic" // Pre-Renewal
+    "github.com/lenaxia/ragnaDataSDK/internal/formulas/iro"     // Renewal
+    "github.com/lenaxia/ragnaDataSDK/internal/formulas/classic" // Pre-Renewal
 )
 
 // Use Renewal formulas (iRO, modern servers)
@@ -164,8 +164,8 @@ package main
 
 import (
     "fmt"
-    "github.com/lenaxia/goKoreCalcSDK/internal/formulas/iro"
-    "github.com/lenaxia/goKoreCalcSDK/internal/formulas/classic"
+    "github.com/lenaxia/ragnaDataSDK/internal/formulas/iro"
+    "github.com/lenaxia/ragnaDataSDK/internal/formulas/classic"
 )
 
 func main() {
@@ -193,8 +193,8 @@ func main() {
 
 ```go
 import (
-    "github.com/lenaxia/goKoreCalcSDK/pkg/calculator"
-    "github.com/lenaxia/goKoreCalcSDK/internal/formulas/classic"
+    "github.com/lenaxia/ragnaDataSDK/pkg/calculator"
+    "github.com/lenaxia/ragnaDataSDK/internal/formulas/classic"
 )
 
 // Create calculator with Classic formulas

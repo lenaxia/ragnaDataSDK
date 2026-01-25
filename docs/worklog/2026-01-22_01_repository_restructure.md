@@ -6,7 +6,7 @@
 
 ## Objective
 
-Restructure the goKoreCalcSDK repository to follow the TinyRSVP documentation pattern with organized docs, worklog, and user stories folders following consistent naming conventions.
+Restructure the ragnaDataSDK repository to follow the TinyRSVP documentation pattern with organized docs, worklog, and user stories folders following consistent naming conventions.
 
 ## Work Completed
 
@@ -25,7 +25,7 @@ Restructure the goKoreCalcSDK repository to follow the TinyRSVP documentation pa
 - Moved design documents to `docs/design/`
   - ARCHITECTURE_DIAGRAMS.md
   - COGNITIVE_ANALYSIS_DESIGN.md
-  - GOKORE_INTEGRATION_DESIGN.md
+  - RAGNADATA_INTEGRATION_DESIGN.md
   - INTEGRATION_SUMMARY.md
   - SDK_PURE_DATA_DESIGN.md
 - Archived old documentation files to `docs/references/iro-calc/`
@@ -71,7 +71,7 @@ Story files: `story-NN_description.md`
 ## Repository Structure
 
 ```
-goKoreCalcSDK/
+ragnaDataSDK/
 ├── README.md                    # User-facing documentation
 ├── README-LLM.md               # LLM implementation guide
 ├── cmd/                        # CLI tools

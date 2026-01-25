@@ -126,7 +126,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func ExampleNewSDK() {
@@ -228,12 +228,12 @@ func ExampleSDK_FindSuitableMonsters() {
 **File:** `README.md` (project root)
 
 ```markdown
-# goKoreCalcSDK
+# ragnaDataSDK
 
 Pure data API SDK for Ragnarok Online combat analysis. Provides factual game data and calculations for LLM-based decision making.
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/lenaxia/goKoreCalcSDK.svg)](https://pkg.go.dev/github.com/lenaxia/goKoreCalcSDK)
-[![Go Report Card](https://goreportcard.com/badge/github.com/lenaxia/goKoreCalcSDK)](https://goreportcard.com/report/github.com/lenaxia/goKoreCalcSDK)
+[![Go Reference](https://pkg.go.dev/badge/github.com/lenaxia/ragnaDataSDK.svg)](https://pkg.go.dev/github.com/lenaxia/ragnaDataSDK)
+[![Go Report Card](https://goreportcard.com/badge/github.com/lenaxia/ragnaDataSDK)](https://goreportcard.com/report/github.com/lenaxia/ragnaDataSDK)
 
 ## Features
 
@@ -249,7 +249,7 @@ Pure data API SDK for Ragnarok Online combat analysis. Provides factual game dat
 ## Installation
 
 ```bash
-go get github.com/lenaxia/goKoreCalcSDK
+go get github.com/lenaxia/ragnaDataSDK
 ```
 
 ## Quick Start
@@ -261,7 +261,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 )
 
 func main() {
@@ -356,7 +356,7 @@ suitable, err := sdk.FindSuitableMonsters(char, ragnarokSDK.SuitabilityCriteria{
 
 ## Documentation
 
-- [API Reference](https://pkg.go.dev/github.com/lenaxia/goKoreCalcSDK)
+- [API Reference](https://pkg.go.dev/github.com/lenaxia/ragnaDataSDK)
 - [Design Documents](docs/design/)
 - [User Stories](docs/user-stories/)
 - [Examples](examples/)

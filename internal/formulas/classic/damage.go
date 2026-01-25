@@ -1,6 +1,6 @@
 package classic
 
-import "github.com/lenaxia/goKoreCalcSDK/internal/formulas"
+import "github.com/lenaxia/ragnaDataSDK/internal/formulas"
 
 // CalculatePhysicalDamage calculates physical damage using Pre-Renewal formula.
 //

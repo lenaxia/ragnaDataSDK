@@ -1,7 +1,7 @@
-# Handoff Summary - goKoreCalcSDK
+# Handoff Summary - ragnaDataSDK
 
 **Date**: 2026-01-22  
-**Location**: `~/personal/goKoreCalcSDK/`  
+**Location**: `~/personal/ragnaDataSDK/`  
 **Status**: ✅ Phase 1 Complete - Ready for Phase 2
 
 ---
@@ -11,7 +11,7 @@
 ### ✅ Phase 1: Database & Lookup (COMPLETE)
 
 **Implemented:**
-- Go module initialized: `github.com/lenaxia/goKoreCalcSDK`
+- Go module initialized: `github.com/lenaxia/ragnaDataSDK`
 - Project structure created (pkg, internal, test, docs, worklog)
 - rAthena YAML database loader
 - Monster and item lookup APIs
@@ -40,7 +40,7 @@ docs/
   ├── SDK_PURE_DATA_DESIGN.md        - Primary API spec
   ├── INTEGRATION_SUMMARY.md         - Quick reference
   ├── ARCHITECTURE_DIAGRAMS.md       - Visual guide
-  ├── GOKORE_INTEGRATION_DESIGN.md   - Bot integration
+  ├── RAGNADATA_INTEGRATION_DESIGN.md   - Bot integration
   └── COGNITIVE_ANALYSIS_DESIGN.md   - LLM reasoning
 
 worklog/
@@ -56,8 +56,8 @@ QUICKSTART.md              - Quick start guide
 
 ```bash
 $ go test ./... -cover
-ok  	github.com/lenaxia/goKoreCalcSDK/internal/database	0.021s	coverage: 88.5%
-ok  	github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK		coverage: 0.0%
+ok  	github.com/lenaxia/ragnaDataSDK/internal/database	0.021s	coverage: 88.5%
+ok  	github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK		coverage: 0.0%
 ```
 
 All 23 tests passing ✅
@@ -239,7 +239,7 @@ func (s *SDK) CalculateMatchup(req MatchupRequest) (*MatchupResult, error) {
 
 ```bash
 # Navigate to project
-cd ~/personal/goKoreCalcSDK
+cd ~/personal/ragnaDataSDK
 
 # Run tests
 go test ./...
@@ -270,7 +270,7 @@ cat docs/SDK_PURE_DATA_DESIGN.md
 **For understanding:**
 4. `QUICKSTART.md` - Quick orientation
 5. `docs/ARCHITECTURE_DIAGRAMS.md` - Visual overview
-6. `docs/GOKORE_INTEGRATION_DESIGN.md` - How bot uses SDK
+6. `docs/RAGNADATA_INTEGRATION_DESIGN.md` - How bot uses SDK
 
 ---
 
@@ -278,7 +278,7 @@ cat docs/SDK_PURE_DATA_DESIGN.md
 
 ```go
 // go.mod
-module github.com/lenaxia/goKoreCalcSDK
+module github.com/lenaxia/ragnaDataSDK
 
 go 1.21
 
@@ -292,7 +292,7 @@ require (
 
 ## Git Repository
 
-**Remote**: `ssh://git@git.thekao.cloud:2222/mike/goKoreCalcSDK.git`
+**Remote**: `ssh://git@git.thekao.cloud:2222/mike/ragnaDataSDK.git`
 
 **Current status**: 
 - All Phase 1 code committed (likely)

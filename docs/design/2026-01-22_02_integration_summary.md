@@ -236,7 +236,7 @@ bot:
 
 ## Next Steps
 
-1. **Review Design** - Read `GOKORE_INTEGRATION_DESIGN.md` for full details
+1. **Review Design** - Read `RAGNADATA_INTEGRATION_DESIGN.md` for full details
 2. **Proof of Concept** - Build Phase 1 (database loader + basic calc)
 3. **Testing** - Validate formulas against known values
 4. **Integration** - Add to goKore's SharedResources
@@ -270,7 +270,7 @@ bot:
 
 ## Further Reading
 
-- **Full Design:** `GOKORE_INTEGRATION_DESIGN.md` (this repo)
+- **Full Design:** `RAGNADATA_INTEGRATION_DESIGN.md` (this repo)
 - **goKore README:** `~/personal/goKore/README.md`
 - **rAthena DB Docs:** `~/personal/rathena/db/readme.md`
 - **RO Formulas:** https://irowiki.org/wiki/Attack_Speed

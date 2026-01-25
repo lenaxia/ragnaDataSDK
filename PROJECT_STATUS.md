@@ -1,4 +1,4 @@
-# goKoreCalcSDK - Project Status
+# ragnaDataSDK - Project Status
 
 **Last Updated:** 2026-01-25  
 **Project Status:** ✅ PRODUCTION READY (v1.0.0)
@@ -7,7 +7,7 @@
 
 ## Executive Summary
 
-goKoreCalcSDK is a **complete and production-ready** Go library and CLI tool for Ragnarok Online combat analysis and game mechanics calculations. All planned epics have been implemented, tested, and validated with excellent coverage.
+ragnaDataSDK is a **complete and production-ready** Go library and CLI tool for Ragnarok Online combat analysis and game mechanics calculations. All planned epics have been implemented, tested, and validated with excellent coverage.
 
 ### Key Metrics
 
@@ -239,9 +239,9 @@ goKoreCalcSDK is a **complete and production-ready** Go library and CLI tool for
 - 8/8 tests passing
 
 **Key Files:**
-- `cmd/gokorecalc/main.go` - CLI entry point
-- `cmd/gokorecalc/commands/*.go` - Command implementations
-- `cmd/gokorecalc/examples/*.sh` - Usage examples
+- `cmd/ragnadata/main.go` - CLI entry point
+- `cmd/ragnadata/commands/*.go` - Command implementations
+- `cmd/ragnadata/examples/*.sh` - Usage examples
 - `examples/interactive-search/main.go` - Interactive REPL tool (890 lines)
 - `Dockerfile` - Container build (67 lines)
 - `docker-compose.yml` - Deployment config (45 lines)
@@ -301,7 +301,7 @@ internal/formulas/iro   100.0% of statements
 internal/calculator      91.5% of statements
 internal/database        78.4% of statements
 pkg/ragnarokSDK          90%+ of statements
-cmd/gokorecalc/commands  82.6% of statements
+cmd/ragnadata/commands  82.6% of statements
 ```
 
 ---
@@ -325,8 +325,8 @@ All performance targets significantly exceeded:
 ### Project Structure
 
 ```
-goKoreCalcSDK/
-├── cmd/gokorecalc/           # CLI tool (Epic 7)
+ragnaDataSDK/
+├── cmd/ragnadata/           # CLI tool (Epic 7)
 │   ├── commands/             # CLI commands
 │   └── examples/             # Usage examples
 ├── pkg/ragnarokSDK/          # Public SDK API (Epic 6)
@@ -372,7 +372,7 @@ monster, _ := sdk.GetMonster("Poring", types.FormulaModeClassic)
 - `README.md` - Main project documentation with examples
 - `README-LLM.md` - LLM implementation guide and standards
 - `CONTRIBUTING.md` - Development guidelines
-- `cmd/gokorecalc/examples/README.md` - Complete CLI usage guide (892 lines)
+- `cmd/ragnadata/examples/README.md` - Complete CLI usage guide (892 lines)
 
 ### Technical Documentation
 - `docs/design/*.md` - 14 design documents covering architecture
@@ -476,11 +476,11 @@ All features developed with Test-Driven Development:
 ### As a Library
 
 ```bash
-go get github.com/lenaxia/goKoreCalcSDK
+go get github.com/lenaxia/ragnaDataSDK
 ```
 
 ```go
-import "github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+import "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 
 sdk, _ := ragnarokSDK.NewSDK(ragnarokSDK.Config{
     RathenaDBPath: "/path/to/rathena/db",
@@ -495,17 +495,17 @@ fmt.Printf("%s: Lv %d, HP %d\n", monster.Name, monster.Level, monster.HP)
 ### As a CLI Tool
 
 ```bash
-go install github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc@latest
+go install github.com/lenaxia/ragnaDataSDK/cmd/ragnadata@latest
 
-gokorecalc monster Poring --db ~/rathena/db
-gokorecalc matchup character.json "Orc Warrior" --db ~/rathena/db
+ragnadata monster Poring --db ~/rathena/db
+ragnadata matchup character.json "Orc Warrior" --db ~/rathena/db
 ```
 
 ### With Docker
 
 ```bash
 docker-compose up -d
-docker exec -it gokorecalc gokorecalc monster Poring
+docker exec -it ragnadata ragnadata monster Poring
 ```
 
 ---
@@ -515,13 +515,13 @@ docker exec -it gokorecalc gokorecalc monster Poring
 - **Original iRO Calculator:** Archived in `docs/references/iro-calc/`
 - **iRO Wiki Formulas:** https://irowiki.org/wiki/Attack
 - **rAthena Project:** https://github.com/rathena/rathena
-- **Go Documentation:** https://pkg.go.dev/github.com/lenaxia/goKoreCalcSDK
+- **Go Documentation:** https://pkg.go.dev/github.com/lenaxia/ragnaDataSDK
 
 ---
 
 ## Summary
 
-**goKoreCalcSDK is a complete, production-ready solution for Ragnarok Online combat analysis.** All 7 epics have been successfully implemented with excellent test coverage, zero technical debt, and performance that significantly exceeds targets. The project includes both a powerful SDK library and a feature-rich CLI tool, with comprehensive documentation and deployment configurations.
+**ragnaDataSDK is a complete, production-ready solution for Ragnarok Online combat analysis.** All 7 epics have been successfully implemented with excellent test coverage, zero technical debt, and performance that significantly exceeds targets. The project includes both a powerful SDK library and a feature-rich CLI tool, with comprehensive documentation and deployment configurations.
 
 The system is ready for:
 - ✅ Production deployment

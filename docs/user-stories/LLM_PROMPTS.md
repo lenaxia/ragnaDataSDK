@@ -508,7 +508,7 @@ mockDB, err := helpers.LoadMockDatabase("minimal") // or "rathena"
 ## Document Locations
 
 ```
-goKoreCalcSDK/
+ragnaDataSDK/
 ├── README-LLM.md (project overview)
 ├── docs/
 │   ├── design/ (14 design documents)

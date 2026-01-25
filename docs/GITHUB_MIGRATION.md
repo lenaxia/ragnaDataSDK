@@ -11,12 +11,12 @@
 
 **From:**
 ```
-origin  ssh://git@git.thekao.cloud:2222/mike/goKoreCalcSDK.git
+origin  ssh://git@git.thekao.cloud:2222/mike/ragnaDataSDK.git
 ```
 
 **To:**
 ```
-origin  git@github.com:lenaxia/goKoreCalcSDK.git
+origin  git@github.com:lenaxia/ragnaDataSDK.git
 ```
 
 ### 2. Pushed to GitHub
@@ -47,11 +47,11 @@ origin  git@github.com:lenaxia/goKoreCalcSDK.git
 
 **Expected Artifacts:**
 ```
-gokorecalc-v1.0.1-linux-amd64-official.tar.gz
-gokorecalc-v1.0.1-linux-arm64-official.tar.gz
-gokorecalc-v1.0.1-darwin-amd64-official.tar.gz
-gokorecalc-v1.0.1-darwin-arm64-official.tar.gz
-gokorecalc-v1.0.1-windows-amd64-official.zip
+ragnadata-v1.0.1-linux-amd64-official.tar.gz
+ragnadata-v1.0.1-linux-arm64-official.tar.gz
+ragnadata-v1.0.1-darwin-amd64-official.tar.gz
+ragnadata-v1.0.1-darwin-arm64-official.tar.gz
+ragnadata-v1.0.1-windows-amd64-official.zip
 ```
 
 **2. Multi-DB Release Workflow (`.github/workflows/release-multi-db.yml`)**
@@ -72,7 +72,7 @@ gokorecalc-v1.0.1-windows-amd64-official.zip
 
 ### Via GitHub Web Interface
 
-Visit: https://github.com/lenaxia/goKoreCalcSDK/actions
+Visit: https://github.com/lenaxia/ragnaDataSDK/actions
 
 You should see:
 - **CI** workflow running (from master push)
@@ -86,13 +86,13 @@ You should see:
 # or download from https://cli.github.com/
 
 # List workflow runs
-gh run list --repo lenaxia/goKoreCalcSDK
+gh run list --repo lenaxia/ragnaDataSDK
 
 # Watch a specific run
-gh run watch <run-id> --repo lenaxia/goKoreCalcSDK
+gh run watch <run-id> --repo lenaxia/ragnaDataSDK
 
 # View logs
-gh run view <run-id> --log --repo lenaxia/goKoreCalcSDK
+gh run view <run-id> --log --repo lenaxia/ragnaDataSDK
 ```
 
 ### Via Git Commands
@@ -151,8 +151,8 @@ After workflows complete:
 - [ ] Download linux-amd64 package
 - [ ] Extract archive
 - [ ] Verify database is bundled (`db/` directory present)
-- [ ] Run binary: `./gokorecalc version`
-- [ ] Test with database: `./gokorecalc monster Poring --db ./db`
+- [ ] Run binary: `./ragnadata version`
+- [ ] Test with database: `./ragnadata monster Poring --db ./db`
 
 ---
 
@@ -162,19 +162,19 @@ After workflows complete:
 
 ```bash
 # Download from GitHub
-wget https://github.com/lenaxia/goKoreCalcSDK/releases/download/v1.0.1/gokorecalc-v1.0.1-linux-amd64-official.tar.gz
+wget https://github.com/lenaxia/ragnaDataSDK/releases/download/v1.0.1/ragnadata-v1.0.1-linux-amd64-official.tar.gz
 
 # Verify checksum
-wget https://github.com/lenaxia/goKoreCalcSDK/releases/download/v1.0.1/gokorecalc-v1.0.1-linux-amd64-official.tar.gz.sha256
-sha256sum -c gokorecalc-v1.0.1-linux-amd64-official.tar.gz.sha256
+wget https://github.com/lenaxia/ragnaDataSDK/releases/download/v1.0.1/ragnadata-v1.0.1-linux-amd64-official.tar.gz.sha256
+sha256sum -c ragnadata-v1.0.1-linux-amd64-official.tar.gz.sha256
 
 # Extract
-tar -xzf gokorecalc-v1.0.1-linux-amd64-official.tar.gz
-cd gokorecalc-v1.0.1-linux-amd64-official
+tar -xzf ragnadata-v1.0.1-linux-amd64-official.tar.gz
+cd ragnadata-v1.0.1-linux-amd64-official
 
 # Test
-./gokorecalc version
-./gokorecalc monster Poring --db ./db
+./ragnadata version
+./ragnadata monster Poring --db ./db
 
 # Verify database is present
 ls -lh db/
@@ -184,20 +184,20 @@ ls -lh db/
 
 ```bash
 # List recent runs
-gh run list --repo lenaxia/goKoreCalcSDK --limit 10
+gh run list --repo lenaxia/ragnaDataSDK --limit 10
 
 # Get detailed logs
-gh run view <run-id> --log --repo lenaxia/goKoreCalcSDK > workflow.log
+gh run view <run-id> --log --repo lenaxia/ragnaDataSDK > workflow.log
 ```
 
 ### 3. Inspect Artifacts
 
 ```bash
 # List artifacts
-gh release view v1.0.1 --repo lenaxia/goKoreCalcSDK
+gh release view v1.0.1 --repo lenaxia/ragnaDataSDK
 
 # Download all artifacts
-gh release download v1.0.1 --repo lenaxia/goKoreCalcSDK --dir ./v1.0.1-artifacts
+gh release download v1.0.1 --repo lenaxia/ragnaDataSDK --dir ./v1.0.1-artifacts
 ```
 
 ---
@@ -220,7 +220,7 @@ Created `scripts/test-ci.sh` for local testing:
 
 **Output:**
 - Build directory: `./ci-test-build/`
-- Release package: `./ci-test-build/releases/gokorecalc-v1.0.0-test-*.tar.gz`
+- Release package: `./ci-test-build/releases/ragnadata-v1.0.0-test-*.tar.gz`
 
 ---
 
@@ -247,7 +247,7 @@ Created `scripts/test-ci.sh` for local testing:
 
 **Debug:**
 ```bash
-gh run view <run-id> --log --repo lenaxia/goKoreCalcSDK | grep ERROR
+gh run view <run-id> --log --repo lenaxia/ragnaDataSDK | grep ERROR
 ```
 
 ### If Database Not Bundled
@@ -263,16 +263,16 @@ gh run view <run-id> --log --repo lenaxia/goKoreCalcSDK | grep ERROR
 ## Repository URLs
 
 **GitHub Repository:**
-https://github.com/lenaxia/goKoreCalcSDK
+https://github.com/lenaxia/ragnaDataSDK
 
 **Actions:**
-https://github.com/lenaxia/goKoreCalcSDK/actions
+https://github.com/lenaxia/ragnaDataSDK/actions
 
 **Releases:**
-https://github.com/lenaxia/goKoreCalcSDK/releases
+https://github.com/lenaxia/ragnaDataSDK/releases
 
 **Tag v1.0.1:**
-https://github.com/lenaxia/goKoreCalcSDK/releases/tag/v1.0.1
+https://github.com/lenaxia/ragnaDataSDK/releases/tag/v1.0.1
 
 ---
 
@@ -328,4 +328,4 @@ https://github.com/lenaxia/goKoreCalcSDK/releases/tag/v1.0.1
 
 **Status:** ✅ GitHub migration complete, workflows triggered!
 
-**Monitor at:** https://github.com/lenaxia/goKoreCalcSDK/actions
+**Monitor at:** https://github.com/lenaxia/ragnaDataSDK/actions

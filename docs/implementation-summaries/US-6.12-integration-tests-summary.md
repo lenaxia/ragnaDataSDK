@@ -151,7 +151,7 @@ PASS: TestFormulaMode_MonsterDataDiffers (cached)
 PASS: TestDeterminism (cached)
 PASS: TestDropSourceWorkflow_ItemHunt (1.81s)
 
-ok  	github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK	3.650s
+ok  	github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK	3.650s
 ```
 
 **Summary:**

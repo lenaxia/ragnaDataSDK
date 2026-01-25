@@ -1,14 +1,14 @@
-# goKoreCalcSDK Worklog
+# ragnaDataSDK Worklog
 
 ## Session 1: 2026-01-22 - Initial Setup and Phase 1 Implementation
 
 ### What We Accomplished
 
 #### 1. Project Initialization ✅
-- Created Go module: `github.com/lenaxia/goKoreCalcSDK`
+- Created Go module: `github.com/lenaxia/ragnaDataSDK`
 - Set up directory structure following Go best practices:
   ```
-  goKoreCalcSDK/
+  ragnaDataSDK/
   ├── pkg/ragnarokSDK/        # Public API
   ├── internal/database/      # Private database layer
   ├── test/fixtures/          # Test data
@@ -143,15 +143,15 @@ worklog/SESSION_1.md               - This file
 
 ### Repository Info
 
-- **Location**: `~/personal/goKoreCalcSDK/`
-- **Remote**: `ssh://git@git.thekao.cloud:2222/mike/goKoreCalcSDK.git`
+- **Location**: `~/personal/ragnaDataSDK/`
+- **Remote**: `ssh://git@git.thekao.cloud:2222/mike/ragnaDataSDK.git`
 - **Branch**: `main` (likely)
 - **Go version**: 1.25.5
 
 ### Commands for Next Session
 
 ```bash
-cd ~/personal/goKoreCalcSDK
+cd ~/personal/ragnaDataSDK
 
 # Run all tests
 go test ./...

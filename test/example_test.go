@@ -3,10 +3,10 @@ package example_test
 import (
 	"testing"
 
-	"github.com/lenaxia/goKoreCalcSDK/test/helpers"
-	"github.com/lenaxia/goKoreCalcSDK/test/helpers/assertions"
-	"github.com/lenaxia/goKoreCalcSDK/test/helpers/builders"
-	"github.com/lenaxia/goKoreCalcSDK/test/mocks"
+	"github.com/lenaxia/ragnaDataSDK/test/helpers"
+	"github.com/lenaxia/ragnaDataSDK/test/helpers/assertions"
+	"github.com/lenaxia/ragnaDataSDK/test/helpers/builders"
+	"github.com/lenaxia/ragnaDataSDK/test/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc/commands/output"
-	"github.com/lenaxia/goKoreCalcSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/commands/output"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
 	"github.com/spf13/cobra"
 )
 

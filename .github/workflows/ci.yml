@@ -41,7 +41,7 @@ jobs:
       with:
         file: ./coverage.out
         flags: unittests
-        name: codecov-goKoreCalcSDK
+        name: codecov-ragnaDataSDK
         
   build:
     name: Build
@@ -70,13 +70,13 @@ jobs:
         GOOS: ${{ matrix.goos }}
         GOARCH: ${{ matrix.goarch }}
       run: |
-        go build -v -o gokorecalc-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.goos == 'windows' && '.exe' || '' }} ./cmd/gokorecalc
+        go build -v -o ragnadata-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.goos == 'windows' && '.exe' || '' }} ./cmd/ragnadata
         
     - name: Upload build artifacts
       uses: actions/upload-artifact@v4
       with:
-        name: gokorecalc-${{ matrix.goos }}-${{ matrix.goarch }}
-        path: gokorecalc-${{ matrix.goos }}-${{ matrix.goarch }}*
+        name: ragnadata-${{ matrix.goos }}-${{ matrix.goarch }}
+        path: ragnadata-${{ matrix.goos }}-${{ matrix.goarch }}*
         retention-days: 7
 
   lint:

@@ -1,6 +1,6 @@
-# Contributing to goKoreCalcSDK
+# Contributing to ragnaDataSDK
 
-Thank you for your interest in contributing to goKoreCalcSDK! This document provides guidelines and standards for contributing to the project.
+Thank you for your interest in contributing to ragnaDataSDK! This document provides guidelines and standards for contributing to the project.
 
 ## Table of Contents
 
@@ -47,8 +47,8 @@ See [Linting Philosophy](#linting-philosophy) section below for details.
 
 ```bash
 # Clone the repository
-git clone https://github.com/lenaxia/goKoreCalcSDK.git
-cd goKoreCalcSDK
+git clone https://github.com/lenaxia/ragnaDataSDK.git
+cd ragnaDataSDK
 
 # Install dependencies and setup hooks
 make setup
@@ -208,8 +208,8 @@ func ExampleSDK_SearchMonsters() {
 // ❌ Don't use fmt for warnings (breaks example tests)
 fmt.Fprintf(os.Stderr, "Warning: %s\n", msg)
 
-// ✅ Use logger (respects GOKORECALC_DEBUG env var)
-import "github.com/lenaxia/goKoreCalcSDK/internal/logger"
+// ✅ Use logger (respects RAGNADATA_DEBUG env var)
+import "github.com/lenaxia/ragnaDataSDK/internal/logger"
 logger.Warnf("Warning: %s", msg)
 ```
 
@@ -485,4 +485,4 @@ All common development tasks have Makefile targets:
 - Check [README-LLM.md](README-LLM.md) for detailed implementation guidelines
 - Review existing code for examples
 
-Thank you for contributing to goKoreCalcSDK!
+Thank you for contributing to ragnaDataSDK!

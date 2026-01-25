@@ -1,6 +1,6 @@
 package classic
 
-import "github.com/lenaxia/goKoreCalcSDK/internal/formulas"
+import "github.com/lenaxia/ragnaDataSDK/internal/formulas"
 
 // Provider implements FormulaProvider for Pre-Renewal (Classic) RO
 type Provider struct {

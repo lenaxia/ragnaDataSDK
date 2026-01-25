@@ -4,7 +4,7 @@
 .DEFAULT_GOAL := help
 
 # Variables
-BINARY_NAME=gokorecalc
+BINARY_NAME=ragnadata
 GO=go
 GOFLAGS=-v
 LDFLAGS=-w -s
@@ -67,16 +67,16 @@ pre-commit: fmt lint test-short ## Run pre-commit checks (same as ci)
 
 build: ## Build the CLI tool
 	@echo "Building $(BINARY_NAME)..."
-	@$(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME) ./cmd/gokorecalc
+	@$(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME) ./cmd/ragnadata
 	@echo "Built: bin/$(BINARY_NAME)"
 
 build-all: ## Build for all platforms
 	@echo "Building for all platforms..."
-	@GOOS=linux GOARCH=amd64 $(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME)-linux-amd64 ./cmd/gokorecalc
-	@GOOS=linux GOARCH=arm64 $(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME)-linux-arm64 ./cmd/gokorecalc
-	@GOOS=darwin GOARCH=amd64 $(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME)-darwin-amd64 ./cmd/gokorecalc
-	@GOOS=darwin GOARCH=arm64 $(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME)-darwin-arm64 ./cmd/gokorecalc
-	@GOOS=windows GOARCH=amd64 $(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME)-windows-amd64.exe ./cmd/gokorecalc
+	@GOOS=linux GOARCH=amd64 $(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME)-linux-amd64 ./cmd/ragnadata
+	@GOOS=linux GOARCH=arm64 $(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME)-linux-arm64 ./cmd/ragnadata
+	@GOOS=darwin GOARCH=amd64 $(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME)-darwin-amd64 ./cmd/ragnadata
+	@GOOS=darwin GOARCH=arm64 $(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME)-darwin-arm64 ./cmd/ragnadata
+	@GOOS=windows GOARCH=amd64 $(GO) build -ldflags="$(LDFLAGS)" -o bin/$(BINARY_NAME)-windows-amd64.exe ./cmd/ragnadata
 	@echo "All platform builds complete."
 
 clean: ## Remove build artifacts and test coverage files

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"runtime"
 
-	"github.com/lenaxia/goKoreCalcSDK/cmd/gokorecalc/version"
+	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/version"
 	"github.com/spf13/cobra"
 )
 

@@ -8,7 +8,7 @@
 
 ## Purpose
 
-Enable goKoreCalcSDK to support multiple Ragnarok Online regional variants (iRO, kRO, jRO, etc.) without code duplication or excessive complexity. This allows switching formula implementations based on region configuration.
+Enable ragnaDataSDK to support multiple Ragnarok Online regional variants (iRO, kRO, jRO, etc.) without code duplication or excessive complexity. This allows switching formula implementations based on region configuration.
 
 ---
 
@@ -268,7 +268,7 @@ package calculator
 
 import (
     "fmt"
-    "github.com/lenaxia/goKoreCalcSDK/internal/calculator/formulas"
+    "github.com/lenaxia/ragnaDataSDK/internal/calculator/formulas"
 )
 
 // NewFormulaProvider creates a formula provider based on region and mode
