@@ -114,7 +114,7 @@ func TestLoadItems_JobRestrictions(t *testing.T) {
 
 	var restrictedItem *Item
 	for i := range items {
-		if items[i].Jobs != nil && len(items[i].Jobs) > 0 {
+		if len(items[i].Jobs) > 0 {
 			restrictedItem = &items[i]
 			break
 		}

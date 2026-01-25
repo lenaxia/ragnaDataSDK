@@ -54,7 +54,8 @@ func runFindCommand(cmd *cobra.Command, args []string) error {
 	}
 
 	var char ragnarokSDK.CharacterInput
-	if err := json.Unmarshal(data, &char); err != nil {
+	err = json.Unmarshal(data, &char)
+	if err != nil {
 		return fmt.Errorf("failed to parse character file: %w", err)
 	}
 

@@ -65,7 +65,7 @@ var (
 	npcScriptPattern = regexp.MustCompile(`^([a-z_0-9]+),(\d+),(\d+),(\d+)\s+(script|duplicate|shop|cashshop|marketshop|trader)\s+([^\t]+)\s+([^\s,{]+)`)
 
 	// Matches: map_name,x,y,direction<tab>warp<tab>Warp_Name<tab>w,h,dest_map,dest_x,dest_y
-	npcWarpPattern = regexp.MustCompile(`^([a-z_0-9]+),(\d+),(\d+),(\d+)\s+warp\s+([^\t]+)\s+`)
+	// npcWarpPattern = regexp.MustCompile(`^([a-z_0-9]+),(\d+),(\d+),(\d+)\s+warp\s+([^\t]+)\s+`) // Currently unused
 )
 
 // NewNPCLoader creates a new NPC loader.
@@ -202,6 +202,7 @@ func (l *NPCLoader) parseScriptNPC(line string, scriptFile string, category stri
 	}
 }
 
+/*
 // parseWarpNPC parses a warp NPC definition line.
 func (l *NPCLoader) parseWarpNPC(line string, scriptFile string, category string) *NPCInfo {
 	matches := npcWarpPattern.FindStringSubmatch(line)
@@ -232,6 +233,7 @@ func (l *NPCLoader) parseWarpNPC(line string, scriptFile string, category string
 		ScriptFile: scriptFile,
 	}
 }
+*/
 
 // addNPC adds an NPC to the loader's indices.
 func (l *NPCLoader) addNPC(npc *NPCInfo) {

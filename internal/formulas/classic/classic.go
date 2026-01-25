@@ -189,7 +189,7 @@ func (p *Provider) CalculateMagicalDamage(matk, mdef int, modifiers ...float64) 
 }
 
 func (p *Provider) GetRaceModifier(raceBonuses map[string]float64, defenderRace string) float64 {
-	if raceBonuses == nil || len(raceBonuses) == 0 {
+	if len(raceBonuses) == 0 {
 		return 1.0
 	}
 

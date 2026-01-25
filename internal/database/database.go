@@ -37,7 +37,7 @@ type Database struct {
 	sizeTable    *SizeTable
 
 	// NPC loader (mode-independent, shared across both RE/Pre-RE)
-	npcLoader *NPCLoader
+	// npcLoader *NPCLoader // Currently unused
 
 	// Thread safety for concurrent access
 	mu sync.RWMutex
@@ -75,7 +75,8 @@ func (db *Database) Load(dbPath string) error {
 	db.monsters = monsters
 
 	// Build monster indices
-	if err := db.buildMonsterIndices(); err != nil {
+	err = db.buildMonsterIndices()
+	if err != nil {
 		return fmt.Errorf("failed to build monster indices: %w", err)
 	}
 
@@ -87,7 +88,8 @@ func (db *Database) Load(dbPath string) error {
 	db.items = items
 
 	// Build item indices
-	if err := db.buildItemIndices(); err != nil {
+	err = db.buildItemIndices()
+	if err != nil {
 		return fmt.Errorf("failed to build item indices: %w", err)
 	}
 

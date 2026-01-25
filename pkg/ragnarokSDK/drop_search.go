@@ -126,7 +126,7 @@ func (s *SDK) GetMonstersDroppingByName(itemName string, minRate float64, mode F
 // calculateDropRank calculates the rank/position of an item in a monster's drop table.
 // Returns 1 for the highest drop rate, 2 for second highest, etc.
 // This helps users understand if an item is a main drop or rare drop.
-func (s *SDK) calculateDropRank(monster *database.Monster, itemName string, mode FormulaMode) int {
+func (s *SDK) calculateDropRank(monster *database.Monster, itemName string, _ FormulaMode) int {
 	// Sort drops by rate descending to find rank
 	type dropWithInfo struct {
 		itemName string
