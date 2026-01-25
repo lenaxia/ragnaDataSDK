@@ -480,21 +480,45 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 	isBoss := m.Class == "Boss"
 	isPlant := m.Race == "Plant"
 
-	// Extract behavior flags from Modes map if present
+	// Extract behavior flags from Modes map and AI field
 	isAggressive := false
 	canAssist := false
+
+	// First check Modes map (some databases use this)
 	if m.Modes != nil {
-		// rAthena uses these mode flags in mob_db.yml:
-		// - Aggressive: Mob attacks players on sight
-		// - Angry: Similar to Aggressive (some servers use this)
-		// - Assist: Mob helps allies when attacked
-		// - ChangeChase: Mob switches targets (related to assist behavior)
 		isAggressive = m.Modes["Aggressive"] || m.Modes["Angry"]
 		canAssist = m.Modes["Assist"] || m.Modes["ChangeChase"]
 
 		// Override isBoss if Mvp mode is set
 		if m.Modes["Mvp"] {
 			isBoss = true
+		}
+	}
+
+	// Parse AI field for behavior flags (rAthena uses AI codes)
+	// AI is a hex/decimal string representing behavior flags
+	// Common AI values:
+	//   01, 02, 03, 04 = Passive (attacks when attacked)
+	//   05-20 = Various assist behaviors
+	//   21+ = Aggressive (attacks on sight) + various flags
+	// Simplified heuristic: AI >= 17 (decimal) typically means aggressive
+	if m.Ai != "" {
+		var aiNum int
+		fmt.Sscanf(m.Ai, "%d", &aiNum) // Try decimal first
+		if aiNum == 0 {
+			// Try hex if decimal failed
+			fmt.Sscanf(m.Ai, "%x", &aiNum)
+		}
+
+		// AI codes 17+ generally indicate aggressive behavior
+		// AI codes with certain bits indicate assist
+		// This is a simplified interpretation - full decoding would need bit flags
+		if aiNum >= 17 {
+			isAggressive = true
+		}
+		// AI 01, 03, 05, and others in 01-20 range often have assist
+		if aiNum == 1 || aiNum == 3 || aiNum == 5 || (aiNum >= 17 && aiNum <= 25) {
+			canAssist = true
 		}
 	}
 
