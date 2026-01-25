@@ -10,14 +10,14 @@ import (
 func AssertDamageInRange(t *testing.T, actual, expected, tolerance int, msgAndArgs ...interface{}) {
 	t.Helper()
 
-	min := expected - tolerance
-	max := expected + tolerance
+	minVal := expected - tolerance
+	maxVal := expected + tolerance
 
-	if !assert.GreaterOrEqual(t, actual, min, msgAndArgs...) {
-		t.Logf("Damage %d below minimum %d (expected %d ±%d)", actual, min, expected, tolerance)
+	if !assert.GreaterOrEqual(t, actual, minVal, msgAndArgs...) {
+		t.Logf("Damage %d below minimum %d (expected %d ±%d)", actual, minVal, expected, tolerance)
 	}
-	if !assert.LessOrEqual(t, actual, max, msgAndArgs...) {
-		t.Logf("Damage %d above maximum %d (expected %d ±%d)", actual, max, expected, tolerance)
+	if !assert.LessOrEqual(t, actual, maxVal, msgAndArgs...) {
+		t.Logf("Damage %d above maximum %d (expected %d ±%d)", actual, maxVal, expected, tolerance)
 	}
 }
 
@@ -69,13 +69,13 @@ func AssertMatchupResultClose(t *testing.T, result map[string]interface{}, expec
 	playerDamage, ok := result["player_damage"].(map[string]interface{})
 	if assert.True(t, ok, "player_damage should be present") {
 		if expected.PlayerDamageMin > 0 {
-			min := int(playerDamage["min"].(float64))
-			AssertDamageInRange(t, min, expected.PlayerDamageMin, expected.DamageTolerance,
+			minDmg := int(playerDamage["min"].(float64))
+			AssertDamageInRange(t, minDmg, expected.PlayerDamageMin, expected.DamageTolerance,
 				"Player min damage out of range")
 		}
 		if expected.PlayerDamageMax > 0 {
-			max := int(playerDamage["max"].(float64))
-			AssertDamageInRange(t, max, expected.PlayerDamageMax, expected.DamageTolerance,
+			maxDmg := int(playerDamage["max"].(float64))
+			AssertDamageInRange(t, maxDmg, expected.PlayerDamageMax, expected.DamageTolerance,
 				"Player max damage out of range")
 		}
 	}
@@ -83,13 +83,13 @@ func AssertMatchupResultClose(t *testing.T, result map[string]interface{}, expec
 	monsterDamage, ok := result["monster_damage"].(map[string]interface{})
 	if assert.True(t, ok, "monster_damage should be present") {
 		if expected.MonsterDamageMin > 0 {
-			min := int(monsterDamage["min"].(float64))
-			AssertDamageInRange(t, min, expected.MonsterDamageMin, expected.DamageTolerance,
+			minDmg := int(monsterDamage["min"].(float64))
+			AssertDamageInRange(t, minDmg, expected.MonsterDamageMin, expected.DamageTolerance,
 				"Monster min damage out of range")
 		}
 		if expected.MonsterDamageMax > 0 {
-			max := int(monsterDamage["max"].(float64))
-			AssertDamageInRange(t, max, expected.MonsterDamageMax, expected.DamageTolerance,
+			maxDmg := int(monsterDamage["max"].(float64))
+			AssertDamageInRange(t, maxDmg, expected.MonsterDamageMax, expected.DamageTolerance,
 				"Monster max damage out of range")
 		}
 	}
@@ -206,10 +206,10 @@ func MonsterHasElement(element string) func(map[string]interface{}) bool {
 }
 
 // MonsterInLevelRange returns filter function for level range
-func MonsterInLevelRange(min, max int) func(map[string]interface{}) bool {
+func MonsterInLevelRange(minLevel, maxLevel int) func(map[string]interface{}) bool {
 	return func(m map[string]interface{}) bool {
 		level := int(m["level"].(float64))
-		return level >= min && level <= max
+		return level >= minLevel && level <= maxLevel
 	}
 }
 
