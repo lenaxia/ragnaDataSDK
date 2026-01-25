@@ -495,39 +495,65 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 		}
 	}
 
-	// Parse AI field for behavior flags (rAthena uses AI codes)
-	// AI is a hex/decimal string representing behavior flags
-	// Common AI values:
-	//   01 = Attack/Assist/ChangeTargetMelee
-	//   02 = Attack only (but some races like Insect assist anyway)
-	//   03 = Attack/Assist
-	//   04 = Attack/ChangeTargetMelee
-	//   05 = Attack/Assist/ChangeTargetMelee
-	//   17-20 = Various aggressive behaviors
-	//   21+ = Aggressive (attacks on sight) + various flags
+	// Parse AI field for behavior flags based on rAthena MONSTER_TYPE constants
+	// Source: rathena/src/map/mob.hpp
+	// The AI field maps to mode bitmasks that define monster behavior
 	if m.Ai != "" {
 		var aiNum int
-		fmt.Sscanf(m.Ai, "%d", &aiNum) // Try decimal first
+		fmt.Sscanf(m.Ai, "%d", &aiNum)
 		if aiNum == 0 {
-			// Try hex if decimal failed
 			fmt.Sscanf(m.Ai, "%x", &aiNum)
 		}
 
-		// AI codes 17+ generally indicate aggressive behavior
-		if aiNum >= 17 {
-			isAggressive = true
+		// Map AI codes to mode bitmasks (from rAthena source)
+		// Only including common types - full list in rathena/src/map/mob.hpp
+		var mode int
+		switch aiNum {
+		case 1:
+			mode = 0x81 // MD_CANMOVE | MD_CANATTACK
+		case 2:
+			mode = 0x83 // MD_CANMOVE | MD_LOOTER | MD_CANATTACK
+		case 3:
+			mode = 0x1089 // MD_CANMOVE | MD_ASSIST | MD_CANATTACK | ...
+		case 4:
+			mode = 0x3885 // MD_CANMOVE | MD_AGGRESSIVE | MD_CANATTACK | ...
+		case 5:
+			mode = 0x2085 // MD_CANMOVE | MD_AGGRESSIVE | MD_CANATTACK | ...
+		case 7:
+			mode = 0x108B // MD_CANMOVE | MD_ASSIST | MD_CANATTACK | ...
+		case 8:
+			mode = 0x7085 // MD_CANMOVE | MD_AGGRESSIVE | MD_CANATTACK | ...
+		case 9:
+			mode = 0x3095 // MD_CANMOVE | MD_AGGRESSIVE | MD_CANATTACK | ...
+		case 13:
+			mode = 0x308D // MD_CANMOVE | MD_AGGRESSIVE | MD_ASSIST | MD_CANATTACK | ...
+		case 17:
+			mode = 0x91 // MD_CANMOVE | MD_CANATTACK | ...
+		case 19:
+			mode = 0x3095 // MD_CANMOVE | MD_AGGRESSIVE | MD_CANATTACK | ...
+		case 20:
+			mode = 0x3295 // MD_CANMOVE | MD_AGGRESSIVE | MD_CANATTACK | ...
+		case 21:
+			mode = 0x3695 // MD_CANMOVE | MD_AGGRESSIVE | MD_CANATTACK | MD_CHANGECHASE | ...
+		case 24:
+			mode = 0xA1 // MD_CANMOVE | MD_CANATTACK | ...
+		case 26:
+			mode = 0xB695 // MD_CANMOVE | MD_AGGRESSIVE | MD_CANATTACK | ...
+		case 27:
+			mode = 0x8084 // MD_CANMOVE | MD_AGGRESSIVE | MD_CANATTACK
+		default:
+			mode = 0 // Unknown AI, treat as passive
 		}
 
-		// Assist behavior: AI 01, 03, 05, or aggressive mobs
-		if aiNum == 1 || aiNum == 3 || aiNum == 5 || (aiNum >= 17 && aiNum <= 25) {
-			canAssist = true
-		}
+		// Mode flag constants (from rathena/src/common/mmo.hpp)
+		const (
+			MD_AGGRESSIVE = 0x0000004
+			MD_ASSIST     = 0x0000008
+		)
 
-		// Special case: Insects with AI 02 typically assist each other
-		// This is race-based behavior in rAthena
-		if aiNum == 2 && m.Race == "Insect" {
-			canAssist = true
-		}
+		// Check actual mode flags
+		isAggressive = (mode & MD_AGGRESSIVE) != 0
+		canAssist = (mode & MD_ASSIST) != 0
 	}
 
 	return &MonsterInfo{
