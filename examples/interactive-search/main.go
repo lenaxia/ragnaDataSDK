@@ -198,7 +198,7 @@ NPC Commands:
 
 Drop Source Commands:
   /drops <item-name>                 - Find monsters that drop an item
-  /drops <item-name> rate:<min>      - Filter by minimum drop rate (0.0-1.0)
+  /drops <item-name> rate:<min%>     - Filter by minimum drop rate (percentage)
 
 Combat Analysis:
   /matchup <char-file> <monster>     - Analyze combat matchup
@@ -218,14 +218,15 @@ Examples:
   /npc map:prontera
   /npc category:kafras
   /drops Jellopy
-  /drops "Orc Warrior Card" rate:0.01
+  /drops "Orc Warrior Card" rate:0.01   # Cards drop at 0.01%
+  /drops Jellopy rate:5                 # Common drops at 5%+
   /matchup character.json "Orc Warrior"
   /find character.json success:80
 
 Tips:
   - Use quotes for names with spaces: /monster "Orc Warrior"
   - Combine filters: /monster level:20-30 element:Fire
-  - Drop rates are 0.0-1.0 (0.01 = 1%)
+  - Drop rates are percentages (0.01 = 0.01%, 5 = 5%)
   - Success rates are 0-100 (80 = 80%)
 `
 	fmt.Println(help)
@@ -536,10 +537,11 @@ func (t *SearchTool) printItemDetail(item *ragnarokSDK.ItemInfo) {
 
 func (t *SearchTool) searchDrops(args []string) {
 	if len(args) == 0 {
-		fmt.Println("Usage: /drops <item-name> [rate:<min-rate>]")
+		fmt.Println("Usage: /drops <item-name> [rate:<min-rate-percentage>]")
 		fmt.Println("Examples:")
 		fmt.Println("  /drops Jellopy")
-		fmt.Println("  /drops \"Orc Warrior Card\" rate:0.01")
+		fmt.Println("  /drops \"Orc Warrior Card\" rate:0.01    # 0.01% drop rate")
+		fmt.Println("  /drops Jellopy rate:5                    # 5% drop rate")
 		return
 	}
 
@@ -552,7 +554,9 @@ func (t *SearchTool) searchDrops(args []string) {
 		if strings.HasPrefix(arg, "rate:") {
 			rateStr := strings.TrimPrefix(arg, "rate:")
 			if rate, err := strconv.ParseFloat(rateStr, 64); err == nil {
-				minRate = rate
+				// User inputs percentage (e.g., 0.01 for 0.01%, 5 for 5%)
+				// Convert to decimal for internal use (divide by 100)
+				minRate = rate / 100.0
 			}
 		} else {
 			if itemName != "" {
@@ -577,7 +581,7 @@ func (t *SearchTool) searchDrops(args []string) {
 	if len(results) == 0 {
 		fmt.Printf("No monsters found that drop '%s'", itemName)
 		if minRate > 0 {
-			fmt.Printf(" with rate >= %.2f%%", minRate*100)
+			fmt.Printf(" with rate >= %.4f%%", minRate*100)
 		}
 		fmt.Println()
 		return
@@ -585,12 +589,12 @@ func (t *SearchTool) searchDrops(args []string) {
 
 	fmt.Printf("Monsters that drop '%s':\n", itemName)
 	if minRate > 0 {
-		fmt.Printf("(Minimum drop rate: %.2f%%)\n", minRate*100)
+		fmt.Printf("(Minimum drop rate: %.4f%%)\n", minRate*100)
 	}
 	fmt.Println(strings.Repeat("─", 80))
 
 	for i, drop := range results {
-		fmt.Printf("%2d. %-25s [ID: %5d] Lv %-3d | Drop: %6.2f%% | %s/%s\n",
+		fmt.Printf("%2d. %-25s [ID: %5d] Lv %-3d | Drop: %6.4f%% | %s/%s\n",
 			i+1,
 			drop.Monster.Name,
 			drop.Monster.ID,
