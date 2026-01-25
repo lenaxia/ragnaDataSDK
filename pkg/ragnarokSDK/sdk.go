@@ -1046,6 +1046,112 @@ func sortMonsters(monsters []*MonsterInfo, sortBy, sortOrder string) {
 	})
 }
 
+// =============================================================================
+// Spawn Location Query Methods
+// =============================================================================
+
+// GetMonsterSpawnLocations retrieves all spawn locations for a given monster.
+// Returns spawn information including maps, coordinates, spawn amounts, and respawn times.
+// Returns empty MonsterLocationInfo if the monster has no known spawn locations.
+func (s *SDK) GetMonsterSpawnLocations(monsterID int, mode FormulaMode) (*MonsterLocationInfo, error) {
+	// Get monster info to validate it exists
+	monster, err := s.GetMonsterByID(monsterID, mode)
+	if err != nil {
+		return nil, err
+	}
+
+	// Get spawn data from database manager
+	internalSpawns := s.dbMgr.GetSpawnsByMonsterID(monsterID, toInternalMode(mode))
+
+	// Convert to SDK types
+	spawns := make([]SpawnInfo, len(internalSpawns))
+	mapSet := make(map[string]bool)
+
+	for i, spawn := range internalSpawns {
+		spawns[i] = SpawnInfo{
+			MonsterID:       spawn.MonsterID,
+			MonsterName:     spawn.MonsterName,
+			Map:             spawn.Map,
+			X:               spawn.X,
+			Y:               spawn.Y,
+			Width:           spawn.Width,
+			Height:          spawn.Height,
+			Amount:          spawn.Amount,
+			RespawnTime:     spawn.RespawnTime,
+			RespawnVariance: spawn.RespawnVariance,
+			SourceFile:      spawn.SourceFile,
+		}
+		mapSet[spawn.Map] = true
+	}
+
+	// Extract unique map names and sort them
+	maps := make([]string, 0, len(mapSet))
+	for mapName := range mapSet {
+		maps = append(maps, mapName)
+	}
+	sort.Strings(maps)
+
+	return &MonsterLocationInfo{
+		MonsterID:   monsterID,
+		MonsterName: monster.Name,
+		Maps:        maps,
+		Spawns:      spawns,
+	}, nil
+}
+
+// GetMapSpawns retrieves all monster spawns on a specific map.
+// Returns a summary of all monsters that spawn on the map with their counts.
+// Returns empty MapSpawnSummary if the map has no known spawns.
+func (s *SDK) GetMapSpawns(mapName string, mode FormulaMode) (*MapSpawnSummary, error) {
+	if mapName == "" {
+		return nil, NewInvalidInputError("GetMapSpawns", "mapName cannot be empty")
+	}
+
+	// Get spawn data from database manager
+	internalSpawns := s.dbMgr.GetSpawnsByMap(mapName, toInternalMode(mode))
+
+	// Aggregate by monster ID
+	monsterSpawns := make(map[int]*MonsterSpawnSummary)
+
+	for _, spawn := range internalSpawns {
+		summary, exists := monsterSpawns[spawn.MonsterID]
+		if !exists {
+			summary = &MonsterSpawnSummary{
+				MonsterID:      spawn.MonsterID,
+				MonsterName:    spawn.MonsterName,
+				TotalCount:     0,
+				SpawnLocations: 0,
+			}
+			monsterSpawns[spawn.MonsterID] = summary
+		}
+		summary.TotalCount += spawn.Amount
+		summary.SpawnLocations++
+	}
+
+	// Convert map to sorted slice
+	monsters := make([]MonsterSpawnSummary, 0, len(monsterSpawns))
+	for _, summary := range monsterSpawns {
+		monsters = append(monsters, *summary)
+	}
+
+	// Sort by total count (descending), then by name
+	sort.Slice(monsters, func(i, j int) bool {
+		if monsters[i].TotalCount != monsters[j].TotalCount {
+			return monsters[i].TotalCount > monsters[j].TotalCount
+		}
+		return monsters[i].MonsterName < monsters[j].MonsterName
+	})
+
+	return &MapSpawnSummary{
+		Map:      mapName,
+		Monsters: monsters,
+	}, nil
+}
+
+// =============================================================================
+// Helper Methods
+// =============================================================================
+
 // paginateMonsters applies offset and limit to monsters slice
 func paginateMonsters(monsters []*MonsterInfo, offset, limit int) []*MonsterInfo {
 	if offset >= len(monsters) {

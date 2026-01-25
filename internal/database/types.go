@@ -176,3 +176,18 @@ type ElementTable struct {
 type SizeTable struct {
 	Modifiers map[string]map[string]float64
 }
+
+// SpawnInfo represents a monster spawn location from NPC mob spawn scripts.
+type SpawnInfo struct {
+	MonsterID       int
+	MonsterName     string
+	Map             string
+	X               int
+	Y               int
+	Width           int
+	Height          int
+	Amount          int
+	RespawnTime     int
+	RespawnVariance int
+	SourceFile      string
+}

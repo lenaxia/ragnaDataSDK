@@ -163,6 +163,10 @@ func (t *SearchTool) handleCommand(input string) {
 		t.searchDrops(args)
 	case "/npc":
 		t.searchNPC(args)
+	case "/spawns":
+		t.searchSpawns(args)
+	case "/map":
+		t.searchMap(args)
 	case "/matchup":
 		t.analyzeMatchup(args)
 	case "/find":
@@ -191,6 +195,11 @@ Item Commands:
   /item type:<type>                  - Search by item type
   /item atk:<min>-<max>              - Search by attack range
 
+Spawn Location Commands:
+  /spawns <monster-name>             - Show where a monster spawns
+  /spawns id:<monster-id>            - Show spawn locations by ID
+  /map <map-name>                    - Show all monsters on a map
+
 NPC Commands:
   /npc <name>                        - Look up NPCs by name
   /npc map:<map-name>                - Find all NPCs on a map
@@ -214,6 +223,9 @@ Examples:
   /monster level:20-30
   /monster element:Fire race:Demon
   /item Stiletto
+  /spawns Poring                      # See where Porings spawn
+  /spawns "Thief Bug Female"          # Quotes for multi-word names
+  /map prt_fild08                     # All monsters on Prontera Field 08
   /npc "Kafra Employee"
   /npc map:prontera
   /npc category:kafras
@@ -351,6 +363,26 @@ func (t *SearchTool) printMonsterDetail(m *ragnarokSDK.MonsterInfo) {
 	fmt.Printf("│ Movement:  Attack Range: %d\n", m.AttackRange)
 	fmt.Printf("│ Behavior:  Aggro: %v, Assist: %v, Boss: %v\n", m.IsAggressive, m.CanAssist, m.IsBoss)
 	fmt.Printf("│ Rewards:   Base Exp: %d, Job Exp: %d\n", m.BaseExp, m.JobExp)
+
+	// Show spawn locations
+	mode := ragnarokSDK.FormulaMode(t.mode)
+	locations, err := t.sdk.GetMonsterSpawnLocations(m.ID, mode)
+	if err == nil && len(locations.Spawns) > 0 {
+		fmt.Printf("│\n│ Spawn Locations:\n")
+		if len(locations.Maps) <= 3 {
+			// Show all maps if 3 or fewer
+			for _, mapName := range locations.Maps {
+				fmt.Printf("│   - %s\n", mapName)
+			}
+		} else {
+			// Show first 3 maps and indicate there are more
+			for i := 0; i < 3; i++ {
+				fmt.Printf("│   - %s\n", locations.Maps[i])
+			}
+			fmt.Printf("│   ... and %d more map(s) (use /spawns %s for details)\n",
+				len(locations.Maps)-3, m.Name)
+		}
+	}
 
 	if len(m.Drops) > 0 {
 		fmt.Printf("│\n│ Drops (%d items):\n", len(m.Drops))
@@ -1053,4 +1085,180 @@ func (t *SearchTool) printNPCDetail(npc *ragnarokSDK.NPCInfo) {
 	fmt.Printf("│ Unique Name: %s\n", npc.UniqueName)
 	fmt.Printf("│ Script File: %s\n", npc.ScriptFile)
 	fmt.Printf("└%s\n", strings.Repeat("─", 77))
+}
+
+// searchSpawns looks up spawn locations for a monster
+func (t *SearchTool) searchSpawns(args []string) {
+	if len(args) == 0 {
+		fmt.Println("Usage: /spawns <monster-name> or /spawns id:<monster-id>")
+		fmt.Println("Examples:")
+		fmt.Println("  /spawns Poring")
+		fmt.Println("  /spawns \"Thief Bug Female\"")
+		fmt.Println("  /spawns id:1002")
+		return
+	}
+
+	mode := ragnarokSDK.FormulaMode(t.mode)
+
+	// Check if searching by ID
+	if strings.HasPrefix(args[0], "id:") {
+		idStr := strings.TrimPrefix(args[0], "id:")
+		id, err := strconv.Atoi(idStr)
+		if err != nil {
+			fmt.Printf("Invalid monster ID: %s\n", idStr)
+			return
+		}
+
+		locations, err := t.sdk.GetMonsterSpawnLocations(id, mode)
+		if err != nil {
+			fmt.Printf("Error: %v\n", err)
+			return
+		}
+
+		t.printSpawnLocations(locations)
+		return
+	}
+
+	// Search by name
+	name := strings.Join(args, " ")
+	monster, err := t.sdk.GetMonsterByName(name, mode)
+	if err != nil {
+		fmt.Printf("Monster not found: %s\n", name)
+		return
+	}
+
+	locations, err := t.sdk.GetMonsterSpawnLocations(monster.ID, mode)
+	if err != nil {
+		fmt.Printf("Error: %v\n", err)
+		return
+	}
+
+	t.printSpawnLocations(locations)
+}
+
+// searchMap lists all monsters on a specific map
+func (t *SearchTool) searchMap(args []string) {
+	if len(args) == 0 {
+		fmt.Println("Usage: /map <map-name>")
+		fmt.Println("Examples:")
+		fmt.Println("  /map prt_fild08")
+		fmt.Println("  /map gef_dun00")
+		return
+	}
+
+	mode := ragnarokSDK.FormulaMode(t.mode)
+	mapName := args[0]
+
+	mapSpawns, err := t.sdk.GetMapSpawns(mapName, mode)
+	if err != nil {
+		fmt.Printf("Error: %v\n", err)
+		return
+	}
+
+	if len(mapSpawns.Monsters) == 0 {
+		fmt.Printf("No monsters found on map: %s\n", mapName)
+		return
+	}
+
+	t.printMapSpawns(mapSpawns)
+}
+
+// printSpawnLocations displays spawn location information
+func (t *SearchTool) printSpawnLocations(locations *ragnarokSDK.MonsterLocationInfo) {
+	if len(locations.Spawns) == 0 {
+		fmt.Printf("\n%s (ID: %d) has no known spawn locations.\n", locations.MonsterName, locations.MonsterID)
+		return
+	}
+
+	fmt.Printf("\n┌─ Spawn Locations for %s (ID: %d) %s\n",
+		locations.MonsterName, locations.MonsterID,
+		strings.Repeat("─", max(0, 64-len(locations.MonsterName)-12)))
+
+	fmt.Printf("│ Found on %d map(s): %s\n", len(locations.Maps), strings.Join(locations.Maps, ", "))
+	fmt.Printf("│\n")
+
+	// Group spawns by map
+	spawnsByMap := make(map[string][]ragnarokSDK.SpawnInfo)
+	for _, spawn := range locations.Spawns {
+		spawnsByMap[spawn.Map] = append(spawnsByMap[spawn.Map], spawn)
+	}
+
+	// Print each map's spawns
+	for _, mapName := range locations.Maps {
+		spawns := spawnsByMap[mapName]
+		totalCount := 0
+		for _, spawn := range spawns {
+			totalCount += spawn.Amount
+		}
+
+		fmt.Printf("│ Map: %s (Total: %d monsters)\n", mapName, totalCount)
+
+		for _, spawn := range spawns {
+			location := ""
+			if spawn.X == 0 && spawn.Y == 0 {
+				if spawn.Width > 0 || spawn.Height > 0 {
+					location = fmt.Sprintf("Area: %dx%d", spawn.Width*2, spawn.Height*2)
+				} else {
+					location = "Anywhere on map"
+				}
+			} else {
+				if spawn.Width > 0 || spawn.Height > 0 {
+					location = fmt.Sprintf("(%d,%d) ±(%d,%d)", spawn.X, spawn.Y, spawn.Width, spawn.Height)
+				} else {
+					location = fmt.Sprintf("(%d,%d)", spawn.X, spawn.Y)
+				}
+			}
+
+			respawn := ""
+			if spawn.RespawnTime > 0 {
+				respawnSec := spawn.RespawnTime / 1000
+				if respawnSec >= 60 {
+					respawn = fmt.Sprintf(" | Respawn: %dm%ds", respawnSec/60, respawnSec%60)
+				} else {
+					respawn = fmt.Sprintf(" | Respawn: %ds", respawnSec)
+				}
+			}
+
+			fmt.Printf("│   - Amount: %d | Location: %s%s\n", spawn.Amount, location, respawn)
+		}
+		fmt.Printf("│\n")
+	}
+
+	fmt.Printf("└%s\n", strings.Repeat("─", 77))
+}
+
+// printMapSpawns displays all monsters on a map
+func (t *SearchTool) printMapSpawns(mapSpawns *ragnarokSDK.MapSpawnSummary) {
+	fmt.Printf("\n┌─ Monster Spawns on %s %s\n",
+		mapSpawns.Map,
+		strings.Repeat("─", max(0, 64-len(mapSpawns.Map)-12)))
+
+	fmt.Printf("│ Found %d different monster type(s)\n", len(mapSpawns.Monsters))
+	fmt.Printf("│\n")
+	fmt.Printf("│ %-35s %8s %12s\n", "Monster", "Count", "Spawn Points")
+	fmt.Printf("│ %s\n", strings.Repeat("─", 75))
+
+	for _, monster := range mapSpawns.Monsters {
+		fmt.Printf("│ %-35s %8d %12d\n",
+			truncate(monster.MonsterName, 35),
+			monster.TotalCount,
+			monster.SpawnLocations)
+	}
+
+	fmt.Printf("└%s\n", strings.Repeat("─", 77))
+}
+
+// Helper functions
+func max(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func truncate(s string, maxLen int) string {
+	if len(s) <= maxLen {
+		return s
+	}
+	return s[:maxLen-3] + "..."
 }

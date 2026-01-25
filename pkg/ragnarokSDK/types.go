@@ -1132,3 +1132,156 @@ type NPCInfo struct {
 	// Example: "npc/kafras/kafras.txt"
 	ScriptFile string `json:"script_file"`
 }
+
+// SpawnInfo represents a monster spawn location and configuration.
+//
+// This data comes from NPC mob spawn scripts (*.txt files in npc/mobs/ directories).
+// Each spawn entry defines where a monster appears, how many spawn, and respawn timing.
+//
+// Example spawn line from prontera.txt:
+//
+//	prt_fild08,0,0	monster	Poring	1002,20,5000
+//
+// This spawns 20 Porings anywhere on prt_fild08 with 5 second respawn time.
+//
+// JSON Example:
+//
+//	{
+//	  "monster_id": 1002,
+//	  "monster_name": "Poring",
+//	  "map": "prt_fild08",
+//	  "x": 0,
+//	  "y": 0,
+//	  "width": 0,
+//	  "height": 0,
+//	  "amount": 20,
+//	  "respawn_time": 5000,
+//	  "respawn_variance": 0
+//	}
+type SpawnInfo struct {
+	// ===== Monster Identification =====
+
+	// MonsterID is the mob ID from mob_db.yml.
+	// Example: 1002 (Poring), 1053 (Thief Bug Female)
+	MonsterID int `json:"monster_id"`
+
+	// MonsterName is the display name of the monster.
+	// Example: "Poring", "Thief Bug Female"
+	MonsterName string `json:"monster_name"`
+
+	// ===== Location =====
+
+	// Map is the map name where the monster spawns.
+	// Example: "prt_fild08", "gef_dun00", "prontera"
+	Map string `json:"map"`
+
+	// X is the X coordinate on the map.
+	// If 0, the monster can spawn anywhere on the map (within Width/Height if specified).
+	X int `json:"x"`
+
+	// Y is the Y coordinate on the map.
+	// If 0, the monster can spawn anywhere on the map (within Width/Height if specified).
+	Y int `json:"y"`
+
+	// Width defines the spawn area width centered on X.
+	// If 0 and X is 0, spawns anywhere on the map.
+	// Example: Width=10 means spawns within X±10 cells.
+	Width int `json:"width"`
+
+	// Height defines the spawn area height centered on Y.
+	// If 0 and Y is 0, spawns anywhere on the map.
+	// Example: Height=10 means spawns within Y±10 cells.
+	Height int `json:"height"`
+
+	// ===== Spawn Configuration =====
+
+	// Amount is the number of monsters that spawn at this location.
+	// Example: 20 (20 Porings spawn on the map)
+	Amount int `json:"amount"`
+
+	// RespawnTime is the base respawn delay in milliseconds.
+	// Example: 5000 (5 seconds), 1800000 (30 minutes for MVPs)
+	RespawnTime int `json:"respawn_time"`
+
+	// RespawnVariance is the random variance in respawn time (milliseconds).
+	// Actual respawn = RespawnTime ± (0 to RespawnVariance).
+	// Example: RespawnVariance=1000 means ±1 second randomness.
+	RespawnVariance int `json:"respawn_variance"`
+
+	// ===== Source Information =====
+
+	// SourceFile is the script file this spawn entry came from.
+	// Example: "npc/re/mobs/fields/prontera.txt"
+	SourceFile string `json:"source_file"`
+}
+
+// MapSpawnSummary summarizes all monster spawns on a specific map.
+//
+// This aggregates spawn data to show which monsters appear on a map
+// and how many of each spawn.
+//
+// JSON Example:
+//
+//	{
+//	  "map": "prt_fild08",
+//	  "monsters": [
+//	    {
+//	      "monster_id": 1002,
+//	      "monster_name": "Poring",
+//	      "total_count": 27,
+//	      "spawn_locations": 3
+//	    }
+//	  ]
+//	}
+type MapSpawnSummary struct {
+	// Map is the map name.
+	// Example: "prt_fild08", "gef_dun00"
+	Map string `json:"map"`
+
+	// Monsters is a list of all monsters that spawn on this map.
+	Monsters []MonsterSpawnSummary `json:"monsters"`
+}
+
+// MonsterSpawnSummary summarizes a monster's presence on a map.
+type MonsterSpawnSummary struct {
+	// MonsterID is the mob ID.
+	MonsterID int `json:"monster_id"`
+
+	// MonsterName is the display name.
+	MonsterName string `json:"monster_name"`
+
+	// TotalCount is the total number of this monster on the map
+	// (sum of Amount across all spawn points).
+	TotalCount int `json:"total_count"`
+
+	// SpawnLocations is the number of distinct spawn points.
+	// Example: 1 = spawns in one location, 3 = three spawn points
+	SpawnLocations int `json:"spawn_locations"`
+}
+
+// MonsterLocationInfo provides all spawn locations for a specific monster.
+//
+// Used when displaying where to find a monster.
+//
+// JSON Example:
+//
+//	{
+//	  "monster_id": 1002,
+//	  "monster_name": "Poring",
+//	  "maps": ["prt_fild08", "prt_fild01", "prt_fild06"],
+//	  "spawns": [...]
+//	}
+type MonsterLocationInfo struct {
+	// MonsterID is the mob ID.
+	MonsterID int `json:"monster_id"`
+
+	// MonsterName is the display name.
+	MonsterName string `json:"monster_name"`
+
+	// Maps is a list of all map names where this monster spawns.
+	// Sorted alphabetically for consistent display.
+	Maps []string `json:"maps"`
+
+	// Spawns is the complete list of spawn entries for this monster.
+	Spawns []SpawnInfo `json:"spawns"`
+}

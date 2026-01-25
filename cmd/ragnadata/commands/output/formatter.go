@@ -13,6 +13,8 @@ type Formatter interface {
 	FormatMonsterList(monsters []*ragnarokSDK.MonsterInfo, w io.Writer) error
 	FormatMatchup(result *ragnarokSDK.MatchupResult, w io.Writer) error
 	FormatSuitableMonsters(results []ragnarokSDK.SuitableMonster, w io.Writer) error
+	FormatSpawnLocations(locations *ragnarokSDK.MonsterLocationInfo, w io.Writer) error
+	FormatMapSpawns(mapSpawns *ragnarokSDK.MapSpawnSummary, w io.Writer) error
 }
 
 func NewFormatter(format string, noColor bool) Formatter {
@@ -46,6 +48,18 @@ func (f *JSONFormatter) FormatSuitableMonsters(results []ragnarokSDK.SuitableMon
 	encoder := json.NewEncoder(w)
 	encoder.SetIndent("", "  ")
 	return encoder.Encode(results)
+}
+
+func (f *JSONFormatter) FormatSpawnLocations(locations *ragnarokSDK.MonsterLocationInfo, w io.Writer) error {
+	encoder := json.NewEncoder(w)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(locations)
+}
+
+func (f *JSONFormatter) FormatMapSpawns(mapSpawns *ragnarokSDK.MapSpawnSummary, w io.Writer) error {
+	encoder := json.NewEncoder(w)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(mapSpawns)
 }
 
 func FormatPercentage(value float64) string {

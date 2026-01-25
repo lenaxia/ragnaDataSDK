@@ -166,3 +166,106 @@ func (f *TableFormatter) FormatSuitableMonsters(results []ragnarokSDK.SuitableMo
 
 	return nil
 }
+
+func (t *TableFormatter) FormatSpawnLocations(locations *ragnarokSDK.MonsterLocationInfo, w io.Writer) error {
+	color.NoColor = t.NoColor
+
+	titleColor := color.New(color.FgCyan, color.Bold)
+	labelColor := color.New(color.FgYellow)
+
+	titleColor.Fprintf(w, "\n%s (ID: %d) - Spawn Locations\n", locations.MonsterName, locations.MonsterID)
+	fmt.Fprintf(w, "%s\n", strings.Repeat("━", 80))
+
+	if len(locations.Spawns) == 0 {
+		fmt.Fprintf(w, "No known spawn locations.\n")
+		return nil
+	}
+
+	labelColor.Fprintf(w, "\nFound on %d map(s):\n", len(locations.Maps))
+	fmt.Fprintf(w, "%s\n\n", strings.Join(locations.Maps, ", "))
+
+	// Group spawns by map
+	spawnsByMap := make(map[string][]ragnarokSDK.SpawnInfo)
+	for _, spawn := range locations.Spawns {
+		spawnsByMap[spawn.Map] = append(spawnsByMap[spawn.Map], spawn)
+	}
+
+	// Print each map's spawns
+	for _, mapName := range locations.Maps {
+		spawns := spawnsByMap[mapName]
+		totalCount := 0
+		for _, spawn := range spawns {
+			totalCount += spawn.Amount
+		}
+
+		labelColor.Fprintf(w, "Map: %s", mapName)
+		fmt.Fprintf(w, " (Total: %d monsters)\n", totalCount)
+
+		for _, spawn := range spawns {
+			location := ""
+			if spawn.X == 0 && spawn.Y == 0 {
+				if spawn.Width > 0 || spawn.Height > 0 {
+					location = fmt.Sprintf("Area: %dx%d", spawn.Width*2, spawn.Height*2)
+				} else {
+					location = "Anywhere on map"
+				}
+			} else {
+				if spawn.Width > 0 || spawn.Height > 0 {
+					location = fmt.Sprintf("(%d,%d) ±(%d,%d)", spawn.X, spawn.Y, spawn.Width, spawn.Height)
+				} else {
+					location = fmt.Sprintf("(%d,%d)", spawn.X, spawn.Y)
+				}
+			}
+
+			respawn := ""
+			if spawn.RespawnTime > 0 {
+				respawnSec := spawn.RespawnTime / 1000
+				if respawnSec >= 60 {
+					respawn = fmt.Sprintf(" | Respawn: %dm%ds", respawnSec/60, respawnSec%60)
+				} else {
+					respawn = fmt.Sprintf(" | Respawn: %ds", respawnSec)
+				}
+			}
+
+			fmt.Fprintf(w, "  - Amount: %d | Location: %s%s\n", spawn.Amount, location, respawn)
+		}
+		fmt.Fprintln(w)
+	}
+
+	return nil
+}
+
+func (t *TableFormatter) FormatMapSpawns(mapSpawns *ragnarokSDK.MapSpawnSummary, w io.Writer) error {
+	color.NoColor = t.NoColor
+
+	titleColor := color.New(color.FgCyan, color.Bold)
+	labelColor := color.New(color.FgYellow)
+
+	titleColor.Fprintf(w, "\nMonster Spawns on %s\n", mapSpawns.Map)
+	fmt.Fprintf(w, "%s\n", strings.Repeat("━", 80))
+
+	if len(mapSpawns.Monsters) == 0 {
+		fmt.Fprintf(w, "No monsters found on this map.\n")
+		return nil
+	}
+
+	labelColor.Fprintf(w, "\nFound %d different monster type(s):\n\n", len(mapSpawns.Monsters))
+
+	// Print table header
+	fmt.Fprintf(w, "%-40s %10s %12s\n", "Monster", "Count", "Spawn Points")
+	fmt.Fprintf(w, "%s\n", strings.Repeat("─", 80))
+
+	// Print monsters
+	for _, monster := range mapSpawns.Monsters {
+		monsterName := monster.MonsterName
+		if len(monsterName) > 40 {
+			monsterName = monsterName[:37] + "..."
+		}
+		fmt.Fprintf(w, "%-40s %10d %12d\n",
+			monsterName,
+			monster.TotalCount,
+			monster.SpawnLocations)
+	}
+
+	return nil
+}

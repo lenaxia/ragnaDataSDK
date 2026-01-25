@@ -218,3 +218,80 @@ func (db *Database) GetAllItems() []Item {
 	copy(result, db.items)
 	return result
 }
+
+// buildSpawnIndices creates lookup maps for fast O(1) spawn queries.
+// This function should be called after loading spawn data from NPC files.
+// It builds two indices: by monster ID and by map name.
+func (db *Database) buildSpawnIndices() error {
+	db.mu.Lock()
+	defer db.mu.Unlock()
+
+	// Clear existing indices (in case of reload)
+	db.spawnsByMonsterID = make(map[int][]SpawnInfo)
+	db.spawnsByMap = make(map[string][]SpawnInfo)
+
+	// Build indices in single pass O(n)
+	for _, spawn := range db.spawns {
+		// Index by monster ID
+		db.spawnsByMonsterID[spawn.MonsterID] = append(db.spawnsByMonsterID[spawn.MonsterID], spawn)
+
+		// Index by map name
+		db.spawnsByMap[spawn.Map] = append(db.spawnsByMap[spawn.Map], spawn)
+	}
+
+	return nil
+}
+
+// GetSpawnsByMonsterID returns all spawn locations for a given monster ID.
+// Returns empty slice if monster has no spawn locations.
+func (db *Database) GetSpawnsByMonsterID(monsterID int) []SpawnInfo {
+	db.mu.RLock()
+	defer db.mu.RUnlock()
+
+	spawns, exists := db.spawnsByMonsterID[monsterID]
+	if !exists {
+		return []SpawnInfo{}
+	}
+
+	// Return copy to prevent external modification
+	result := make([]SpawnInfo, len(spawns))
+	copy(result, spawns)
+	return result
+}
+
+// GetSpawnsByMap returns all monster spawns on a given map.
+// Returns empty slice if map has no spawns.
+func (db *Database) GetSpawnsByMap(mapName string) []SpawnInfo {
+	db.mu.RLock()
+	defer db.mu.RUnlock()
+
+	spawns, exists := db.spawnsByMap[mapName]
+	if !exists {
+		return []SpawnInfo{}
+	}
+
+	// Return copy to prevent external modification
+	result := make([]SpawnInfo, len(spawns))
+	copy(result, spawns)
+	return result
+}
+
+// GetAllSpawns returns all spawn entries.
+// Returns a copy of the slice to prevent external modification.
+func (db *Database) GetAllSpawns() []SpawnInfo {
+	db.mu.RLock()
+	defer db.mu.RUnlock()
+
+	// Return copy to maintain encapsulation
+	result := make([]SpawnInfo, len(db.spawns))
+	copy(result, db.spawns)
+	return result
+}
+
+// GetSpawnCount returns the number of loaded spawn entries.
+func (db *Database) GetSpawnCount() int {
+	db.mu.RLock()
+	defer db.mu.RUnlock()
+
+	return len(db.spawns)
+}

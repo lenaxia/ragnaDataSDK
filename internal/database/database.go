@@ -32,6 +32,12 @@ type Database struct {
 	// Drop index (item name -> monsters that drop it)
 	dropIndex map[string][]MonsterDropSource
 
+	// Spawn data (mode-specific)
+	spawns []SpawnInfo
+	// Spawn indices for fast lookup
+	spawnsByMonsterID map[int][]SpawnInfo    // Monster ID -> spawn locations
+	spawnsByMap       map[string][]SpawnInfo // Map name -> all spawns on map
+
 	// Modifier tables (US-1.6)
 	elementTable *ElementTable
 	sizeTable    *SizeTable
@@ -59,6 +65,9 @@ func NewDatabase(mode string) *Database {
 		itemsByAegisName:    make(map[string]*Item),
 		itemsByName:         make(map[string]*Item),
 		dropIndex:           make(map[string][]MonsterDropSource),
+		spawns:              make([]SpawnInfo, 0),
+		spawnsByMonsterID:   make(map[int][]SpawnInfo),
+		spawnsByMap:         make(map[string][]SpawnInfo),
 	}
 }
 
@@ -114,6 +123,19 @@ func (db *Database) Load(dbPath string) error {
 		return fmt.Errorf("failed to load size table: %w", err)
 	}
 	db.sizeTable = sizeTable
+
+	// Load spawn data (optional - log warning but don't fail if npc directory missing)
+	npcPath := filepath.Join(dbPath, "..", "npc")
+	spawns, err := LoadSpawnData(npcPath, db.mode)
+	if err != nil {
+		logger.Warn("failed to load spawn data: %v (this is optional)", err)
+	} else {
+		db.spawns = spawns
+		// Build spawn indices
+		if err := db.buildSpawnIndices(); err != nil {
+			logger.Warn("failed to build spawn indices: %v", err)
+		}
+	}
 
 	return nil
 }
@@ -686,4 +708,40 @@ func (dm *DatabaseManager) GetItemCount(mode types.FormulaMode) int {
 		return 0
 	}
 	return db.GetItemCount()
+}
+
+// GetSpawnsByMonsterID returns all spawn locations for a given monster ID in the specified mode.
+func (dm *DatabaseManager) GetSpawnsByMonsterID(monsterID int, mode types.FormulaMode) []SpawnInfo {
+	db, err := dm.getDatabase(mode)
+	if err != nil {
+		return []SpawnInfo{}
+	}
+	return db.GetSpawnsByMonsterID(monsterID)
+}
+
+// GetSpawnsByMap returns all monster spawns on a given map in the specified mode.
+func (dm *DatabaseManager) GetSpawnsByMap(mapName string, mode types.FormulaMode) []SpawnInfo {
+	db, err := dm.getDatabase(mode)
+	if err != nil {
+		return []SpawnInfo{}
+	}
+	return db.GetSpawnsByMap(mapName)
+}
+
+// GetAllSpawns returns all spawn entries in the specified mode.
+func (dm *DatabaseManager) GetAllSpawns(mode types.FormulaMode) []SpawnInfo {
+	db, err := dm.getDatabase(mode)
+	if err != nil {
+		return []SpawnInfo{}
+	}
+	return db.GetAllSpawns()
+}
+
+// GetSpawnCount returns the number of spawn entries in the specified mode's database.
+func (dm *DatabaseManager) GetSpawnCount(mode types.FormulaMode) int {
+	db, err := dm.getDatabase(mode)
+	if err != nil {
+		return 0
+	}
+	return db.GetSpawnCount()
 }
