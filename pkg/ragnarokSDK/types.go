@@ -351,6 +351,16 @@ type MonsterInfo struct {
 	// Includes spawn counts, coordinates, and respawn times.
 	// Empty if no spawn data is available or loaded.
 	SpawnLocations []SpawnInfo `json:"spawn_locations,omitempty"`
+
+	// TotalSpawnCount is the total number of this monster across all maps.
+	// Sum of Amount from all spawn locations.
+	// Zero if no spawn data is available.
+	TotalSpawnCount int `json:"total_spawn_count,omitempty"`
+
+	// SpawnMapCount is the number of unique maps where this monster spawns.
+	// Useful for filtering monsters by availability/accessibility.
+	// Zero if no spawn data is available.
+	SpawnMapCount int `json:"spawn_map_count,omitempty"`
 }
 
 // ItemDrop represents an item drop from a monster.

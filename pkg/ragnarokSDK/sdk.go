@@ -558,6 +558,8 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 
 	// Get spawn locations for this monster
 	spawnLocations := make([]SpawnInfo, 0)
+	totalSpawnCount := 0
+	uniqueMaps := make(map[string]bool)
 	internalSpawns := s.dbMgr.GetSpawnsByMonsterID(m.ID, toInternalMode(mode))
 	for _, spawn := range internalSpawns {
 		spawnLocations = append(spawnLocations, SpawnInfo{
@@ -573,6 +575,8 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 			RespawnVariance: spawn.RespawnVariance,
 			SourceFile:      spawn.SourceFile,
 		})
+		totalSpawnCount += spawn.Amount
+		uniqueMaps[spawn.Map] = true
 	}
 
 	return &MonsterInfo{
@@ -619,6 +623,8 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 		Drops:           drops,
 		MvpDrops:        mvpDrops,
 		SpawnLocations:  spawnLocations,
+		TotalSpawnCount: totalSpawnCount,
+		SpawnMapCount:   len(uniqueMaps),
 	}
 }
 
