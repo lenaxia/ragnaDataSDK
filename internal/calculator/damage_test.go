@@ -9,7 +9,7 @@ import (
 )
 
 func TestCalculatePlayerDamage_BasicScenario(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -41,7 +41,7 @@ func TestCalculatePlayerDamage_BasicScenario(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_Validation_Poring(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Level 25 Swordman vs Poring (from validation data)
@@ -74,7 +74,7 @@ func TestCalculatePlayerDamage_Validation_Poring(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_Validation_OrcWarrior(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Level 25 Swordman vs Orc Warrior
@@ -108,7 +108,7 @@ func TestCalculatePlayerDamage_Validation_OrcWarrior(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_HighDEF(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -138,7 +138,7 @@ func TestCalculatePlayerDamage_HighDEF(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_ElementAdvantage(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Fire weapon vs Earth monster (should be advantageous)
@@ -179,7 +179,7 @@ func TestCalculatePlayerDamage_ElementAdvantage(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_ElementDisadvantage(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Fire weapon vs Water monster (should be disadvantageous - 0.5x)
@@ -220,7 +220,7 @@ func TestCalculatePlayerDamage_ElementDisadvantage(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_RaceBonus(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// With +30% vs Demon card
@@ -262,7 +262,7 @@ func TestCalculatePlayerDamage_RaceBonus(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_SizeModifier_Small(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -303,7 +303,7 @@ func TestCalculatePlayerDamage_SizeModifier_Small(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_SizeModifier_Large(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -344,7 +344,7 @@ func TestCalculatePlayerDamage_SizeModifier_Large(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_EquipmentElementBonus(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Player with +20% damage vs Fire from equipment
@@ -385,7 +385,7 @@ func TestCalculatePlayerDamage_EquipmentElementBonus(t *testing.T) {
 }
 
 func TestCalculatePlayerCriticalDamage(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -417,7 +417,7 @@ func TestCalculatePlayerCriticalDamage(t *testing.T) {
 }
 
 func TestCalculatePlayerCriticalDamage_VerifyMultiplier(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -450,7 +450,7 @@ func TestCalculatePlayerCriticalDamage_VerifyMultiplier(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_MinimumDamage(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Very low ATK vs very high DEF
@@ -482,7 +482,7 @@ func TestCalculatePlayerDamage_MinimumDamage(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_InvalidInputs(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	validPlayer := &calculator.CombatStats{
@@ -573,7 +573,7 @@ func TestCalculatePlayerDamage_InvalidInputs(t *testing.T) {
 }
 
 func TestCalculatePlayerCriticalDamage_InvalidInputs(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	validPlayer := &calculator.CombatStats{
@@ -601,7 +601,7 @@ func TestCalculatePlayerCriticalDamage_InvalidInputs(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_DamageRangeVariance(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -637,7 +637,7 @@ func TestCalculatePlayerDamage_DamageRangeVariance(t *testing.T) {
 }
 
 func TestCalculatePlayerDamage_AllModifiersCombined(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Player with multiple modifiers

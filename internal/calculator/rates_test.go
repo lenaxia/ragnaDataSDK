@@ -9,7 +9,7 @@ import (
 )
 
 func TestCalculateHitRates_BasicScenario(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -39,7 +39,7 @@ func TestCalculateHitRates_BasicScenario(t *testing.T) {
 }
 
 func TestCalculateHitRates_EqualStats(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -66,7 +66,7 @@ func TestCalculateHitRates_EqualStats(t *testing.T) {
 }
 
 func TestCalculateHitRates_HighHitVsLowFlee(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Player has very high HIT
@@ -94,7 +94,7 @@ func TestCalculateHitRates_HighHitVsLowFlee(t *testing.T) {
 }
 
 func TestCalculateHitRates_LowHitVsHighFlee(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Player has low HIT
@@ -123,7 +123,7 @@ func TestCalculateHitRates_LowHitVsHighFlee(t *testing.T) {
 }
 
 func TestCalculateHitRates_MinimumCap(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Extreme scenario: very low HIT vs very high FLEE
@@ -146,7 +146,7 @@ func TestCalculateHitRates_MinimumCap(t *testing.T) {
 }
 
 func TestCalculateHitRates_MaximumCap(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Extreme scenario: very high HIT vs very low FLEE
@@ -169,7 +169,7 @@ func TestCalculateHitRates_MaximumCap(t *testing.T) {
 }
 
 func TestCalculateHitRates_RealScenarioLowLevel(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Level 25 Swordman with moderate DEX/AGI
@@ -196,7 +196,7 @@ func TestCalculateHitRates_RealScenarioLowLevel(t *testing.T) {
 }
 
 func TestCalculateHitRates_RealScenarioEvenMatch(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Level 25 Swordman
@@ -228,7 +228,7 @@ func TestCalculateHitRates_RealScenarioEvenMatch(t *testing.T) {
 }
 
 func TestCalculateHitRates_FleeRateConsistency(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -257,7 +257,7 @@ func TestCalculateHitRates_FleeRateConsistency(t *testing.T) {
 }
 
 func TestCalculateHitRates_InvalidInputs(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	validPlayer := &calculator.CombatStats{HIT: 100, FLEE: 80}
@@ -301,7 +301,7 @@ func TestCalculateHitRates_InvalidInputs(t *testing.T) {
 }
 
 func TestCalculateHitRates_ZeroStats(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Both have zero HIT/FLEE (edge case)
@@ -330,7 +330,7 @@ func TestCalculateHitRates_ZeroStats(t *testing.T) {
 // ============================================================================
 
 func TestCalculateCritRate_BasicScenario(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -350,7 +350,7 @@ func TestCalculateCritRate_BasicScenario(t *testing.T) {
 }
 
 func TestCalculateCritRate_LowCRIT(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Low CRIT character
@@ -374,7 +374,7 @@ func TestCalculateCritRate_LowCRIT(t *testing.T) {
 }
 
 func TestCalculateCritRate_MediumCRIT(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Medium CRIT character (common with LUK builds)
@@ -397,7 +397,7 @@ func TestCalculateCritRate_MediumCRIT(t *testing.T) {
 }
 
 func TestCalculateCritRate_HighCRIT(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// High CRIT character (assassin/critical build)
@@ -420,7 +420,7 @@ func TestCalculateCritRate_HighCRIT(t *testing.T) {
 }
 
 func TestCalculateCritRate_VeryHighCRIT(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Very high CRIT (endgame critical build)
@@ -443,7 +443,7 @@ func TestCalculateCritRate_VeryHighCRIT(t *testing.T) {
 }
 
 func TestCalculateCritRate_PerfectCrit(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Perfect crit build (theoretical maximum)
@@ -466,7 +466,7 @@ func TestCalculateCritRate_PerfectCrit(t *testing.T) {
 }
 
 func TestCalculateCritRate_HighMonsterLUK(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -489,7 +489,7 @@ func TestCalculateCritRate_HighMonsterLUK(t *testing.T) {
 }
 
 func TestCalculateCritRate_MonsterLUKExceedsCRIT(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -512,7 +512,7 @@ func TestCalculateCritRate_MonsterLUKExceedsCRIT(t *testing.T) {
 }
 
 func TestCalculateCritRate_ZeroCRIT(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Character with no CRIT (no LUK, no crit equipment)
@@ -534,7 +534,7 @@ func TestCalculateCritRate_ZeroCRIT(t *testing.T) {
 }
 
 func TestCalculateCritRate_RealScenarioSwordman(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Level 25 Swordman (moderate LUK)
@@ -558,7 +558,7 @@ func TestCalculateCritRate_RealScenarioSwordman(t *testing.T) {
 }
 
 func TestCalculateCritRate_RealScenarioAssassin(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Assassin (high LUK build, crit gear)
@@ -583,7 +583,7 @@ func TestCalculateCritRate_RealScenarioAssassin(t *testing.T) {
 }
 
 func TestCalculateCritRate_InvalidInputs(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	validPlayer := &calculator.CombatStats{CRIT: 50}
@@ -612,7 +612,7 @@ func TestCalculateCritRate_InvalidInputs(t *testing.T) {
 }
 
 func TestCalculateCritRate_ImpactOnDamage(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{

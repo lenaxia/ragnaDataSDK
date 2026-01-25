@@ -12,7 +12,7 @@ import (
 // ===== US-3.7: Calculate Time to Kill Tests =====
 
 func TestCalculateTimeToKill_OneShot(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -47,7 +47,7 @@ func TestCalculateTimeToKill_OneShot(t *testing.T) {
 }
 
 func TestCalculateTimeToKill_MultipleHits(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	playerStats := &calculator.CombatStats{
@@ -90,7 +90,7 @@ func TestCalculateTimeToKill_MultipleHits(t *testing.T) {
 }
 
 func TestCalculateTimeToKill_HighCritRate(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Critical build with high ASPD
@@ -132,7 +132,7 @@ func TestCalculateTimeToKill_HighCritRate(t *testing.T) {
 }
 
 func TestCalculateTimeToKill_InvalidInputs(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	validPlayer := &calculator.CombatStats{ASPD: 2.5}
@@ -173,7 +173,7 @@ func TestCalculateTimeToKill_InvalidInputs(t *testing.T) {
 // ===== US-3.8: Calculate Survival Rate Tests =====
 
 func TestCalculateSurvivalRate_Safe(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Easy matchup: high HP, low damage, fast kill
@@ -199,7 +199,7 @@ func TestCalculateSurvivalRate_Safe(t *testing.T) {
 }
 
 func TestCalculateSurvivalRate_Dangerous(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Dangerous matchup: moderate HP, high damage, slow kill
@@ -228,7 +228,7 @@ func TestCalculateSurvivalRate_Dangerous(t *testing.T) {
 }
 
 func TestCalculateSurvivalRate_OrcWarriorVsSwordman(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Level 25 Swordman vs Orc Warrior
@@ -256,7 +256,7 @@ func TestCalculateSurvivalRate_OrcWarriorVsSwordman(t *testing.T) {
 }
 
 func TestCalculateSurvivalRate_InvalidInputs(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	validDamage := &calculator.DamageRange{Min: 10, Max: 20, Average: 15.0}
@@ -292,7 +292,7 @@ func TestCalculateSurvivalRate_InvalidInputs(t *testing.T) {
 // ===== US-3.9: Calculate Success Rate (Already Implemented) Tests =====
 
 func TestCalculateSuccessRate_VeryEasy(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Level 25 Swordman vs Poring (very easy matchup)
@@ -322,7 +322,7 @@ func TestCalculateSuccessRate_VeryEasy(t *testing.T) {
 }
 
 func TestCalculateSuccessRate_Dangerous(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Level 25 Swordman vs Orc Warrior (dangerous matchup)
@@ -355,7 +355,7 @@ func TestCalculateSuccessRate_Dangerous(t *testing.T) {
 // ===== US-3.10: Analyze Complete Matchup Tests =====
 
 func TestAnalyzeMatchup_PoringVsSwordman(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Level 25 Swordman
@@ -415,7 +415,7 @@ func TestAnalyzeMatchup_PoringVsSwordman(t *testing.T) {
 }
 
 func TestAnalyzeMatchup_OrcWarriorVsSwordman(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	// Level 25 Swordman
@@ -473,7 +473,7 @@ func TestAnalyzeMatchup_OrcWarriorVsSwordman(t *testing.T) {
 }
 
 func TestAnalyzeMatchup_InvalidInputs(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	validInput := calculator.CharacterInput{

@@ -10,7 +10,7 @@ import (
 )
 
 func TestCalculatePlayerStats_BasicCharacter(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	input := calculator.CharacterInput{
@@ -46,7 +46,7 @@ func TestCalculatePlayerStats_BasicCharacter(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_WithWeapon(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	weapon := &calculator.Item{
@@ -91,7 +91,7 @@ func TestCalculatePlayerStats_WithWeapon(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_WithCards(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	weapon := &calculator.Item{
@@ -128,7 +128,7 @@ func TestCalculatePlayerStats_WithCards(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_WithMultipleCards(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	weapon := &calculator.Item{
@@ -171,7 +171,7 @@ func TestCalculatePlayerStats_WithMultipleCards(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_WithElementArmor(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	armor := &calculator.Item{
@@ -204,7 +204,7 @@ func TestCalculatePlayerStats_WithElementArmor(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_WithFullEquipment(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	input := calculator.CharacterInput{
@@ -269,7 +269,7 @@ func TestCalculatePlayerStats_WithFullEquipment(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_WithSizeModifiers(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	weapon := &calculator.Item{
@@ -304,7 +304,7 @@ func TestCalculatePlayerStats_WithSizeModifiers(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_InvalidInput_ZeroLevel(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	input := calculator.CharacterInput{
@@ -320,7 +320,7 @@ func TestCalculatePlayerStats_InvalidInput_ZeroLevel(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_InvalidInput_NegativeLevel(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	input := calculator.CharacterInput{
@@ -335,7 +335,7 @@ func TestCalculatePlayerStats_InvalidInput_NegativeLevel(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_InvalidInput_EmptyJobClass(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	input := calculator.CharacterInput{
@@ -351,7 +351,7 @@ func TestCalculatePlayerStats_InvalidInput_EmptyJobClass(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_InvalidInput_ZeroStat(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	input := calculator.CharacterInput{
@@ -367,7 +367,7 @@ func TestCalculatePlayerStats_InvalidInput_ZeroStat(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_InvalidInput_NegativeStat(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	input := calculator.CharacterInput{
@@ -382,7 +382,7 @@ func TestCalculatePlayerStats_InvalidInput_NegativeStat(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_EdgeCase_Level1(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	input := calculator.CharacterInput{
@@ -401,7 +401,7 @@ func TestCalculatePlayerStats_EdgeCase_Level1(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_EdgeCase_MaxStats(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	input := calculator.CharacterInput{
@@ -420,7 +420,7 @@ func TestCalculatePlayerStats_EdgeCase_MaxStats(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_DifferentJobClasses(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	jobClasses := []string{"Novice", "Swordman", "Mage", "Archer", "Acolyte", "Merchant", "Thief"}
@@ -445,7 +445,7 @@ func TestCalculatePlayerStats_DifferentJobClasses(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_NilWeapon(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	input := calculator.CharacterInput{
@@ -471,7 +471,7 @@ func TestCalculatePlayerStats_NilWeapon(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_WithMATKBonus(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	weapon := &calculator.Item{
@@ -512,7 +512,7 @@ func TestCalculatePlayerStats_WithMATKBonus(t *testing.T) {
 }
 
 func TestCalculatePlayerStats_WeaponWithNoATK(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	weapon := &calculator.Item{
@@ -542,9 +542,8 @@ func TestCalculatePlayerStats_WeaponWithNoATK(t *testing.T) {
 	assert.Greater(t, stats.ATK, 0, "Should use base ATK when weapon has 0 ATK")
 }
 
-
 func TestCalculateMonsterStats_BasicMonster(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	monster := &database.Monster{
@@ -588,7 +587,7 @@ func TestCalculateMonsterStats_BasicMonster(t *testing.T) {
 }
 
 func TestCalculateMonsterStats_HighLevelMonster(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	monster := &database.Monster{
@@ -632,7 +631,7 @@ func TestCalculateMonsterStats_HighLevelMonster(t *testing.T) {
 }
 
 func TestCalculateMonsterStats_ElementParsing(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	tests := []struct {
@@ -692,7 +691,7 @@ func TestCalculateMonsterStats_ElementParsing(t *testing.T) {
 }
 
 func TestCalculateMonsterStats_SizeNormalization(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	tests := []struct {
@@ -738,7 +737,7 @@ func TestCalculateMonsterStats_SizeNormalization(t *testing.T) {
 }
 
 func TestCalculateMonsterStats_InvalidInput(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	tests := []struct {
@@ -798,7 +797,7 @@ func TestCalculateMonsterStats_InvalidInput(t *testing.T) {
 }
 
 func TestCalculateMonsterStats_InvertedATK(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	monster := &database.Monster{
@@ -826,7 +825,7 @@ func TestCalculateMonsterStats_InvertedATK(t *testing.T) {
 }
 
 func TestCalculateMonsterStats_EdgeCase_ZeroStats(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	monster := &database.Monster{
@@ -864,7 +863,7 @@ func TestCalculateMonsterStats_EdgeCase_ZeroStats(t *testing.T) {
 }
 
 func TestCalculateMonsterStats_AllValidElements(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	validElements := []string{
@@ -897,7 +896,7 @@ func TestCalculateMonsterStats_AllValidElements(t *testing.T) {
 }
 
 func TestCalculateMonsterStats_InvalidElementLevel(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	tests := []struct {
@@ -933,7 +932,7 @@ func TestCalculateMonsterStats_InvalidElementLevel(t *testing.T) {
 }
 
 func TestCalculateMonsterStats_AllValidRaces(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	validRaces := []string{

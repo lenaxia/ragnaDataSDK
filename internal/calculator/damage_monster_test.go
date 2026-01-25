@@ -9,7 +9,7 @@ import (
 )
 
 func TestCalculateMonsterDamage_BasicScenario(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	monsterStats := &calculator.MonsterStats{
@@ -38,7 +38,7 @@ func TestCalculateMonsterDamage_BasicScenario(t *testing.T) {
 }
 
 func TestCalculateMonsterDamage_PoringVsSwordman(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	poringStats := &calculator.MonsterStats{
@@ -65,7 +65,7 @@ func TestCalculateMonsterDamage_PoringVsSwordman(t *testing.T) {
 }
 
 func TestCalculateMonsterDamage_OrcWarriorVsSwordman(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	orcStats := &calculator.MonsterStats{
@@ -92,7 +92,7 @@ func TestCalculateMonsterDamage_OrcWarriorVsSwordman(t *testing.T) {
 }
 
 func TestCalculateMonsterDamage_ElementalArmor(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	waterMonster := &calculator.MonsterStats{
@@ -131,7 +131,7 @@ func TestCalculateMonsterDamage_ElementalArmor(t *testing.T) {
 }
 
 func TestCalculateMonsterDamage_HighDEF(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	weakMonster := &calculator.MonsterStats{
@@ -157,7 +157,7 @@ func TestCalculateMonsterDamage_HighDEF(t *testing.T) {
 }
 
 func TestCalculateMonsterDamage_SameATK(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	monsterStats := &calculator.MonsterStats{
@@ -185,7 +185,7 @@ func TestCalculateMonsterDamage_SameATK(t *testing.T) {
 }
 
 func TestCalculateMonsterDamage_ZeroATK(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	monsterStats := &calculator.MonsterStats{
@@ -210,7 +210,7 @@ func TestCalculateMonsterDamage_ZeroATK(t *testing.T) {
 }
 
 func TestCalculateMonsterDamage_InvalidInputs(t *testing.T) {
-	
+
 	calc := calculator.NewCalculator()
 
 	validMonster := &calculator.MonsterStats{
