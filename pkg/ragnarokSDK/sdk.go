@@ -484,9 +484,11 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 	isAggressive := false
 	canAssist := false
 	if m.Modes != nil {
-		// Note: rAthena database doesn't use Aggressive/Assist in Modes
-		// These are typically determined by AI field
-		// We'll set to false for now and can extend based on AI if needed
+		// rAthena uses these mode flags in mob_db.yml:
+		// - Aggressive: Mob attacks players on sight
+		// - Angry: Similar to Aggressive (some servers use this)
+		// - Assist: Mob helps allies when attacked
+		// - ChangeChase: Mob switches targets (related to assist behavior)
 		isAggressive = m.Modes["Aggressive"] || m.Modes["Angry"]
 		canAssist = m.Modes["Assist"] || m.Modes["ChangeChase"]
 
