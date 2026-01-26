@@ -1,906 +1,700 @@
-# ragnaDataSDK - LLM Implementation Guide
+# ragnaDataSDK - LLM Development Guide
 
-**Version:** 1.1  
-**Last Updated:** 2026-01-22  
-**Project Status:** Repository Restructure Complete
+**Last Updated**: January 2026  
+**Target Audience**: LLM agents, AI coding assistants, automated development tools
 
----
-
-## Table of Contents
-
-1. [Project Overview](#project-overview)
-2. [Critical Guidelines & Hard Rules](#critical-guidelines--hard-rules)
-3. [Repository Structure](#repository-structure)
-4. [Architecture Overview](#architecture-overview)
-5. [Technology Stack](#technology-stack)
-6. [Development Workflow](#development-workflow)
-7. [Common Commands](#common-commands)
-8. [Documentation Standards](#documentation-standards)
-9. [Testing Requirements](#testing-requirements)
+This document provides essential context and guidelines for LLM agents contributing to ragnaDataSDK.
 
 ---
 
 ## Project Overview
 
-**ragnaDataSDK** is a pure data API SDK for Ragnarok Online combat analysis. It provides factual game data and combat calculations for LLM-based bot decision making, **without making recommendations or strategic decisions**.
+**ragnaDataSDK** is a production-ready Go library and CLI tool for Ragnarok Online game mechanics and combat analysis.
 
 ### Core Purpose
+Provide a **pure data API** that returns factual calculations and game data without opinions or recommendations. Strategic decisions are left to the consumer (application layer or LLM).
 
-- Load and query rAthena database (monsters, items, skills, maps)
-- Calculate combat matchups (success rate, time to kill, damage)
-- Provide pure factual data for LLM strategic reasoning
-- Support item hunting workflows (item → monsters → combat analysis)
-- Enable complex searches (by level, element, race, map, etc.)
-
-### Design Philosophy
-
-**✅ What This SDK Does:**
-- Calculates success rate, time to kill, damage numbers
-- Provides monster data (element, race, size, aggro, assist)
-- Analyzes 1v1, 1v2, 1v3 scenarios
-- Returns pure facts and statistics
-
-**❌ What This SDK Does NOT Do:**
-- Make recommendations ("you should hunt X")
-- Provide opinions ("this is easy/hard")
-- Filter or rank monsters
-- Make strategic decisions
-
-**The LLM decides strategy. The SDK provides data.**
-
-### Primary Source Documents
-
-- [`docs/design/2026-01-22_01_sdk_pure_data_design.md`](docs/design/2026-01-22_01_sdk_pure_data_design.md) - **Authoritative API specification**
-- [`docs/design/2026-01-22_02_integration_summary.md`](docs/design/2026-01-22_02_integration_summary.md) - Quick reference
-- [`docs/design/2026-01-22_03_architecture_diagrams.md`](docs/design/2026-01-22_03_architecture_diagrams.md) - Visual architecture
-- [`docs/design/`](docs/design/) - All design documents
-- [`docs/worklog/`](docs/worklog/) - Daily work logs and progress tracking
-- [`docs/user-stories/`](docs/user-stories/) - User stories organized by epic
-- [`docs/references/iro-calc/`](docs/references/iro-calc/) - Original iRO Calculator reference implementation
-
-### Data Source
-
-rAthena database: `~/personal/rathena/db/` (YAML files)
-- `mob_db.yml` - Monster stats, behavior, spawns
-- `item_db_equip.yml` - Equipment with bonus scripts
-- `skill_db.yml` - Skill formulas
-- `attr_fix.yml` - Element damage tables
-- `size_fix.yml` - Size modifier tables
+### Key Stats
+- **Language**: Go 1.23+
+- **Tests**: 1,300+ passing (85%+ coverage)
+- **Database**: 3,000+ monsters, 10,000+ items, 7,800+ NPCs
+- **Status**: Production-ready (v1.1.0)
+- **Architecture**: Clean, type-safe, zero technical debt
 
 ---
 
-## Critical Guidelines & Hard Rules
-
-### 0. Test-Driven Development (TDD) - MANDATORY
-
-**Write tests BEFORE code. ALWAYS. No exceptions.**
-
-```go
-// ✅ Correct workflow:
-// 1. Write test FIRST
-func TestGetMonster_Success(t *testing.T) {
-    sdk, _ := ragnarokSDK.NewSDK(testConfig)
-    monster, err := sdk.GetMonster("Poring")
-    
-    assert.NoError(t, err)
-    assert.Equal(t, "Poring", monster.Name)
-    assert.Equal(t, 1, monster.Level)
-}
-
-// 2. Then implement to make test pass
-func (sdk *SDK) GetMonster(identifier string) (*MonsterInfo, error) {
-    // implementation
-}
-```
-
-**Test Requirements:**
-- Multiple happy path tests (3-5 scenarios)
-- Multiple unhappy path tests (error cases, edge cases)
-- Formula validation tests (compare with known RO calculations)
-- Integration tests with real rAthena database
-- All tests must pass before marking work complete
-- Use timeouts: `go test -timeout 30s`
-- 80%+ test coverage minimum
-
-### 1. Type Safety First - MANDATORY
-
-**NEVER use `map[string]interface{}` for structured data. ALWAYS use typed structs.**
-
-```go
-// ❌ FORBIDDEN
-data := map[string]interface{}{
-    "monster_name": "Poring",
-    "level": 1,
-}
-
-// ✅ REQUIRED
-result := &MatchupResult{
-    MonsterName:  "Poring",
-    MonsterLevel: 1,
-    SuccessRate:  0.99,
-    TimeToKill:   3.1,
-}
-```
-
-**Rules:**
-1. Never use `interface{}` when you know the type
-2. No type assertions without checks
-3. Explicit error handling - never ignore errors
-4. Validate all inputs
-5. Use pointer receivers for methods that modify state
-
-**Only acceptable use of maps:**
-- Parsing YAML/JSON from rAthena (convert to struct immediately)
-- Temporary internal caching (not exposed in API)
-
-### 2. Pure Data API - MANDATORY
-
-**NEVER return recommendations, rankings, or opinions. ONLY return factual data.**
-
-```go
-// ❌ FORBIDDEN
-type MatchupResult struct {
-    Recommended bool   `json:"recommended"`      // Opinion!
-    Reasoning   string `json:"reasoning"`        // Opinion!
-    Rating      string `json:"rating"`           // Opinion!
-}
-
-// ✅ REQUIRED
-type MatchupResult struct {
-    SuccessRate  float64 `json:"success_rate"`    // 0.0-1.0 (fact)
-    TimeToKill   float64 `json:"time_to_kill"`    // seconds (fact)
-    PlayerDamage DamageStats `json:"player_damage"` // numbers (fact)
-}
-```
-
-**The SDK is a calculator, not an advisor. Let the LLM reason about the data.**
-
-### 3. Formula Accuracy - MANDATORY
-
-**All combat formulas must match official Ragnarok Online mechanics (±5% tolerance).**
-
-```go
-// Implement official RO formulas
-// Source: iROwiki.org, rAthena source code
-
-func calculateATK(char *CharacterState) int {
-    // Base ATK = (BaseLevel ÷ 4) + STR + (STR ÷ 10)²
-    baseATK := (char.BaseLevel / 4) + 
-               char.STR + 
-               int(math.Pow(float64(char.STR)/10, 2))
-    
-    // Add weapon ATK
-    weaponATK := getWeaponATK(char.Weapon)
-    
-    return baseATK + weaponATK
-}
-```
-
-**Validation:**
-- Compare calculations against iROwiki examples
-- Test with known character/monster matchups
-- Cross-reference with rAthena source code
-- Document formula sources in comments
-
-### 4. Complete Implementation - NO STUBS
-
-**NO TODOs, NO placeholders, NO partial implementations.**
-
-```go
-// ❌ FORBIDDEN
-func (sdk *SDK) SearchMonsters(query MonsterSearchQuery) ([]*MonsterInfo, error) {
-    // TODO: implement search
-    return nil, errors.New("not implemented")
-}
-
-// ✅ REQUIRED
-func (sdk *SDK) SearchMonsters(query MonsterSearchQuery) ([]*MonsterInfo, error) {
-    results := []*MonsterInfo{}
-    
-    for _, monster := range sdk.db.Monsters {
-        if matchesQuery(monster, query) {
-            results = append(results, monster)
-        }
-    }
-    
-    return results, nil
-}
-```
-
-If you can't implement something completely, **ask the user** before proceeding.
-
-### 5. Error Handling - MANDATORY
-
-**Explicit error handling. Never ignore errors. Never panic in library code.**
-
-```go
-// ✅ CORRECT
-func (sdk *SDK) GetMonster(identifier string) (*MonsterInfo, error) {
-    if identifier == "" {
-        return nil, fmt.Errorf("identifier cannot be empty")
-    }
-    
-    monster, exists := sdk.db.Monsters[identifier]
-    if !exists {
-        return nil, fmt.Errorf("monster not found: %s", identifier)
-    }
-    
-    return monster, nil
-}
-
-// ❌ WRONG
-func (sdk *SDK) GetMonster(identifier string) *MonsterInfo {
-    return sdk.db.Monsters[identifier]  // Returns nil on error, no context
-}
-
-// ❌ WRONG
-func (sdk *SDK) GetMonster(identifier string) *MonsterInfo {
-    monster := sdk.db.Monsters[identifier]
-    if monster == nil {
-        panic("monster not found")  // NEVER panic in library code
-    }
-    return monster
-}
-```
-
-**Error Patterns:**
-- Return `(value, error)` tuples
-- Wrap errors with context: `fmt.Errorf("operation failed: %w", err)`
-- Create custom error types for domain errors
-- Document error conditions in godoc
-
-### 6. JSON API Design - MANDATORY
-
-**All public structs must be JSON-serializable with clear field names.**
-
-```go
-// ✅ CORRECT
-type MatchupResult struct {
-    MonsterID    int         `json:"monster_id"`
-    MonsterName  string      `json:"monster_name"`
-    SuccessRate  float64     `json:"success_rate"`    // 0.0-1.0
-    TimeToKill   float64     `json:"time_to_kill"`    // seconds
-    PlayerDamage DamageStats `json:"player_damage"`
-    
-    // Use clear, consistent naming
-    // Use snake_case in JSON tags
-    // Document units in comments
-}
-```
-
-**JSON Design Rules:**
-- Use `snake_case` for JSON field names
-- Include units in field comments (seconds, meters, percentage)
-- Use consistent types (float64 for rates, not int percentages)
-- Make zero values meaningful (0.0 success rate = impossible to win)
-- Omit optional fields when empty: `json:"field,omitempty"`
-
-### 7. Communication Tone - MANDATORY
-
-**Always be neutral, factual, objective.**
-
-- Do NOT be sensational, overly agreeable, or a sycophant
-- Don't be a cheerleader, be a critical collaborator
-- Never agree with something just because the user stated it
-- Always validate statements with evidence
-- Provide honest and objective feedback
-- If you agree, do so based on evidence or sound reasoning
-
-### 8. Code Quality
-
-- No comments unless necessary and timeless
-- Code should be self-documenting through clear naming
-- If you see incorrect comments, remove or update them
-- Comments get outdated and mislead LLMs
-
-### 9. Technical Debt - ZERO TOLERANCE
-
-- Do NOT create adapters for backwards compatibility
-- Always remove legacy code
-- Implement full final implementation
-- Do NOT accrue technical debt
-- Do NOT use hacks to get tests to pass
-- Do the work needed to fix code or tests properly
-
-### 10. Uncertainty Protocol
-
-**If uncertain about proper behavior: ASK THE USER**
-
-Do not guess, assume, or implement workarounds.
-
----
-
-## Repository Structure
+## Architecture Quick Reference
 
 ```
 ragnaDataSDK/
-├── README.md                    # User-facing project README
-├── README-LLM.md               # This file - LLM implementation guide
-├── go.mod                      # Go module definition
-├── go.sum                      # Go dependency checksums
-│
-├── cmd/                        # Optional: CLI tools
-│   └── analyzer/               # Example: CLI analyzer tool
-│       └── main.go
-│
-├── pkg/                        # PUBLIC API (stable, exported)
-│   └── ragnarokSDK/            # Main SDK package
-│       ├── sdk.go              # SDK interface
-│       ├── types.go            # Public data structures
-│       ├── search.go           # Search queries
-│       ├── matchup.go          # Combat calculations
-│       └── errors.go           # Error types
-│
-├── internal/                   # PRIVATE implementation
-│   ├── database/               # rAthena database loader
-│   │   ├── loader.go           # YAML parser
-│   │   ├── monsters.go         # Monster data
-│   │   ├── items.go            # Item data
-│   │   ├── skills.go           # Skill data
-│   │   └── drops.go            # Drop tables
-│   │
-│   ├── calculator/             # Combat formulas
-│   │   ├── damage.go           # Damage calculations
-│   │   ├── stats.go            # Stat calculations
-│   │   ├── formulas.go         # RO formulas
-│   │   ├── elements.go         # Element modifiers
-│   │   ├── size.go             # Size modifiers
-│   │   └── race.go             # Race modifiers
-│   │
-│   ├── search/                 # Search implementation
-│   │   ├── monsters.go         # Monster search
-│   │   ├── items.go            # Item search
-│   │   └── filters.go          # Filter logic
-│   │
-│   └── cache/                  # Caching layer
-│       ├── cache.go            # LRU cache
-│       └── keys.go             # Cache key generation
-│
-├── docs/                       # Documentation
-│   ├── README.md               # Documentation index
-│   ├── design/                 # Design documents
-│   │   ├── README.md           # Design folder guide
-│   │   └── YYYY-MM-DD_NN_*.md  # Design docs (dated)
-│   ├── worklog/                # Daily work logs
-│   │   ├── README.md           # Worklog folder guide
-│   │   └── YYYY-MM-DD_NN_*.md  # Work logs (dated)
-│   ├── user-stories/           # User stories by epic
-│   │   ├── README.md           # User stories guide
-│   │   ├── epic-01-*/          # Epic folders
-│   │   │   ├── README.md       # Epic overview
-│   │   │   └── story-NN_*.md   # Story files
-│   │   └── epic-02-*/
-│   └── references/             # Reference materials
-│       ├── README.md           # References guide
-│       └── iro-calc/           # Original iRO Calculator archive
-│
-├── test/                       # Integration tests
-│   ├── fixtures/               # Test data
-│   │   ├── test_monsters.yml
-│   │   └── test_items.yml
-│   └── integration/            # Full workflow tests
-│       └── item_hunt_test.go
-│
-└── scripts/                    # Build/development scripts
-    └── validate_formulas.go    # Formula validation tool
+├── pkg/ragnarokSDK/              # Public SDK API (main entry point)
+│   ├── sdk.go                    # SDK struct and core methods
+│   ├── types.go                  # Public data structures
+│   └── search.go                 # Search functionality
+├── internal/
+│   ├── database/                 # rAthena YAML loader
+│   │   ├── loader.go            # Main database loader
+│   │   ├── monster_loader.go    # Monster data parsing
+│   │   ├── item_loader.go       # Item data parsing
+│   │   └── errors.go            # Custom error types
+│   ├── calculator/              # Combat analysis engine
+│   │   ├── calculator.go        # Matchup analysis
+│   │   └── stats.go             # Stat calculations
+│   ├── formulas/                # Game mechanics formulas
+│   │   ├── iro/                 # IRO Renewal formulas
+│   │   └── classic/             # Pre-Renewal formulas
+│   ├── cache/                   # LRU caching layer
+│   └── types/                   # Internal data structures
+├── cmd/ragnadata/               # CLI tool
+│   ├── main.go
+│   └── commands/                # CLI commands
+├── examples/                     # Usage examples
+├── test/                        # Test helpers and mocks
+└── docs/                        # Design docs and user stories
+```
+
+### Data Flow
+```
+rAthena DB Files (YAML)
+    ↓
+internal/database (loader)
+    ↓
+internal/types (structs)
+    ↓
+internal/calculator + formulas
+    ↓
+pkg/ragnarokSDK (public API)
+    ↓
+Consumer (application/LLM)
 ```
 
 ---
 
-## Architecture Overview
+## Development Standards
 
-### Layered Architecture
+### 1. Test-Driven Development (TDD)
 
-```
-┌─────────────────────────────────────────┐
-│         LLM / Bot Application           │
-│    (Makes strategic decisions)          │
-└────────────────┬────────────────────────┘
-                 │
-                 │ Calls SDK
-                 ▼
-┌─────────────────────────────────────────┐
-│     pkg/ragnarokSDK (Public API)        │
-│  • GetMonster()                          │
-│  • SearchMonsters()                      │
-│  • CalculateMatchup()                    │
-│  • GetMonstersDropping()                 │
-│                                          │
-│  Returns: Pure data (JSON-serializable) │
-└────────────────┬────────────────────────┘
-                 │
-                 │ Uses
-                 ▼
-┌─────────────────────────────────────────┐
-│    internal/* (Private Implementation)   │
-│                                          │
-│  ┌────────────┐  ┌────────────┐        │
-│  │ Database   │  │ Calculator │        │
-│  │            │  │            │        │
-│  │ - Loader   │  │ - Formulas │        │
-│  │ - Monsters │  │ - Damage   │        │
-│  │ - Items    │  │ - Stats    │        │
-│  └────────────┘  └────────────┘        │
-│                                          │
-│  ┌────────────┐  ┌────────────┐        │
-│  │ Search     │  │ Cache      │        │
-│  │            │  │            │        │
-│  │ - Filters  │  │ - LRU      │        │
-│  └────────────┘  └────────────┘        │
-└────────────────┬────────────────────────┘
-                 │
-                 │ Loads
-                 ▼
-┌─────────────────────────────────────────┐
-│     rAthena Database (YAML)             │
-│  ~/personal/rathena/db/re/              │
-│  • mob_db.yml                           │
-│  • item_db_equip.yml                    │
-│  • skill_db.yml                         │
-└─────────────────────────────────────────┘
-```
-
-### Core Concepts
-
-**1. SDK (Public API)**
-- Single entry point: `ragnarokSDK.SDK`
-- Stateful (holds database in memory)
-- Thread-safe for concurrent queries
-- Exposes only data queries, no business logic
-
-**2. Database Layer**
-- Loads rAthena YAML files at startup
-- Parses to strongly-typed Go structs
-- Builds indices for fast lookups
-- Supports both RE and Pre-RE modes
-
-**3. Calculator**
-- Pure functions (no state)
-- Implements official RO formulas
-- Takes character + monster → returns calculations
-- Testable in isolation
-
-**4. Search**
-- Filters over in-memory data
-- Supports complex queries (AND/OR conditions)
-- Pagination support
-- No external search engine needed
-
-**5. Cache**
-- Optional LRU cache for repeated calculations
-- Invalidates on character state change
-- Configurable size and TTL
-
----
-
-## Technology Stack
-
-### Core Dependencies
+**CRITICAL**: Always write tests before implementation.
 
 ```go
-// go.mod
-module github.com/lenaxia/ragnaDataSDK
+// ✅ CORRECT: Test first
+func TestCalculatePhysicalDamage(t *testing.T) {
+    // Arrange
+    input := calculator.DamageInput{ATK: 100, DEF: 50}
+    // Act
+    result := calculator.CalculatePhysicalDamage(input)
+    // Assert
+    if result != 50 {
+        t.Errorf("expected 50, got %d", result)
+    }
+}
 
-go 1.21
+// Then implement
+func CalculatePhysicalDamage(input DamageInput) int {
+    return input.ATK - input.DEF
+}
+```
 
-require (
-    gopkg.in/yaml.v3 v3.0.1        // YAML parsing (rAthena DB)
-    github.com/stretchr/testify v1.8.4 // Testing assertions
+### 2. Type Safety
+
+**NEVER** use `map[string]interface{}` or `interface{}` for data structures.
+
+```go
+// ❌ WRONG
+type Monster map[string]interface{}
+
+// ✅ CORRECT
+type Monster struct {
+    ID       int    `yaml:"Id"`
+    Name     string `yaml:"Name"`
+    Level    int    `yaml:"Level"`
+    HP       int    `yaml:"Hp"`
+    BaseExp  int    `yaml:"BaseExp"`
+}
+```
+
+### 3. Error Handling
+
+Use structured errors with context:
+
+```go
+// ✅ CORRECT
+type SDKError struct {
+    Op      string  // Operation that failed
+    Code    string  // Error code (ErrNotFound, ErrInvalidInput, etc.)
+    Message string  // Human-readable message
+    Err     error   // Underlying error
+}
+
+func (e *SDKError) Error() string {
+    if e.Err != nil {
+        return fmt.Sprintf("%s: %s: %v", e.Op, e.Message, e.Err)
+    }
+    return fmt.Sprintf("%s: %s", e.Op, e.Message)
+}
+
+// Usage
+if monster == nil {
+    return nil, &SDKError{
+        Op:      "GetMonsterByID",
+        Code:    ErrNotFound,
+        Message: fmt.Sprintf("monster %d not found", id),
+    }
+}
+```
+
+### 4. Pure Data API
+
+**NEVER** include recommendations or strategic advice in return values:
+
+```go
+// ❌ WRONG
+type MatchupResult struct {
+    SuccessRate float64
+    Recommendation string  // "This is a good monster to farm"
+}
+
+// ✅ CORRECT
+type MatchupResult struct {
+    SuccessRate      float64  // 0.0 to 1.0
+    TimeToKill       float64  // seconds
+    PlayerDamage     int      // damage per hit
+    MonsterDamage    int      // damage per hit
+    HitRate          float64  // 0.0 to 1.0
+}
+```
+
+### 5. Zero Technical Debt
+
+**NO** TODO comments, stub functions, or incomplete implementations in production code.
+
+```go
+// ❌ WRONG
+func CalculateMagicDamage(input DamageInput) int {
+    // TODO: Implement magic damage formula
+    return 0
+}
+
+// ✅ CORRECT - Either implement fully or don't commit
+func CalculateMagicDamage(input DamageInput) int {
+    baseDamage := input.MATK * input.SkillMultiplier
+    reduction := calculateMagicReduction(input.MDEF)
+    return applyElementModifier(baseDamage - reduction, input.Element)
+}
+```
+
+---
+
+## Common Tasks
+
+### Adding a New Feature
+
+1. **Write user story** in `docs/user-stories/epic-XX/`
+2. **Write tests** in appropriate `*_test.go` file
+3. **Implement** feature to pass tests
+4. **Update documentation** if API changes
+5. **Run full CI**: `make ci`
+
+### Adding a New Formula
+
+1. **Research formula** - reference iRO Wiki or rAthena source
+2. **Write test cases** with known inputs/outputs
+3. **Implement in appropriate package**:
+   - IRO Renewal: `internal/formulas/iro/`
+   - Pre-Renewal: `internal/formulas/classic/`
+4. **Benchmark if performance-critical**
+
+Example test:
+```go
+func TestPhysicalDamage_KnownScenario(t *testing.T) {
+    // From iRO Wiki: ATK 150 vs DEF 50 = 100 damage
+    calc := iro.NewCalculator()
+    input := iro.PhysicalDamageInput{
+        ATK: 150,
+        DEF: 50,
+        ElementModifier: 1.0,
+        SizeModifier: 1.0,
+    }
+    result := calc.CalculatePhysicalDamage(input)
+    if result != 100 {
+        t.Errorf("expected 100, got %d", result)
+    }
+}
+```
+
+### Modifying Existing Code
+
+1. **Read existing tests** to understand behavior
+2. **Add new test cases** for your changes
+3. **Modify implementation**
+4. **Ensure all tests pass**: `go test ./...`
+5. **Run linter**: `make lint`
+
+---
+
+## Code Style Guide
+
+### File Organization
+
+```go
+// Standard Go file structure:
+package calculator
+
+import (
+    // stdlib first
+    "fmt"
+    "math"
+    
+    // third-party packages
+    "github.com/example/pkg"
+    
+    // internal packages
+    "github.com/lenaxia/ragnaDataSDK/internal/types"
 )
-```
 
-**Minimal dependencies by design:**
-- Standard library for most functionality
-- YAML parser for rAthena data
-- Testify for cleaner test assertions
+// Constants
+const (
+    MaxLevel = 99
+    MinLevel = 1
+)
 
-### No External Services
+// Types
+type Calculator struct {
+    mode FormulaMode
+}
 
-- No database connections
-- No HTTP clients (except optional REST API wrapper)
-- No external APIs
-- Pure in-memory operations
+// Constructor
+func NewCalculator(mode FormulaMode) *Calculator {
+    return &Calculator{mode: mode}
+}
 
----
-
-## Development Workflow
-
-### 1. Before Starting Work
-
-```bash
-# Pull latest changes
-git pull origin main
-
-# Review relevant design docs
-ls docs/design/
-cat docs/design/YYYY-MM-DD_NN_*.md
-
-# Check user stories for current work
-ls docs/user-stories/
-cat docs/user-stories/epic-NN-*/story-NN_*.md
-
-# Review recent worklogs for context
-ls docs/worklog/
-cat docs/worklog/YYYY-MM-DD_NN_*.md
-
-# Check existing tests
-go test ./... -v
-```
-
-### 2. Implement New Feature (TDD)
-
-```bash
-# 1. Write test FIRST
-vim pkg/ragnarokSDK/search_test.go
-
-# 2. Run test (should fail)
-go test ./pkg/ragnarokSDK -run TestSearchMonsters -v
-
-# 3. Implement feature
-vim pkg/ragnarokSDK/search.go
-vim internal/search/monsters.go
-
-# 4. Run test (should pass)
-go test ./pkg/ragnarokSDK -run TestSearchMonsters -v
-
-# 5. Run all tests
-go test ./...
-
-# 6. Check coverage
-go test ./... -cover
-```
-
-### 3. Before Committing
-
-```bash
-# Format code
-go fmt ./...
-
-# Run all tests with timeout
-go test -timeout 30s ./...
-
-# Vet code
-go vet ./...
-
-# Check for race conditions (if using concurrency)
-go test -race ./...
-```
-
-### 4. Commit and Push
-
-```bash
-git add .
-git commit -m "feat: add monster search by element"
-git push origin feature/monster-search
-```
-
----
-
-## Common Commands
-
-### Testing
-
-```bash
-# Run all tests
-go test ./...
-
-# Run with timeout (detect hangs)
-go test -timeout 30s ./...
-
-# Run specific test
-go test ./pkg/ragnarokSDK -run TestGetMonster -v
-
-# Run with coverage
-go test ./... -cover
-
-# Generate coverage report
-go test ./... -coverprofile=coverage.out
-go tool cover -html=coverage.out
-
-# Run race detector
-go test -race ./...
-
-# Benchmark tests
-go test -bench=. ./internal/calculator
-```
-
-### Building
-
-```bash
-# Build SDK
-go build ./pkg/ragnarokSDK
-
-# Build CLI tool (if exists)
-go build -o analyzer ./cmd/analyzer
-
-# Install locally
-go install ./cmd/analyzer
-```
-
-### Validation
-
-```bash
-# Format code
-go fmt ./...
-
-# Vet for issues
-go vet ./...
-
-# Run linter (if golangci-lint installed)
-golangci-lint run
-
-# Check dependencies
-go mod tidy
-go mod verify
-```
-
----
-
-## Documentation Standards
-
-### Document Organization
-
-All documentation is organized under `docs/` with specific naming conventions:
-
-**Design Documents** (`docs/design/`)
-- Naming: `YYYY-MM-DD_NN_descriptive_name.md`
-- NN is the document number for that day (01, 02, 03, etc.)
-- Resets to 01 each day
-- Contains architecture decisions, technical specifications, API designs
-- Created before implementing major features
-
-**Worklog Entries** (`docs/worklog/`)
-- Naming: `YYYY-MM-DD_NN_brief_description.md`
-- NN is the entry number for that day (01, 02, 03, etc.)
-- Resets to 01 each day
-- Contains progress updates, session summaries, decisions, blockers
-- Created after completing significant work or before context switches
-
-**User Stories** (`docs/user-stories/`)
-- Organized by epic in folders: `epic-NN-name/`
-- Story files: `story-NN_description.md`
-- Each epic folder has a README.md with overview and story list
-- Stories include acceptance criteria, tasks, and status tracking
-
-**References** (`docs/references/`)
-- Read-only reference materials and archived code
-- `iro-calc/` contains original JavaScript implementation for formula reference
-
-### Godoc Comments
-
-```go
-// GetMonster retrieves complete monster data by ID or name.
-//
-// The identifier can be either:
-//   - Numeric string: "1002" (monster ID)
-//   - Name string: "Poring" (case-sensitive)
-//
-// Returns an error if the monster is not found in the database.
-//
-// Example:
-//   monster, err := sdk.GetMonster("Poring")
-//   if err != nil {
-//       // handle error
-//   }
-//   fmt.Printf("HP: %d\n", monster.HP)
-func (sdk *SDK) GetMonster(identifier string) (*MonsterInfo, error) {
+// Methods
+func (c *Calculator) AnalyzeMatchup(...) (*MatchupResult, error) {
     // implementation
 }
 ```
 
-**Rules:**
-- First sentence is a short summary
-- Use full sentences with periods
-- Document parameters, returns, and errors
-- Include usage examples for complex APIs
-- Explain units and ranges
+### Naming Conventions
 
-### README Files
+- **Exported types**: `PascalCase` (e.g., `MonsterInfo`, `MatchupResult`)
+- **Unexported types**: `camelCase` (e.g., `cacheEntry`, `searchQuery`)
+- **Constants**: `PascalCase` (e.g., `FormulaModeRenewal`)
+- **Functions**: `PascalCase` for exported, `camelCase` for private
+- **Interfaces**: `-er` suffix (e.g., `FormulaCalculator`, `DataLoader`)
 
-- `README.md` - User-facing project documentation
-- `README-LLM.md` - This file (LLM implementation guide)
-- `docs/README.md` - Documentation index
-- `docs/design/README.md` - Design document conventions
-- `docs/worklog/README.md` - Worklog conventions
-- `docs/user-stories/README.md` - User story organization
-- `docs/references/README.md` - Reference materials guide
+### Comments
 
-**Every major folder MUST have a README.md explaining its purpose and rules.**
+```go
+// ✅ CORRECT: Package-level comment
+// Package calculator provides combat analysis and matchup calculations
+// for Ragnarok Online game mechanics.
+package calculator
+
+// ✅ CORRECT: Exported function comment
+// CalculatePhysicalDamage computes physical damage dealt by an attacker
+// to a target, applying all relevant modifiers including element, size,
+// and race multipliers.
+//
+// The calculation follows iRO Renewal mechanics:
+//   damage = (ATK - DEF) * elementMod * sizeMod * raceMod
+func CalculatePhysicalDamage(input DamageInput) int {
+    // implementation
+}
+
+// ✅ CORRECT: Inline comment explaining non-obvious logic
+// Element table uses 1-indexed values (1=Neutral, 2=Water, etc.)
+// so we offset by 1 when accessing the slice
+elementMod := elementTable[element-1][targetElement-1]
+```
 
 ---
 
-## Testing Requirements
+## Testing Guidelines
 
-### Test Coverage Requirements
+### Test Structure
 
-- **Minimum:** 80% code coverage
-- **Target:** 90%+ code coverage
-- **Critical paths:** 100% coverage (formulas, calculations)
+Follow **Arrange-Act-Assert** pattern:
 
-### Test Types
-
-**1. Unit Tests**
 ```go
-// Test individual functions in isolation
-func TestCalculateATK_BasicStats(t *testing.T) {
-    char := &CharacterState{
-        BaseLevel: 10,
-        STR: 20,
+func TestSearchMonsters_ByLevel(t *testing.T) {
+    // Arrange - setup test data
+    db := setupTestDatabase(t)
+    sdk := setupTestSDK(db)
+    query := ragnarokSDK.MonsterSearchQuery{
+        MinLevel: 20,
+        MaxLevel: 30,
     }
     
-    atk := calculateATK(char)
+    // Act - execute the operation
+    results, err := sdk.SearchMonsters(query, ragnarokSDK.FormulaModeRenewal)
     
-    // ATK = (10/4) + 20 + (20/10)^2 = 2 + 20 + 4 = 26
-    assert.Equal(t, 26, atk)
-}
-```
-
-**2. Integration Tests**
-```go
-// Test full workflows with real data
-func TestItemHuntWorkflow_Scallop(t *testing.T) {
-    sdk := setupTestSDK(t)
-    
-    // 1. Find monsters that drop Scallop
-    monsters, err := sdk.GetMonstersDropping("Scallop")
-    require.NoError(t, err)
-    require.NotEmpty(t, monsters)
-    
-    // 2. Calculate matchup for first monster
-    result, err := sdk.CalculateMatchup(MatchupRequest{
-        MonsterName: monsters[0].MonsterName,
-        Character:   testCharacter,
-    })
-    require.NoError(t, err)
-    
-    // 3. Verify result structure
-    assert.Greater(t, result.SuccessRate, 0.0)
-    assert.Greater(t, result.TimeToKill, 0.0)
-}
-```
-
-**3. Formula Validation Tests**
-```go
-// Validate against known RO calculations
-func TestDamageFormula_iROwikiExample(t *testing.T) {
-    // Example from iROwiki.org/wiki/Attack
-    char := &CharacterState{
-        BaseLevel: 50,
-        STR: 60,
-        Weapon: "Stiletto",  // ATK 87
-    }
-    
-    monster := &MonsterInfo{
-        DEF: 10,
-        VIT: 20,
-    }
-    
-    damage := calculateDamage(char, monster)
-    
-    // Expected: [min, max] damage range
-    // Validate ±5% tolerance
-    assert.InDelta(t, 45, damage.Min, 2.25)
-    assert.InDelta(t, 65, damage.Max, 3.25)
-}
-```
-
-**4. Error Handling Tests**
-```go
-func TestGetMonster_NotFound(t *testing.T) {
-    sdk := setupTestSDK(t)
-    
-    _, err := sdk.GetMonster("NonexistentMonster")
-    
-    assert.Error(t, err)
-    assert.Contains(t, err.Error(), "not found")
-}
-```
-
-### Test Fixtures
-
-Store test data in `test/fixtures/`:
-- `test_monsters.yml` - Sample monsters
-- `test_items.yml` - Sample items
-- `test_drops.yml` - Sample drop tables
-
----
-
-## Success Criteria
-
-### Phase 1: Database & Lookup (Complete)
-- ✅ Load rAthena YAML files
-- ✅ Parse to Go structs
-- ✅ Implement GetMonster(), GetItem()
-- ✅ Tests pass with 80%+ coverage
-
-### Phase 2: Search (Complete)
-- ✅ SearchMonsters() with all filters
-- ✅ SearchItems() with all filters
-- ✅ Map lookups
-- ✅ Tests pass
-
-### Phase 3: Calculator (Complete)
-- ✅ Damage formulas accurate (±5%)
-- ✅ Success rate calculation
-- ✅ Time to kill estimation
-- ✅ Formula validation tests pass
-
-### Phase 4: Integration (Complete)
-- ✅ All APIs working together
-- ✅ JSON serialization working
-- ✅ Item hunt workflow end-to-end
-- ✅ Documentation complete
-
-### Production Ready
-- ✅ 90%+ test coverage
-- ✅ All formulas validated
-- ✅ Performance: <10ms per calculation
-- ✅ Memory: <100MB database load
-- ✅ Zero panics, proper error handling
-
----
-
-## Example Usage Pattern
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
-)
-
-func main() {
-    // Initialize SDK
-    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
-        RathenaDBPath: "/home/user/rathena/db",
-        Mode:          "re",
-        CacheEnabled:  true,
-    })
+    // Assert - verify results
     if err != nil {
-        panic(err)
+        t.Fatalf("unexpected error: %v", err)
+    }
+    if len(results) == 0 {
+        t.Error("expected results, got none")
+    }
+    for _, monster := range results {
+        if monster.Level < 20 || monster.Level > 30 {
+            t.Errorf("monster %s level %d outside range", monster.Name, monster.Level)
+        }
+    }
+}
+```
+
+### Test Coverage Expectations
+
+- **Critical paths**: 90-100% coverage
+- **Overall average**: 85%+ coverage
+- **Performance code**: Benchmarks required
+
+```bash
+# Check coverage
+go test -cover ./...
+
+# Generate coverage report
+go test -coverprofile=coverage.out ./...
+go tool cover -html=coverage.out
+```
+
+### Writing Benchmarks
+
+```go
+func BenchmarkCalculatePhysicalDamage(b *testing.B) {
+    calc := iro.NewCalculator()
+    input := iro.PhysicalDamageInput{
+        ATK: 150,
+        DEF: 50,
+        ElementModifier: 1.0,
+        SizeModifier: 1.0,
     }
     
-    // 1. Find monsters that drop item
-    sources, _ := sdk.GetMonstersDropping("Scallop")
-    
-    // 2. Analyze each monster
-    myChar := ragnarokSDK.CharacterState{
-        BaseLevel: 25,
-        JobClass:  "Swordman",
-        STR: 35, AGI: 20, VIT: 30,
-        Weapon: "Bastard Sword",
+    b.ResetTimer()
+    for i := 0; i < b.N; i++ {
+        calc.CalculatePhysicalDamage(input)
     }
-    
-    for _, source := range sources {
-        result, _ := sdk.CalculateMatchup(ragnarokSDK.MatchupRequest{
-            MonsterName: source.MonsterName,
-            Character:   myChar,
-        })
-        
-        fmt.Printf("%s: %.0f%% success, %.1fs kill\n",
-            source.MonsterName,
-            result.SuccessRate*100,
-            result.TimeToKill)
-    }
-    
-    // SDK returns pure data
-    // LLM decides which monster to hunt
 }
 ```
 
 ---
 
-## Additional Resources
+## Git Workflow
 
-- [Design Documents](docs/design/) - Architecture and technical specifications
-- [Work Logs](docs/worklog/) - Development progress and decisions
-- [User Stories](docs/user-stories/) - Feature requirements and epics
-- [Original iRO Calculator](docs/references/iro-calc/) - Reference implementation
-- [RO Formula Reference](https://irowiki.org/wiki/Attack)
-- [rAthena Documentation](https://github.com/rathena/rathena/wiki)
-- [Go Testing Guide](https://golang.org/doc/tutorial/add-a-test)
+### Before Committing
+
+**ALWAYS** run these commands:
+
+```bash
+make fmt      # Format code
+make lint     # Run linter
+make test     # Run tests
+```
+
+Or run all at once:
+```bash
+make ci       # Runs fmt + lint + test
+```
+
+### Pre-commit Hooks
+
+Pre-commit hooks are installed automatically via `make setup` and run:
+1. `gofmt -s` - Format code
+2. `golangci-lint` - Lint code
+3. `go test -short` - Run tests
+
+To skip hooks (not recommended):
+```bash
+git commit --no-verify
+```
+
+### Commit Messages
+
+Follow conventional commits format:
+
+```
+<type>: <description>
+
+[optional body]
+[optional footer]
+```
+
+Types:
+- `feat:` - New feature
+- `fix:` - Bug fix
+- `docs:` - Documentation changes
+- `refactor:` - Code refactoring
+- `test:` - Test additions/changes
+- `chore:` - Build/tooling changes
+
+Examples:
+```
+feat: add spawn location filtering to monster search
+
+Implements US-X.X requirement for filtering monsters
+by spawn map and spawn count.
+
+fix: correct element modifier calculation for Ghost element
+
+The ghost vs ghost matchup was returning incorrect values.
+Fixed by using proper element table index.
+```
 
 ---
 
-**Remember:** This SDK provides facts. The LLM provides strategy.
+## Common Pitfalls
+
+### ❌ Don't Forget Mode Parameter
+
+Most SDK methods require a `FormulaMode` parameter:
+
+```go
+// ❌ WRONG - missing mode
+monster, err := sdk.GetMonsterByName("Poring")
+
+// ✅ CORRECT
+monster, err := sdk.GetMonsterByName("Poring", ragnarokSDK.FormulaModeRenewal)
+```
+
+### ❌ Don't Use Float for Game Stats
+
+Game stats are integers - using floats introduces rounding errors:
+
+```go
+// ❌ WRONG
+type Stats struct {
+    STR float64
+    AGI float64
+}
+
+// ✅ CORRECT
+type Stats struct {
+    STR int
+    AGI int
+}
+```
+
+### ❌ Don't Ignore Errors
+
+Always handle errors explicitly:
+
+```go
+// ❌ WRONG
+monster, _ := sdk.GetMonsterByID(1002, mode)
+
+// ✅ CORRECT
+monster, err := sdk.GetMonsterByID(1002, mode)
+if err != nil {
+    return fmt.Errorf("failed to get monster: %w", err)
+}
+```
+
+### ❌ Don't Modify Shared Data
+
+The SDK is designed for concurrent read access:
+
+```go
+// ❌ WRONG - modifying returned data
+monster, _ := sdk.GetMonsterByID(1002, mode)
+monster.HP = 9999  // Modifies cached data!
+
+// ✅ CORRECT - copy if you need to modify
+monster, _ := sdk.GetMonsterByID(1002, mode)
+modifiedMonster := *monster
+modifiedMonster.HP = 9999
+```
+
+---
+
+## Formula References
+
+### Primary Sources
+
+1. **iRO Wiki**: https://irowiki.org/wiki/Attack
+   - Physical damage formulas
+   - ASPD calculations
+   - Element tables
+
+2. **rAthena Source**: https://github.com/rathena/rathena
+   - `src/map/battle.cpp` - Combat calculations
+   - `src/map/status.cpp` - Stat calculations
+   - `src/map/mob.cpp` - Monster behavior
+
+3. **Divine Pride**: https://www.divine-pride.net/
+   - Database verification
+   - Drop rates
+   - Spawn data
+
+### Formula Mode Differences
+
+**Renewal (Post-EP 13.1)**:
+- ATK = StatusATK + WeaponATK
+- DEF = HardDEF + SoftDEF
+- Weapon level affects damage
+- New ASPD formula
+
+**Pre-Renewal (Classic)**:
+- ATK = (StatusATK + WeaponATK) * 2
+- DEF subtractive only
+- Simpler ASPD calculation
+
+---
+
+## Performance Guidelines
+
+### Target Benchmarks
+
+- Monster/Item lookup: < 1ms
+- Search operations: < 100ms
+- Combat analysis: < 5ms
+- Cached reads: < 1ms
+
+### Optimization Tips
+
+1. **Use caching** for repeated lookups
+2. **Pre-compute** values in constructors
+3. **Avoid allocations** in hot paths
+4. **Use integer math** instead of float where possible
+
+Example:
+```go
+// ✅ GOOD - pre-computed multiplier
+type Calculator struct {
+    elementTable [10][10]float64  // Computed once
+}
+
+// ✅ GOOD - integer math
+damage := (atk * 100 / def)  // Returns integer
+
+// ❌ BAD - repeated allocation
+for _, monster := range monsters {
+    table := loadElementTable()  // Loads every iteration!
+}
+```
+
+---
+
+## Debugging Tips
+
+### Enable Debug Logging
+
+```go
+sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+    // ... other config
+    Logger: ragnarokSDK.LoggerConfig{
+        Level: "debug",
+        Output: os.Stderr,
+    },
+})
+```
+
+### Use Test Helpers
+
+```go
+// Use test builders for complex objects
+monster := test.NewMonsterBuilder().
+    WithID(1002).
+    WithName("Poring").
+    WithLevel(1).
+    WithHP(50).
+    Build()
+```
+
+### Print Intermediate Values
+
+```go
+// Useful for debugging formulas
+t.Logf("ATK=%d DEF=%d Mod=%.2f Result=%d", 
+    atk, def, modifier, result)
+```
+
+---
+
+## Release Process
+
+Releases are automated via GitHub Actions when tags are pushed:
+
+```bash
+# Create and push tag
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+The workflow will:
+1. Run full test suite
+2. Build binaries for all platforms
+3. Bundle rAthena database
+4. Create GitHub release with artifacts
+
+---
+
+## Support & Resources
+
+### Documentation
+- [README.md](README.md) - User-facing documentation
+- [PROJECT_STATUS.md](PROJECT_STATUS.md) - Complete project metrics
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Contribution guidelines
+- [docs/design/](docs/design/) - Design documents
+- [docs/user-stories/](docs/user-stories/) - Feature specifications
+
+### Getting Help
+- Check [examples/](examples/) directory
+- Read existing tests for usage patterns
+- Review [API documentation](https://pkg.go.dev/github.com/lenaxia/ragnaDataSDK)
+
+### Making Changes
+1. Read relevant user story in `docs/user-stories/`
+2. Check existing tests for patterns
+3. Write tests first (TDD)
+4. Implement feature
+5. Run `make ci` before committing
+6. Push and let CI validate
+
+---
+
+## Quick Command Reference
+
+```bash
+# Development
+make setup          # One-time setup (installs tools & hooks)
+make fmt            # Format code
+make lint           # Run linter
+make test           # Run all tests
+make ci             # Run full CI locally (fmt + lint + test)
+
+# Building
+make build          # Build CLI tool
+make build-all      # Build for all platforms
+
+# Testing
+go test ./...                    # All tests
+go test -short ./...             # Skip slow tests
+go test -race ./...              # Race detector
+go test -cover ./...             # With coverage
+go test -bench=. ./internal/...  # Benchmarks
+
+# Running CLI
+./bin/ragnadata monster Poring --db ~/rathena/db
+./bin/ragnadata --help
+```
+
+---
+
+## Final Checklist
+
+Before submitting changes, verify:
+
+- [ ] Tests written before implementation (TDD)
+- [ ] All tests passing (`go test ./...`)
+- [ ] Code formatted (`make fmt`)
+- [ ] Linter passing (`make lint`)
+- [ ] No `TODO` comments in production code
+- [ ] All functions have godoc comments
+- [ ] Error handling is explicit
+- [ ] Types are strongly-typed (no `interface{}`)
+- [ ] Performance benchmarks added if needed
+- [ ] Documentation updated if API changed
+
+---
+
+**Remember**: This is a pure data API. Return facts, not opinions. Let the consumer make strategic decisions.
