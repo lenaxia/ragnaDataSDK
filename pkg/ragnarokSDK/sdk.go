@@ -520,9 +520,9 @@ func (s *SDK) convertMonster(m *database.Monster, mode FormulaMode) *MonsterInfo
 	// The AI field maps to mode bitmasks that define monster behavior
 	if m.Ai != "" {
 		var aiNum int
-		fmt.Sscanf(m.Ai, "%d", &aiNum)
-		if aiNum == 0 {
-			fmt.Sscanf(m.Ai, "%x", &aiNum)
+		if _, err := fmt.Sscanf(m.Ai, "%d", &aiNum); err != nil || aiNum == 0 {
+			// Try parsing as hex if decimal parse failed or resulted in 0
+			_, _ = fmt.Sscanf(m.Ai, "%x", &aiNum)
 		}
 
 		// Map AI codes to mode bitmasks (from rAthena source)

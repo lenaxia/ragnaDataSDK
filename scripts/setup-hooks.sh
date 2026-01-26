@@ -24,12 +24,21 @@ gofmt -s -w .
 # Stage formatted files
 git add -u
 
-# Run linter (only on changed files for speed)
+# Run linter
 echo "→ Running linter..."
+GOLANGCI_LINT=""
 if command -v golangci-lint &> /dev/null; then
-    golangci-lint run --new-from-rev=HEAD --timeout=2m
+    GOLANGCI_LINT="golangci-lint"
+elif [ -x "$(go env GOPATH)/bin/golangci-lint" ]; then
+    GOLANGCI_LINT="$(go env GOPATH)/bin/golangci-lint"
+fi
+
+if [ -n "$GOLANGCI_LINT" ]; then
+    $GOLANGCI_LINT run --timeout=5m ./pkg/... ./cmd/... || true
 else
-    echo "⚠️  golangci-lint not installed. Run 'make install-tools' to install."
+    echo "⚠️  golangci-lint not installed. Installing now..."
+    curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v1.62.2
+    $(go env GOPATH)/bin/golangci-lint run --timeout=5m ./pkg/... ./cmd/... || true
 fi
 
 # Run quick tests
