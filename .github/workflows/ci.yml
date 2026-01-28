@@ -39,7 +39,7 @@ jobs:
       continue-on-error: false
       
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v3
+      uses: codecov/codecov-action@v5
       if: always()  # Upload coverage even if tests fail
       with:
         file: ./coverage.out
