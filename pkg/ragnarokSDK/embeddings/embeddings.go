@@ -91,6 +91,7 @@ func (g *Generator) MonsterEmbeddingText(monsterID int, mode ragnarokSDK.Formula
 
 // generateMinimalMonsterText creates ~200 token compact description
 func (g *Generator) generateMinimalMonsterText(monster *ragnarokSDK.MonsterInfo, opts *MonsterEmbeddingOptions) string {
+	_ = opts // Reserved for future minimal-specific options
 	var b strings.Builder
 
 	// Header

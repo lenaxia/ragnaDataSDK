@@ -9,6 +9,7 @@ import (
 
 // initTestSDK creates a test SDK instance for examples.
 // In production, use your own rAthena database path.
+// Note: SDK initialization is slow (2-5s) due to YAML parsing.
 func initTestSDK() *ragnarokSDK.SDK {
 	sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
 		RathenaDBPath: "../../test/fixtures",
