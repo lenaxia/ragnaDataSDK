@@ -5,7 +5,7 @@ import (
 	"strconv"
 
 	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/commands/output"
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 	"github.com/spf13/cobra"
 )
 
@@ -31,7 +31,7 @@ Examples:
 
 func runSpawnsCommand(cmd *cobra.Command, args []string) error {
 	identifier := args[0]
-	mode := ragnarokSDK.FormulaMode(getCurrentMode())
+	mode := ragnadata.FormulaMode(getCurrentMode())
 
 	// Get monster to validate it exists and get ID
 	var monsterID int

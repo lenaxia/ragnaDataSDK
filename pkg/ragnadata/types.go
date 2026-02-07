@@ -1,4 +1,4 @@
-// Package ragnarokSDK provides public data types for Ragnarok Online game data and combat calculations.
+// Package ragnadata provides public data types for Ragnarok Online game data and combat calculations.
 //
 // This file contains all public data types exposed by the SDK API.
 // Types are organized into logical groups:
@@ -8,7 +8,7 @@
 //   - Character Types
 //   - Combat Analysis Types
 //   - Search Query Types
-package ragnarokSDK
+package ragnadata
 
 import "time"
 
@@ -42,11 +42,11 @@ const (
 //
 // Example:
 //
-//	config := ragnarokSDK.Config{
+//	config := ragnadata.Config{
 //		RathenaDBPath: "/path/to/rathena/db",
-//		Mode:          ragnarokSDK.FormulaModeRenewal,
+//		Mode:          ragnadata.FormulaModeRenewal,
 //		Region:        "iro",
-//		Cache: ragnarokSDK.CacheConfig{
+//		Cache: ragnadata.CacheConfig{
 //			Enabled: true,
 //			MaxSize: 1000,
 //		},
@@ -107,8 +107,8 @@ type CacheConfig struct {
 //
 // Use this as a starting point and customize as needed:
 //
-//	config := ragnarokSDK.DefaultConfig("/path/to/rathena/db")
-//	config.Mode = ragnarokSDK.FormulaModeClassic // Override mode
+//	config := ragnadata.DefaultConfig("/path/to/rathena/db")
+//	config.Mode = ragnadata.FormulaModeClassic // Override mode
 func DefaultConfig(rathenaDBPath string) Config {
 	return Config{
 		RathenaDBPath: rathenaDBPath,
@@ -556,15 +556,15 @@ type ItemInfo struct {
 //
 // Example:
 //
-//	char := ragnarokSDK.CharacterInput{
+//	char := ragnadata.CharacterInput{
 //		BaseLevel: 25,
 //		JobLevel:  15,
 //		JobClass:  "Swordman",
 //		STR: 35, AGI: 20, VIT: 25,
 //		INT: 1,  DEX: 25, LUK: 1,
 //		MaxHP: 1200,
-//		Equipment: ragnarokSDK.EquipmentInput{
-//			Weapon: &ragnarokSDK.ItemInput{ID: 1104}, // Falchion
+//		Equipment: ragnadata.EquipmentInput{
+//			Weapon: &ragnadata.ItemInput{ID: 1104}, // Falchion
 //		},
 //	}
 type CharacterInput struct {
@@ -691,7 +691,7 @@ type ItemInput struct {
 //
 // Example usage:
 //
-//	result, err := sdk.AnalyzeMatchup(char, 1002, ragnarokSDK.FormulaModeRenewal)
+//	result, err := sdk.AnalyzeMatchup(char, 1002, ragnadata.FormulaModeRenewal)
 //	fmt.Printf("Success Rate: %.1f%%\n", result.SuccessRate*100)
 //	fmt.Printf("Time to Kill: %.1fs\n", result.TimeToKill)
 type MatchupResult struct {
@@ -832,7 +832,7 @@ type SuitableMonster struct {
 //
 // Example:
 //
-//	query := ragnarokSDK.MonsterSearchQuery{
+//	query := ragnadata.MonsterSearchQuery{
 //		MinLevel: 10,
 //		MaxLevel: 30,
 //		Elements: []string{"Fire"},
@@ -1054,7 +1054,7 @@ type MonsterDropSource struct {
 //
 // Example:
 //
-//	criteria := ragnarokSDK.SuitabilityCriteria{
+//	criteria := ragnadata.SuitabilityCriteria{
 //		MinSuccessRate: 0.80,
 //		MaxTimeToKill:  20.0,
 //		MaxResults:     10,

@@ -3,16 +3,16 @@ package embeddings_test
 import (
 	"testing"
 
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK/embeddings"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata/embeddings"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func TestNewGenerator(t *testing.T) {
 	// Create SDK with test fixtures
-	config := ragnarokSDK.DefaultConfig("../../../test/fixtures")
-	sdk, err := ragnarokSDK.NewSDK(config)
+	config := ragnadata.DefaultConfig("../../../test/fixtures")
+	sdk, err := ragnadata.NewSDK(config)
 	require.NoError(t, err)
 	defer sdk.Close()
 
@@ -23,8 +23,8 @@ func TestNewGenerator(t *testing.T) {
 
 func TestMonsterEmbeddingText_Minimal(t *testing.T) {
 	// Setup
-	config := ragnarokSDK.DefaultConfig("../../../test/fixtures")
-	sdk, err := ragnarokSDK.NewSDK(config)
+	config := ragnadata.DefaultConfig("../../../test/fixtures")
+	sdk, err := ragnadata.NewSDK(config)
 	require.NoError(t, err)
 	defer sdk.Close()
 
@@ -36,7 +36,7 @@ func TestMonsterEmbeddingText_Minimal(t *testing.T) {
 		IncludeDrops: false,
 	}
 
-	text, err := generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, options)
+	text, err := generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, options)
 
 	// Assertions
 	require.NoError(t, err)
@@ -53,15 +53,15 @@ func TestMonsterEmbeddingText_Minimal(t *testing.T) {
 
 func TestMonsterEmbeddingText_Standard(t *testing.T) {
 	// Setup
-	config := ragnarokSDK.DefaultConfig("../../../test/fixtures")
-	sdk, err := ragnarokSDK.NewSDK(config)
+	config := ragnadata.DefaultConfig("../../../test/fixtures")
+	sdk, err := ragnadata.NewSDK(config)
 	require.NoError(t, err)
 	defer sdk.Close()
 
 	generator := embeddings.NewGenerator(sdk)
 
 	// Test Poring with standard verbosity (default)
-	text, err := generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, nil)
+	text, err := generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, nil)
 
 	// Assertions
 	require.NoError(t, err)
@@ -85,8 +85,8 @@ func TestMonsterEmbeddingText_Standard(t *testing.T) {
 
 func TestMonsterEmbeddingText_WithDrops(t *testing.T) {
 	// Setup
-	config := ragnarokSDK.DefaultConfig("../../../test/fixtures")
-	sdk, err := ragnarokSDK.NewSDK(config)
+	config := ragnadata.DefaultConfig("../../../test/fixtures")
+	sdk, err := ragnadata.NewSDK(config)
 	require.NoError(t, err)
 	defer sdk.Close()
 
@@ -99,7 +99,7 @@ func TestMonsterEmbeddingText_WithDrops(t *testing.T) {
 		MaxDrops:     5,
 	}
 
-	text, err := generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, options)
+	text, err := generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, options)
 
 	// Assertions
 	require.NoError(t, err)
@@ -110,8 +110,8 @@ func TestMonsterEmbeddingText_WithDrops(t *testing.T) {
 
 func TestMonsterEmbeddingText_Detailed(t *testing.T) {
 	// Setup
-	config := ragnarokSDK.DefaultConfig("../../../test/fixtures")
-	sdk, err := ragnarokSDK.NewSDK(config)
+	config := ragnadata.DefaultConfig("../../../test/fixtures")
+	sdk, err := ragnadata.NewSDK(config)
 	require.NoError(t, err)
 	defer sdk.Close()
 
@@ -124,7 +124,7 @@ func TestMonsterEmbeddingText_Detailed(t *testing.T) {
 		MaxDrops:     10,
 	}
 
-	text, err := generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, options)
+	text, err := generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, options)
 
 	// Assertions
 	require.NoError(t, err)
@@ -142,15 +142,15 @@ func TestMonsterEmbeddingText_Detailed(t *testing.T) {
 
 func TestMonsterEmbeddingText_NotFound(t *testing.T) {
 	// Setup
-	config := ragnarokSDK.DefaultConfig("../../../test/fixtures")
-	sdk, err := ragnarokSDK.NewSDK(config)
+	config := ragnadata.DefaultConfig("../../../test/fixtures")
+	sdk, err := ragnadata.NewSDK(config)
 	require.NoError(t, err)
 	defer sdk.Close()
 
 	generator := embeddings.NewGenerator(sdk)
 
 	// Test with non-existent monster ID
-	text, err := generator.MonsterEmbeddingText(999999, ragnarokSDK.FormulaModeRenewal, nil)
+	text, err := generator.MonsterEmbeddingText(999999, ragnadata.FormulaModeRenewal, nil)
 
 	// Should error
 	assert.Error(t, err)
@@ -159,8 +159,8 @@ func TestMonsterEmbeddingText_NotFound(t *testing.T) {
 
 func TestMonsterEmbeddingText_MultipleMonsters(t *testing.T) {
 	// Setup
-	config := ragnarokSDK.DefaultConfig("../../../test/fixtures")
-	sdk, err := ragnarokSDK.NewSDK(config)
+	config := ragnadata.DefaultConfig("../../../test/fixtures")
+	sdk, err := ragnadata.NewSDK(config)
 	require.NoError(t, err)
 	defer sdk.Close()
 
@@ -170,7 +170,7 @@ func TestMonsterEmbeddingText_MultipleMonsters(t *testing.T) {
 	monsterIDs := []int{1002, 1007, 1113} // Poring, Fabre, Drops
 
 	for _, id := range monsterIDs {
-		text, err := generator.MonsterEmbeddingText(id, ragnarokSDK.FormulaModeRenewal, nil)
+		text, err := generator.MonsterEmbeddingText(id, ragnadata.FormulaModeRenewal, nil)
 		require.NoError(t, err)
 		assert.NotEmpty(t, text)
 		assert.Contains(t, text, "Monster")
@@ -181,8 +181,8 @@ func TestMonsterEmbeddingText_MultipleMonsters(t *testing.T) {
 
 // Benchmark embedding text generation
 func BenchmarkMonsterEmbeddingText_Minimal(b *testing.B) {
-	config := ragnarokSDK.DefaultConfig("../../../test/fixtures")
-	sdk, _ := ragnarokSDK.NewSDK(config)
+	config := ragnadata.DefaultConfig("../../../test/fixtures")
+	sdk, _ := ragnadata.NewSDK(config)
 	defer sdk.Close()
 
 	generator := embeddings.NewGenerator(sdk)
@@ -192,19 +192,19 @@ func BenchmarkMonsterEmbeddingText_Minimal(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		_, _ = generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, options)
+		_, _ = generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, options)
 	}
 }
 
 func BenchmarkMonsterEmbeddingText_Standard(b *testing.B) {
-	config := ragnarokSDK.DefaultConfig("../../../test/fixtures")
-	sdk, _ := ragnarokSDK.NewSDK(config)
+	config := ragnadata.DefaultConfig("../../../test/fixtures")
+	sdk, _ := ragnadata.NewSDK(config)
 	defer sdk.Close()
 
 	generator := embeddings.NewGenerator(sdk)
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		_, _ = generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, nil)
+		_, _ = generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, nil)
 	}
 }

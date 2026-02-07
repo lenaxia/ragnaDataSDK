@@ -119,10 +119,10 @@ Matchup analysis is the core combat calculation feature. It answers critical que
 
 ### Step 1: Define Input/Output Types
 
-**File:** `pkg/ragnarokSDK/types.go`
+**File:** `pkg/ragnadata/types.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 // CharacterInput specifies character state for matchup analysis
 type CharacterInput struct {
@@ -181,10 +181,10 @@ type DamageRange struct {
 
 ### Step 2: Implement Matchup Analysis
 
-**File:** `pkg/ragnarokSDK/matchup_api.go`
+**File:** `pkg/ragnadata/matchup_api.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import (
     "fmt"
@@ -342,7 +342,7 @@ func generateMatchupCacheKey(char CharacterInput, monsterID int) string {
 
 ### Unit Tests (Target: 95%+ coverage)
 
-**File:** `pkg/ragnarokSDK/matchup_api_test.go`
+**File:** `pkg/ragnadata/matchup_api_test.go`
 
 ```go
 func TestAnalyzeMatchup_Success(t *testing.T) {
@@ -405,7 +405,7 @@ func TestAnalyzeMatchup_MonsterNotFound(t *testing.T) {
 ### Example 1: Basic Matchup
 
 ```go
-char := ragnarokSDK.CharacterInput{
+char := ragnadata.CharacterInput{
     BaseLevel: 25,
     JobLevel:  15,
     STR: 35, AGI: 20, VIT: 25,

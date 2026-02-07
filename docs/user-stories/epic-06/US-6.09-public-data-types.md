@@ -49,7 +49,7 @@ Public data types are the foundation of the SDK API. They must be:
 
 ### Functional Requirements
 
-- [ ] **AC1:** All public types defined in `pkg/ragnarokSDK/types.go`
+- [ ] **AC1:** All public types defined in `pkg/ragnadata/types.go`
   - MonsterInfo, ItemInfo
   - CharacterInput, MatchupResult
   - MonsterDropInfo, SuitableMonster
@@ -104,11 +104,11 @@ Public data types are the foundation of the SDK API. They must be:
 
 ### Step 1: Package Documentation
 
-**File:** `pkg/ragnarokSDK/doc.go`
+**File:** `pkg/ragnadata/doc.go`
 
 ```go
 /*
-Package ragnarokSDK provides a pure data API for Ragnarok Online combat analysis.
+Package ragnadata provides a pure data API for Ragnarok Online combat analysis.
 
 This SDK loads rAthena database files and performs combat calculations without
 making recommendations or strategic decisions. It returns factual data for
@@ -118,11 +118,11 @@ LLM-based decision making.
 
 Initialize the SDK with configuration:
 
-    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+    sdk, err := ragnadata.NewSDK(ragnadata.Config{
         RathenaDBPath: "/path/to/rathena/db",
         Mode:          "re",      // Renewal mode
         Region:        "iro",     // iRO formulas
-        Cache: ragnarokSDK.CacheConfig{
+        Cache: ragnadata.CacheConfig{
             Enabled: true,
             MaxSize: 1000,
         },
@@ -151,7 +151,7 @@ Look up items by ID, name, or Aegis name:
 
 Search monsters with filters:
 
-    results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+    results, err := sdk.SearchMonsters(ragnadata.MonsterSearchQuery{
         MinLevel: 10,
         MaxLevel: 20,
         Element:  "Fire",
@@ -163,7 +163,7 @@ Search monsters with filters:
 
 Search items with filters:
 
-    weapons, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
+    weapons, err := sdk.SearchItems(ragnadata.ItemSearchQuery{
         Type:      "Weapon",
         SubType:   "Dagger",
         MinAttack: 30,
@@ -181,7 +181,7 @@ Find monsters that drop a specific item:
 
 Analyze combat between character and monster:
 
-    char := ragnarokSDK.CharacterInput{
+    char := ragnadata.CharacterInput{
         BaseLevel: 25,
         JobLevel:  15,
         STR: 35, AGI: 20, VIT: 25,
@@ -199,7 +199,7 @@ Analyze combat between character and monster:
 
 Find monsters suitable for farming:
 
-    suitable, err := sdk.FindSuitableMonsters(char, ragnarokSDK.SuitabilityCriteria{
+    suitable, err := sdk.FindSuitableMonsters(char, ragnadata.SuitabilityCriteria{
         MinSuccessRate: 0.80,
         MaxTimeToKill:  20.0,
         MaxResults:     10,
@@ -234,7 +234,7 @@ All methods return errors for invalid inputs:
 
     monster, err := sdk.GetMonsterByID(99999)
     if err != nil {
-        if errors.Is(err, ragnarokSDK.ErrMonsterNotFound) {
+        if errors.Is(err, ragnadata.ErrMonsterNotFound) {
             // Handle not found
         }
         // Handle other errors
@@ -246,7 +246,7 @@ All public types are JSON-serializable:
 
     jsonData, err := json.Marshal(monster)
     
-    var decoded ragnarokSDK.MonsterInfo
+    var decoded ragnadata.MonsterInfo
     err = json.Unmarshal(jsonData, &decoded)
 
 # Thread Safety
@@ -276,15 +276,15 @@ The SDK returns ONLY factual data, never recommendations:
 
 Strategic decisions are left to the LLM consumer.
 */
-package ragnarokSDK
+package ragnadata
 ```
 
 ### Step 2: Core Data Types
 
-**File:** `pkg/ragnarokSDK/types.go`
+**File:** `pkg/ragnadata/types.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 // MonsterInfo contains complete monster data.
 //
@@ -475,10 +475,10 @@ type SuitableMonster struct {
 
 ### Step 3: Query Types
 
-**File:** `pkg/ragnarokSDK/queries.go`
+**File:** `pkg/ragnadata/queries.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 // MonsterSearchQuery specifies monster search criteria.
 //
@@ -576,7 +576,7 @@ type SuitabilityCriteria struct {
 
 ### Unit Tests
 
-**File:** `pkg/ragnarokSDK/types_test.go`
+**File:** `pkg/ragnadata/types_test.go`
 
 ```go
 func TestMonsterInfo_JSONSerialization(t *testing.T) {

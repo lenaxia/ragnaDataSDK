@@ -158,11 +158,11 @@ Found 20 monster(s):
 Demonstrates key SDK features:
 ```go
 // SDK Initialization
-sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+sdk, err := ragnadata.NewSDK(ragnadata.Config{
     RathenaDBPath: dbPath,
-    Mode:          ragnarokSDK.FormulaModeRenewal,
+    Mode:          ragnadata.FormulaModeRenewal,
     Region:        "iro",
-    Cache: ragnarokSDK.CacheConfig{
+    Cache: ragnadata.CacheConfig{
         Enabled: true,
         MaxSize: 1000,
     },

@@ -98,19 +98,19 @@ matchesPattern("Guide", "*guide")                 // true
 - Uses `sdk.GetNPCsByCategory()` when category filter is provided (O(1) lookup)
 - Only calls `sdk.GetAllNPCs()` when wildcard search has no filters
 
-#### 4. `getAllNPCs() []*ragnarokSDK.NPCInfo`
+#### 4. `getAllNPCs() []*ragnadata.NPCInfo`
 **Purpose:** Retrieve all NPCs from the SDK.
 
 **Implementation:**
 ```go
-func (t *SearchTool) getAllNPCs() []*ragnarokSDK.NPCInfo {
+func (t *SearchTool) getAllNPCs() []*ragnadata.NPCInfo {
     return t.sdk.GetAllNPCs()
 }
 ```
 
 Uses the SDK's built-in `GetAllNPCs()` method for efficiency.
 
-#### 5. `printNPCList(npcs []*ragnarokSDK.NPCInfo, description string)`
+#### 5. `printNPCList(npcs []*ragnadata.NPCInfo, description string)`
 **Purpose:** Reusable NPC list printer with consistent formatting.
 
 **Features:**
@@ -461,7 +461,7 @@ All acceptance criteria met:
 
 ## References
 
-- **SDK API:** `pkg/ragnarokSDK/npc_lookup.go`
+- **SDK API:** `pkg/ragnadata/npc_lookup.go`
 - **NPC Loader:** `internal/database/npc_loader.go`
 - **Readline Library:** https://github.com/chzyer/readline
 - **User Story:** EPIC-07 (CLI Examples and Deployment)

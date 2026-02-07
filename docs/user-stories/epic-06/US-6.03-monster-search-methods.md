@@ -110,10 +110,10 @@ Monster search enables filtering the monster database by multiple criteria simul
 
 ### Step 1: Define Search Query Type
 
-**File:** `pkg/ragnarokSDK/queries.go`
+**File:** `pkg/ragnadata/queries.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 // MonsterSearchQuery specifies monster search criteria
 type MonsterSearchQuery struct {
@@ -147,7 +147,7 @@ type MonsterSearchQuery struct {
 
 ### Step 2: Implement Search Method
 
-**File:** `pkg/ragnarokSDK/monster_api.go`
+**File:** `pkg/ragnadata/monster_api.go`
 
 ```go
 // SearchMonsters searches for monsters matching the given criteria
@@ -334,7 +334,7 @@ func sortMonsters(monsters []MonsterInfo, sortBy, sortOrder string) {
 
 ### Unit Tests (Target: 95%+ coverage)
 
-**File:** `pkg/ragnarokSDK/monster_search_test.go`
+**File:** `pkg/ragnadata/monster_search_test.go`
 
 ```go
 func TestSearchMonsters_NoFilters(t *testing.T) {
@@ -480,7 +480,7 @@ func BenchmarkSearchMonsters_FullScan(b *testing.B) {
 ### Example 1: Find Low-Level Monsters
 
 ```go
-results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+results, err := sdk.SearchMonsters(ragnadata.MonsterSearchQuery{
     MinLevel: 1,
     MaxLevel: 10,
     SortBy:   "base_exp",
@@ -497,7 +497,7 @@ for _, monster := range results {
 ### Example 2: Find Fire Demons
 
 ```go
-results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+results, err := sdk.SearchMonsters(ragnadata.MonsterSearchQuery{
     Element: "Fire",
     Race:    "Demon",
     MinLevel: 30,
@@ -509,7 +509,7 @@ results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
 
 ```go
 isBoss := true
-results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+results, err := sdk.SearchMonsters(ragnadata.MonsterSearchQuery{
     IsBoss:   &isBoss,
     SortBy:   "hp",
     SortOrder: "desc",

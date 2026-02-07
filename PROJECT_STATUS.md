@@ -128,7 +128,7 @@ ragnaDataSDK is a **complete and production-ready** Go library and CLI tool for 
 **Status:** 200+ tests passing, 90%+ coverage
 
 **Implemented:**
-- Clean, type-safe public API in `pkg/ragnarokSDK/`
+- Clean, type-safe public API in `pkg/ragnadata/`
 - Monster/item lookup by ID, name, or AegisName
 - NPC lookup and search (7,853 NPCs loaded)
 - Combat matchup analysis
@@ -138,13 +138,13 @@ ragnaDataSDK is a **complete and production-ready** Go library and CLI tool for 
 - Dual-mode support (RE/Pre-RE) throughout
 
 **Key Files:**
-- `pkg/ragnarokSDK/sdk.go` - Main SDK interface
-- `pkg/ragnarokSDK/monster.go` - Monster operations
-- `pkg/ragnarokSDK/item.go` - Item operations
-- `pkg/ragnarokSDK/npc_lookup.go` - NPC operations (new)
-- `pkg/ragnarokSDK/matchup.go` - Combat analysis
-- `pkg/ragnarokSDK/search.go` - Search operations
-- `pkg/ragnarokSDK/drops.go` - Drop queries
+- `pkg/ragnadata/sdk.go` - Main SDK interface
+- `pkg/ragnadata/monster.go` - Monster operations
+- `pkg/ragnadata/item.go` - Item operations
+- `pkg/ragnadata/npc_lookup.go` - NPC operations (new)
+- `pkg/ragnadata/matchup.go` - Combat analysis
+- `pkg/ragnadata/search.go` - Search operations
+- `pkg/ragnadata/drops.go` - Drop queries
 - `internal/database/npc_loader.go` - NPC loader (325 lines)
 - `internal/database/npc_loader_test.go` - NPC tests (316 lines, 11 tests)
 
@@ -300,7 +300,7 @@ internal/cache          100.0% of statements
 internal/formulas/iro   100.0% of statements
 internal/calculator      91.5% of statements
 internal/database        78.4% of statements
-pkg/ragnarokSDK          90%+ of statements
+pkg/ragnadata          90%+ of statements
 cmd/ragnadata/commands  82.6% of statements
 ```
 
@@ -329,7 +329,7 @@ ragnaDataSDK/
 ├── cmd/ragnadata/           # CLI tool (Epic 7)
 │   ├── commands/             # CLI commands
 │   └── examples/             # Usage examples
-├── pkg/ragnarokSDK/          # Public SDK API (Epic 6)
+├── pkg/ragnadata/          # Public SDK API (Epic 6)
 ├── internal/
 │   ├── database/             # Database loading (Epic 1)
 │   ├── formulas/
@@ -480,11 +480,11 @@ go get github.com/lenaxia/ragnaDataSDK
 ```
 
 ```go
-import "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+import "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 
-sdk, _ := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+sdk, _ := ragnadata.NewSDK(ragnadata.Config{
     RathenaDBPath: "/path/to/rathena/db",
-    Mode:          ragnarokSDK.FormulaModeRenewal,
+    Mode:          ragnadata.FormulaModeRenewal,
 })
 defer sdk.Close()
 

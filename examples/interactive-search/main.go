@@ -10,7 +10,7 @@ import (
 	"strings"
 
 	"github.com/chzyer/readline"
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 const banner = `
@@ -21,7 +21,7 @@ const banner = `
 `
 
 type SearchTool struct {
-	sdk  *ragnarokSDK.SDK
+	sdk  *ragnadata.SDK
 	mode string
 	rl   *readline.Instance
 }
@@ -38,11 +38,11 @@ func main() {
 	}
 
 	fmt.Println("Loading database...")
-	sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+	sdk, err := ragnadata.NewSDK(ragnadata.Config{
 		RathenaDBPath: *dbPath,
-		Mode:          ragnarokSDK.FormulaMode(*mode),
+		Mode:          ragnadata.FormulaMode(*mode),
 		Region:        "iro",
-		Cache: ragnarokSDK.CacheConfig{
+		Cache: ragnadata.CacheConfig{
 			Enabled: true,
 			MaxSize: 1000,
 		},
@@ -260,7 +260,7 @@ func (t *SearchTool) searchMonster(args []string) {
 		return
 	}
 
-	mode := ragnarokSDK.FormulaMode(t.mode)
+	mode := ragnadata.FormulaMode(t.mode)
 
 	// Check if first arg is a direct lookup (no colon)
 	if !strings.Contains(args[0], ":") {
@@ -270,7 +270,7 @@ func (t *SearchTool) searchMonster(args []string) {
 	}
 
 	// Parse filters
-	query := ragnarokSDK.MonsterSearchQuery{
+	query := ragnadata.MonsterSearchQuery{
 		Limit: 20,
 	}
 
@@ -333,7 +333,7 @@ func (t *SearchTool) searchMonster(args []string) {
 	}
 }
 
-func (t *SearchTool) lookupMonster(name string, mode ragnarokSDK.FormulaMode) {
+func (t *SearchTool) lookupMonster(name string, mode ragnadata.FormulaMode) {
 	monster, err := t.sdk.GetMonsterByName(name, mode)
 	if err != nil {
 		fmt.Printf("Monster not found: %s\n", name)
@@ -343,7 +343,7 @@ func (t *SearchTool) lookupMonster(name string, mode ragnarokSDK.FormulaMode) {
 	t.printMonsterDetail(monster)
 }
 
-func (t *SearchTool) lookupMonsterByID(id int, mode ragnarokSDK.FormulaMode) {
+func (t *SearchTool) lookupMonsterByID(id int, mode ragnadata.FormulaMode) {
 	monster, err := t.sdk.GetMonsterByID(id, mode)
 	if err != nil {
 		fmt.Printf("Monster not found: %d\n", id)
@@ -353,7 +353,7 @@ func (t *SearchTool) lookupMonsterByID(id int, mode ragnarokSDK.FormulaMode) {
 	t.printMonsterDetail(monster)
 }
 
-func (t *SearchTool) printMonsterDetail(m *ragnarokSDK.MonsterInfo) {
+func (t *SearchTool) printMonsterDetail(m *ragnadata.MonsterInfo) {
 	fmt.Printf("\n┌─ Monster Details %s\n", strings.Repeat("─", 60))
 	fmt.Printf("│ Name:      %s (ID: %d)\n", m.Name, m.ID)
 	fmt.Printf("│ Level:     %d\n", m.Level)
@@ -370,7 +370,7 @@ func (t *SearchTool) printMonsterDetail(m *ragnarokSDK.MonsterInfo) {
 	fmt.Printf("│ Rewards:   Base Exp: %d, Job Exp: %d\n", m.BaseExp, m.JobExp)
 
 	// Show spawn locations
-	mode := ragnarokSDK.FormulaMode(t.mode)
+	mode := ragnadata.FormulaMode(t.mode)
 	locations, err := t.sdk.GetMonsterSpawnLocations(m.ID, mode)
 	if err == nil && len(locations.Spawns) > 0 {
 		fmt.Printf("│\n│ Spawn Locations:\n")
@@ -409,7 +409,7 @@ func (t *SearchTool) searchItem(args []string) {
 		return
 	}
 
-	mode := ragnarokSDK.FormulaMode(t.mode)
+	mode := ragnadata.FormulaMode(t.mode)
 
 	// Check if first arg is a direct lookup
 	if !strings.Contains(args[0], ":") {
@@ -419,7 +419,7 @@ func (t *SearchTool) searchItem(args []string) {
 	}
 
 	// Parse filters
-	query := ragnarokSDK.ItemSearchQuery{
+	query := ragnadata.ItemSearchQuery{
 		Limit: 20,
 	}
 
@@ -508,7 +508,7 @@ func (t *SearchTool) searchItem(args []string) {
 	}
 }
 
-func (t *SearchTool) lookupItem(name string, mode ragnarokSDK.FormulaMode) {
+func (t *SearchTool) lookupItem(name string, mode ragnadata.FormulaMode) {
 	item, err := t.sdk.GetItemByName(name, mode)
 	if err != nil {
 		fmt.Printf("Item not found: %s\n", name)
@@ -518,7 +518,7 @@ func (t *SearchTool) lookupItem(name string, mode ragnarokSDK.FormulaMode) {
 	t.printItemDetail(item)
 }
 
-func (t *SearchTool) lookupItemByID(id int, mode ragnarokSDK.FormulaMode) {
+func (t *SearchTool) lookupItemByID(id int, mode ragnadata.FormulaMode) {
 	item, err := t.sdk.GetItemByID(id, mode)
 	if err != nil {
 		fmt.Printf("Item not found: %d\n", id)
@@ -528,7 +528,7 @@ func (t *SearchTool) lookupItemByID(id int, mode ragnarokSDK.FormulaMode) {
 	t.printItemDetail(item)
 }
 
-func (t *SearchTool) printItemDetail(item *ragnarokSDK.ItemInfo) {
+func (t *SearchTool) printItemDetail(item *ragnadata.ItemInfo) {
 	fmt.Printf("\n┌─ Item Details %s\n", strings.Repeat("─", 63))
 	fmt.Printf("│ Name:        %s (ID: %d)\n", item.Name, item.ID)
 	fmt.Printf("│ AegisName:   %s\n", item.AegisName)
@@ -582,7 +582,7 @@ func (t *SearchTool) searchDrops(args []string) {
 		return
 	}
 
-	mode := ragnarokSDK.FormulaMode(t.mode)
+	mode := ragnadata.FormulaMode(t.mode)
 	minRate := 0.0
 	itemName := ""
 
@@ -652,7 +652,7 @@ func (t *SearchTool) analyzeMatchup(args []string) {
 
 	charFile := args[0]
 	monsterName := strings.Join(args[1:], " ")
-	mode := ragnarokSDK.FormulaMode(t.mode)
+	mode := ragnadata.FormulaMode(t.mode)
 
 	// Load character
 	char, err := loadCharacter(charFile)
@@ -712,7 +712,7 @@ func (t *SearchTool) findSuitable(args []string) {
 	}
 
 	charFile := args[0]
-	mode := ragnarokSDK.FormulaMode(t.mode)
+	mode := ragnadata.FormulaMode(t.mode)
 	minSuccess := 70.0
 	maxTTK := 0.0
 	minSpawns := 0
@@ -750,7 +750,7 @@ func (t *SearchTool) findSuitable(args []string) {
 	}
 
 	// Find suitable monsters
-	criteria := ragnarokSDK.SuitabilityCriteria{
+	criteria := ragnadata.SuitabilityCriteria{
 		MinSuccessRate: minSuccess / 100.0,
 		MaxTimeToKill:  maxTTK,
 		MaxResults:     20,
@@ -764,7 +764,7 @@ func (t *SearchTool) findSuitable(args []string) {
 
 	// Apply spawn location filters if specified
 	if minSpawns > 0 || minMaps > 0 || spawnMap != "" {
-		filtered := make([]ragnarokSDK.SuitableMonster, 0)
+		filtered := make([]ragnadata.SuitableMonster, 0)
 		for _, result := range results {
 			// Check minimum spawn count
 			if minSpawns > 0 && result.Monster.TotalSpawnCount < minSpawns {
@@ -828,13 +828,13 @@ func (t *SearchTool) findSuitable(args []string) {
 	}
 }
 
-func loadCharacter(filename string) (*ragnarokSDK.CharacterInput, error) {
+func loadCharacter(filename string) (*ragnadata.CharacterInput, error) {
 	data, err := os.ReadFile(filename)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read file: %w", err)
 	}
 
-	var char ragnarokSDK.CharacterInput
+	var char ragnadata.CharacterInput
 	if err := json.Unmarshal(data, &char); err != nil {
 		return nil, fmt.Errorf("failed to parse JSON: %w", err)
 	}
@@ -995,7 +995,7 @@ func (t *SearchTool) searchNPCByName(name string) {
 // searchNPCByNameWithFilters searches NPCs by name pattern with optional filters
 func (t *SearchTool) searchNPCByNameWithFilters(namePattern string, filters map[string]string) {
 	// First, get all NPCs based on filters or search space
-	var allNPCs []*ragnarokSDK.NPCInfo
+	var allNPCs []*ragnadata.NPCInfo
 
 	mapFilter := filters["map"]
 	categoryFilter := filters["category"]
@@ -1031,7 +1031,7 @@ func (t *SearchTool) searchNPCByNameWithFilters(namePattern string, filters map[
 	}
 
 	// Filter by name pattern
-	var matchingNPCs []*ragnarokSDK.NPCInfo
+	var matchingNPCs []*ragnadata.NPCInfo
 	for _, npc := range allNPCs {
 		if matchesPattern(npc.Name, namePattern) {
 			// Apply additional filters if needed
@@ -1073,12 +1073,12 @@ func (t *SearchTool) searchNPCByNameWithFilters(namePattern string, filters map[
 }
 
 // getAllNPCs retrieves all NPCs from the SDK
-func (t *SearchTool) getAllNPCs() []*ragnarokSDK.NPCInfo {
+func (t *SearchTool) getAllNPCs() []*ragnadata.NPCInfo {
 	return t.sdk.GetAllNPCs()
 }
 
 // printNPCList prints a list of NPCs
-func (t *SearchTool) printNPCList(npcs []*ragnarokSDK.NPCInfo, description string) {
+func (t *SearchTool) printNPCList(npcs []*ragnadata.NPCInfo, description string) {
 	fmt.Printf("Found %d NPC(s) matching %s:\n", len(npcs), description)
 	fmt.Println(strings.Repeat("─", 80))
 
@@ -1131,7 +1131,7 @@ func (t *SearchTool) searchNPCByCategory(category string) {
 	}
 }
 
-func (t *SearchTool) printNPCDetail(npc *ragnarokSDK.NPCInfo) {
+func (t *SearchTool) printNPCDetail(npc *ragnadata.NPCInfo) {
 	fmt.Printf("\n┌─ NPC Details %s\n", strings.Repeat("─", 64))
 	fmt.Printf("│ Name:        %s\n", npc.Name)
 	fmt.Printf("│ Location:    %s (%d, %d)\n", npc.Map, npc.X, npc.Y)
@@ -1155,7 +1155,7 @@ func (t *SearchTool) searchSpawns(args []string) {
 		return
 	}
 
-	mode := ragnarokSDK.FormulaMode(t.mode)
+	mode := ragnadata.FormulaMode(t.mode)
 
 	// Check if searching by ID
 	if strings.HasPrefix(args[0], "id:") {
@@ -1203,7 +1203,7 @@ func (t *SearchTool) searchMap(args []string) {
 		return
 	}
 
-	mode := ragnarokSDK.FormulaMode(t.mode)
+	mode := ragnadata.FormulaMode(t.mode)
 	mapName := args[0]
 
 	mapSpawns, err := t.sdk.GetMapSpawns(mapName, mode)
@@ -1221,7 +1221,7 @@ func (t *SearchTool) searchMap(args []string) {
 }
 
 // printSpawnLocations displays spawn location information
-func (t *SearchTool) printSpawnLocations(locations *ragnarokSDK.MonsterLocationInfo) {
+func (t *SearchTool) printSpawnLocations(locations *ragnadata.MonsterLocationInfo) {
 	if len(locations.Spawns) == 0 {
 		fmt.Printf("\n%s (ID: %d) has no known spawn locations.\n", locations.MonsterName, locations.MonsterID)
 		return
@@ -1235,7 +1235,7 @@ func (t *SearchTool) printSpawnLocations(locations *ragnarokSDK.MonsterLocationI
 	fmt.Printf("│\n")
 
 	// Group spawns by map
-	spawnsByMap := make(map[string][]ragnarokSDK.SpawnInfo)
+	spawnsByMap := make(map[string][]ragnadata.SpawnInfo)
 	for _, spawn := range locations.Spawns {
 		spawnsByMap[spawn.Map] = append(spawnsByMap[spawn.Map], spawn)
 	}
@@ -1285,7 +1285,7 @@ func (t *SearchTool) printSpawnLocations(locations *ragnarokSDK.MonsterLocationI
 }
 
 // printMapSpawns displays all monsters on a map
-func (t *SearchTool) printMapSpawns(mapSpawns *ragnarokSDK.MapSpawnSummary) {
+func (t *SearchTool) printMapSpawns(mapSpawns *ragnadata.MapSpawnSummary) {
 	fmt.Printf("\n┌─ Monster Spawns on %s %s\n",
 		mapSpawns.Map,
 		strings.Repeat("─", max(0, 64-len(mapSpawns.Map)-12)))

@@ -13,8 +13,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK/embeddings"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata/embeddings"
 )
 
 func main() {
@@ -28,8 +28,8 @@ func main() {
 	fmt.Printf("Database path: %s\n\n", dbPath)
 
 	// Initialize SDK
-	config := ragnarokSDK.DefaultConfig(dbPath)
-	sdk, err := ragnarokSDK.NewSDK(config)
+	config := ragnadata.DefaultConfig(dbPath)
+	sdk, err := ragnadata.NewSDK(config)
 	if err != nil {
 		log.Fatalf("Failed to initialize SDK: %v", err)
 	}
@@ -47,7 +47,7 @@ func main() {
 		IncludeDrops: false,
 	}
 
-	text, err := generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, minimalOptions)
+	text, err := generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, minimalOptions)
 	if err != nil {
 		log.Printf("Error: %v", err)
 	} else {
@@ -66,7 +66,7 @@ func main() {
 		MaxDrops:     5,
 	}
 
-	text, err = generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, standardOptions)
+	text, err = generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, standardOptions)
 	if err != nil {
 		log.Printf("Error: %v", err)
 	} else {
@@ -85,7 +85,7 @@ func main() {
 		MaxDrops:     10,
 	}
 
-	text, err = generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, detailedOptions)
+	text, err = generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, detailedOptions)
 	if err != nil {
 		log.Printf("Error: %v", err)
 	} else {
@@ -101,7 +101,7 @@ func main() {
 	monsterNames := []string{"Poring", "Fabre", "Drops"}
 
 	for i, id := range monsterIDs {
-		text, err := generator.MonsterEmbeddingText(id, ragnarokSDK.FormulaModeRenewal, minimalOptions)
+		text, err := generator.MonsterEmbeddingText(id, ragnadata.FormulaModeRenewal, minimalOptions)
 		if err != nil {
 			log.Printf("Error generating text for %s: %v", monsterNames[i], err)
 			continue
@@ -116,7 +116,7 @@ func main() {
 	fmt.Println("----------------------------------------")
 
 	// Generate text for Poring
-	embeddingText, err := generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, standardOptions)
+	embeddingText, err := generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, standardOptions)
 	if err != nil {
 		log.Fatalf("Failed to generate embedding text: %v", err)
 	}

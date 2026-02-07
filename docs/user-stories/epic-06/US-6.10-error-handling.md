@@ -97,10 +97,10 @@ Good error handling is critical for developer experience. Errors should:
 
 ### Step 1: Define Sentinel Errors
 
-**File:** `pkg/ragnarokSDK/errors.go`
+**File:** `pkg/ragnadata/errors.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import (
     "errors"
@@ -131,7 +131,7 @@ var (
 //
 // Use errors.As() to extract field-specific information:
 //
-//    var validationErr *ragnarokSDK.ValidationError
+//    var validationErr *ragnadata.ValidationError
 //    if errors.As(err, &validationErr) {
 //        fmt.Printf("Invalid field: %s\n", validationErr.Field)
 //    }
@@ -161,7 +161,7 @@ func NewValidationError(field string, value any, message string) error {
 //
 // Use errors.As() to extract resource information:
 //
-//    var notFoundErr *ragnarokSDK.NotFoundError
+//    var notFoundErr *ragnadata.NotFoundError
 //    if errors.As(err, &notFoundErr) {
 //        fmt.Printf("Missing %s: %v\n", notFoundErr.ResourceType, notFoundErr.Identifier)
 //    }
@@ -208,10 +208,10 @@ func NewConfigError(field string, value any, message string) error {
 
 ### Step 2: Usage Examples in SDK Methods
 
-**File:** `pkg/ragnarokSDK/example_errors.go` (example usage)
+**File:** `pkg/ragnadata/example_errors.go` (example usage)
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import "fmt"
 
@@ -292,7 +292,7 @@ func validateConfigExample(config Config) error {
 
 ### Unit Tests
 
-**File:** `pkg/ragnarokSDK/errors_test.go`
+**File:** `pkg/ragnadata/errors_test.go`
 
 ```go
 func TestSentinelErrors(t *testing.T) {
@@ -402,13 +402,13 @@ if err != nil {
 monster, err := sdk.GetMonsterByID(99999)
 if err != nil {
     // Check for specific error type
-    if errors.Is(err, ragnarokSDK.ErrMonsterNotFound) {
+    if errors.Is(err, ragnadata.ErrMonsterNotFound) {
         fmt.Println("Monster doesn't exist")
         return
     }
     
     // Extract details from typed error
-    var notFoundErr *ragnarokSDK.NotFoundError
+    var notFoundErr *ragnadata.NotFoundError
     if errors.As(err, &notFoundErr) {
         fmt.Printf("Resource %s not found: %v\n", 
             notFoundErr.ResourceType, 
@@ -424,14 +424,14 @@ if err != nil {
 ### Example 3: Validation Error Handling
 
 ```go
-char := ragnarokSDK.CharacterInput{
+char := ragnadata.CharacterInput{
     BaseLevel: 0, // Invalid
     STR:       1,
 }
 
 result, err := sdk.AnalyzeMatchup(char, 1002)
 if err != nil {
-    var validationErr *ragnarokSDK.ValidationError
+    var validationErr *ragnadata.ValidationError
     if errors.As(err, &validationErr) {
         fmt.Printf("Invalid %s: %s\n", 
             validationErr.Field, 
@@ -447,12 +447,12 @@ if err != nil {
 ### Example 4: Config Error Handling
 
 ```go
-sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+sdk, err := ragnadata.NewSDK(ragnadata.Config{
     RathenaDBPath: "",
     Mode:          "invalid",
 })
 if err != nil {
-    var configErr *ragnarokSDK.ConfigError
+    var configErr *ragnadata.ConfigError
     if errors.As(err, &configErr) {
         fmt.Printf("Configuration error in %s: %s\n", 
             configErr.Field, 

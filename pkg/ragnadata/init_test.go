@@ -1,4 +1,4 @@
-package ragnarokSDK
+package ragnadata
 
 import (
 	"os"

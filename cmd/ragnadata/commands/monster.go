@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/commands/output"
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 	"github.com/spf13/cobra"
 )
 
@@ -39,7 +39,7 @@ Examples:
 
 func runMonsterCommand(cmd *cobra.Command, args []string) error {
 	identifier := args[0]
-	mode := ragnarokSDK.FormulaMode(getCurrentMode())
+	mode := ragnadata.FormulaMode(getCurrentMode())
 
 	if monsterListFlag || strings.Contains(identifier, "*") {
 		return searchMonsters(identifier, mode, cmd)
@@ -48,8 +48,8 @@ func runMonsterCommand(cmd *cobra.Command, args []string) error {
 	return lookupMonster(identifier, mode, cmd)
 }
 
-func lookupMonster(identifier string, mode ragnarokSDK.FormulaMode, cmd *cobra.Command) error {
-	var monster *ragnarokSDK.MonsterInfo
+func lookupMonster(identifier string, mode ragnadata.FormulaMode, cmd *cobra.Command) error {
+	var monster *ragnadata.MonsterInfo
 	var err error
 
 	if id, parseErr := strconv.Atoi(identifier); parseErr == nil {
@@ -69,11 +69,11 @@ func lookupMonster(identifier string, mode ragnarokSDK.FormulaMode, cmd *cobra.C
 	return formatter.FormatMonster(monster, cmd.OutOrStdout())
 }
 
-func searchMonsters(pattern string, mode ragnarokSDK.FormulaMode, cmd *cobra.Command) error {
+func searchMonsters(pattern string, mode ragnadata.FormulaMode, cmd *cobra.Command) error {
 	pattern = strings.TrimSpace(pattern)
 	pattern = strings.ReplaceAll(pattern, "*", "")
 
-	query := ragnarokSDK.MonsterSearchQuery{
+	query := ragnadata.MonsterSearchQuery{
 		NameContains: pattern,
 		Limit:        50,
 		SortBy:       "level",

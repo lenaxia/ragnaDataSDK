@@ -128,10 +128,10 @@ Item lookup is fundamental for equipment analysis and progression planning. User
 
 ### Step 1: Define ItemInfo Type
 
-**File:** `pkg/ragnarokSDK/types.go`
+**File:** `pkg/ragnadata/types.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 // ItemInfo contains complete item data
 type ItemInfo struct {
@@ -175,10 +175,10 @@ type ItemInfo struct {
 
 ### Step 2: Implement Lookup Methods
 
-**File:** `pkg/ragnarokSDK/item_api.go`
+**File:** `pkg/ragnadata/item_api.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import (
     "fmt"
@@ -373,7 +373,7 @@ func convertEquipLocationBitmask(bitmask int) []string {
 
 ### Unit Tests (Target: 95%+ coverage)
 
-**File:** `pkg/ragnarokSDK/item_api_test.go`
+**File:** `pkg/ragnadata/item_api_test.go`
 
 ```go
 func TestGetItemByID_Success(t *testing.T) {
@@ -666,7 +666,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -707,7 +707,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -734,7 +734,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -769,7 +769,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -797,7 +797,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {

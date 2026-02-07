@@ -173,12 +173,12 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 	
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 var (
 	cfgFile string
-	sdk     *ragnarokSDK.SDK
+	sdk     *ragnadata.SDK
 	verbose bool
 	noColor bool
 	jsonOutput bool
@@ -296,18 +296,18 @@ func initSDK() error {
 		dbPath = filepath.Join(home, dbPath[2:])
 	}
 	
-	config := ragnarokSDK.Config{
+	config := ragnadata.Config{
 		RathenaDBPath: dbPath,
-		Mode:          ragnarokSDK.FormulaMode(viper.GetString("database.mode")),
+		Mode:          ragnadata.FormulaMode(viper.GetString("database.mode")),
 		Region:        viper.GetString("database.region"),
-		Cache: ragnarokSDK.CacheConfig{
+		Cache: ragnadata.CacheConfig{
 			Enabled: true,
 			MaxSize: 1000,
 		},
 	}
 	
 	var err error
-	sdk, err = ragnarokSDK.NewSDK(config)
+	sdk, err = ragnadata.NewSDK(config)
 	if err != nil {
 		return fmt.Errorf("failed to initialize SDK: %w", err)
 	}
@@ -316,7 +316,7 @@ func initSDK() error {
 }
 
 // GetSDK returns the initialized SDK instance
-func GetSDK() *ragnarokSDK.SDK {
+func GetSDK() *ragnadata.SDK {
 	return sdk
 }
 

@@ -5,16 +5,16 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
 	// Initialize the SDK
-	config := ragnarokSDK.Config{
+	config := ragnadata.Config{
 		RathenaDBPath: "./test/fixtures",
 	}
 
-	sdk, err := ragnarokSDK.NewSDK(config)
+	sdk, err := ragnadata.NewSDK(config)
 	if err != nil {
 		log.Fatalf("Failed to initialize SDK: %v", err)
 	}
@@ -25,7 +25,7 @@ func main() {
 
 	// Example 1: Get Monster by ID
 	fmt.Println("1. Get Monster by ID (Poring - 1002)")
-	monster, err := sdk.GetMonsterByID(1002, ragnarokSDK.FormulaModeRenewal)
+	monster, err := sdk.GetMonsterByID(1002, ragnadata.FormulaModeRenewal)
 	if err != nil {
 		log.Printf("Error getting monster: %v", err)
 	} else {
@@ -37,14 +37,14 @@ func main() {
 
 	// Example 2: Search Monsters
 	fmt.Println("2. Search Monsters (Level 1-10, limited to 5)")
-	query := ragnarokSDK.MonsterSearchQuery{
+	query := ragnadata.MonsterSearchQuery{
 		MinLevel:  1,
 		MaxLevel:  10,
 		SortBy:    "level",
 		SortOrder: "asc",
 		Limit:     5,
 	}
-	monsters, err := sdk.SearchMonsters(query, ragnarokSDK.FormulaModeRenewal)
+	monsters, err := sdk.SearchMonsters(query, ragnadata.FormulaModeRenewal)
 	if err != nil {
 		log.Printf("Error searching monsters: %v", err)
 	} else {
@@ -56,7 +56,7 @@ func main() {
 
 	// Example 3: Find Monsters by Drop
 	fmt.Println("3. Find Monsters dropping Jellopy (909)")
-	dropSources, err := sdk.FindMonstersByDrop(909, 0.01, ragnarokSDK.FormulaModeRenewal)
+	dropSources, err := sdk.FindMonstersByDrop(909, 0.01, ragnadata.FormulaModeRenewal)
 	if err != nil {
 		log.Printf("Error finding drop sources: %v", err)
 	} else {
@@ -73,7 +73,7 @@ func main() {
 
 	// Example 4: Analyze Combat Matchup
 	fmt.Println("4. Analyze Combat Matchup (Level 50 Swordman vs Poring)")
-	char := ragnarokSDK.CharacterInput{
+	char := ragnadata.CharacterInput{
 		BaseLevel: 50,
 		JobLevel:  25,
 		JobClass:  "Swordman",
@@ -86,7 +86,7 @@ func main() {
 		MaxHP:     2000,
 	}
 
-	matchup, err := sdk.AnalyzeMatchup(char, 1002, ragnarokSDK.FormulaModeRenewal)
+	matchup, err := sdk.AnalyzeMatchup(char, 1002, ragnadata.FormulaModeRenewal)
 	if err != nil {
 		log.Printf("Error analyzing matchup: %v", err)
 	} else {
@@ -101,7 +101,7 @@ func main() {
 
 	// Example 5: Find Suitable Monsters
 	fmt.Println("5. Find Suitable Monsters for Hunting (Top 5)")
-	criteria := ragnarokSDK.SuitabilityCriteria{
+	criteria := ragnadata.SuitabilityCriteria{
 		LevelMin:       1,
 		LevelMax:       20,
 		MinSuccessRate: 0.7,
@@ -109,7 +109,7 @@ func main() {
 		MaxResults:     5,
 	}
 
-	suitable, err := sdk.FindSuitableMonsters(char, criteria, ragnarokSDK.FormulaModeRenewal)
+	suitable, err := sdk.FindSuitableMonsters(char, criteria, ragnadata.FormulaModeRenewal)
 	if err != nil {
 		log.Printf("Error finding suitable monsters: %v", err)
 	} else {

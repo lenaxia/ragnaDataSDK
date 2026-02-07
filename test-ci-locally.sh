@@ -19,8 +19,8 @@ echo "✓ Tests passed"
 echo ""
 
 echo "3. Checking test count..."
-TEST_COUNT=$(go test -list='Test' ./pkg/ragnarokSDK 2>&1 | grep -c "^Test")
-EXAMPLE_COUNT=$(go test -list='Example' ./pkg/ragnarokSDK 2>&1 | grep -c "^Example")
+TEST_COUNT=$(go test -list='Test' ./pkg/ragnadata 2>&1 | grep -c "^Test")
+EXAMPLE_COUNT=$(go test -list='Example' ./pkg/ragnadata 2>&1 | grep -c "^Example")
 echo "   Test functions: $TEST_COUNT"
 echo "   Example functions (excluded): $EXAMPLE_COUNT"
 echo ""

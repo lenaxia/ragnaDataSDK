@@ -6,14 +6,14 @@ import (
 	"strings"
 
 	"github.com/fatih/color"
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 type TableFormatter struct {
 	NoColor bool
 }
 
-func (f *TableFormatter) FormatMonster(monster *ragnarokSDK.MonsterInfo, w io.Writer) error {
+func (f *TableFormatter) FormatMonster(monster *ragnadata.MonsterInfo, w io.Writer) error {
 	if monster == nil {
 		return fmt.Errorf("monster is nil")
 	}
@@ -67,7 +67,7 @@ func (f *TableFormatter) FormatMonster(monster *ragnarokSDK.MonsterInfo, w io.Wr
 	return nil
 }
 
-func (f *TableFormatter) FormatMonsterList(monsters []*ragnarokSDK.MonsterInfo, w io.Writer) error {
+func (f *TableFormatter) FormatMonsterList(monsters []*ragnadata.MonsterInfo, w io.Writer) error {
 	if len(monsters) == 0 {
 		fmt.Fprintln(w, "No monsters found.")
 		return nil
@@ -89,7 +89,7 @@ func (f *TableFormatter) FormatMonsterList(monsters []*ragnarokSDK.MonsterInfo, 
 	return nil
 }
 
-func (f *TableFormatter) FormatMatchup(result *ragnarokSDK.MatchupResult, w io.Writer) error {
+func (f *TableFormatter) FormatMatchup(result *ragnadata.MatchupResult, w io.Writer) error {
 	if result == nil {
 		return fmt.Errorf("matchup result is nil")
 	}
@@ -139,7 +139,7 @@ func (f *TableFormatter) FormatMatchup(result *ragnarokSDK.MatchupResult, w io.W
 	return nil
 }
 
-func (f *TableFormatter) FormatSuitableMonsters(results []ragnarokSDK.SuitableMonster, w io.Writer) error {
+func (f *TableFormatter) FormatSuitableMonsters(results []ragnadata.SuitableMonster, w io.Writer) error {
 	if len(results) == 0 {
 		fmt.Fprintln(w, "No suitable monsters found.")
 		return nil
@@ -167,7 +167,7 @@ func (f *TableFormatter) FormatSuitableMonsters(results []ragnarokSDK.SuitableMo
 	return nil
 }
 
-func (t *TableFormatter) FormatSpawnLocations(locations *ragnarokSDK.MonsterLocationInfo, w io.Writer) error {
+func (t *TableFormatter) FormatSpawnLocations(locations *ragnadata.MonsterLocationInfo, w io.Writer) error {
 	color.NoColor = t.NoColor
 
 	titleColor := color.New(color.FgCyan, color.Bold)
@@ -185,7 +185,7 @@ func (t *TableFormatter) FormatSpawnLocations(locations *ragnarokSDK.MonsterLoca
 	fmt.Fprintf(w, "%s\n\n", strings.Join(locations.Maps, ", "))
 
 	// Group spawns by map
-	spawnsByMap := make(map[string][]ragnarokSDK.SpawnInfo)
+	spawnsByMap := make(map[string][]ragnadata.SpawnInfo)
 	for _, spawn := range locations.Spawns {
 		spawnsByMap[spawn.Map] = append(spawnsByMap[spawn.Map], spawn)
 	}
@@ -235,7 +235,7 @@ func (t *TableFormatter) FormatSpawnLocations(locations *ragnarokSDK.MonsterLoca
 	return nil
 }
 
-func (t *TableFormatter) FormatMapSpawns(mapSpawns *ragnarokSDK.MapSpawnSummary, w io.Writer) error {
+func (t *TableFormatter) FormatMapSpawns(mapSpawns *ragnadata.MapSpawnSummary, w io.Writer) error {
 	color.NoColor = t.NoColor
 
 	titleColor := color.New(color.FgCyan, color.Bold)

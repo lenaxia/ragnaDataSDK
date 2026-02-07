@@ -119,10 +119,10 @@ This combines:
 
 ### Step 1: Define Criteria and Result Types
 
-**File:** `pkg/ragnarokSDK/types.go`
+**File:** `pkg/ragnadata/types.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 // SuitabilityCriteria specifies filtering for suitable monsters
 type SuitabilityCriteria struct {
@@ -152,10 +152,10 @@ type SuitableMonster struct {
 
 ### Step 2: Implement Find Suitable Monsters
 
-**File:** `pkg/ragnarokSDK/suitability_api.go`
+**File:** `pkg/ragnadata/suitability_api.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import (
     "fmt"
@@ -364,7 +364,7 @@ func generateSuitabilityCacheKey(char CharacterInput, criteria SuitabilityCriter
 
 ### Unit Tests (Target: 95%+ coverage)
 
-**File:** `pkg/ragnarokSDK/suitability_api_test.go`
+**File:** `pkg/ragnadata/suitability_api_test.go`
 
 ```go
 func TestFindSuitableMonsters_Success(t *testing.T) {
@@ -583,14 +583,14 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
     sdk := initSDK()
     defer sdk.Close()
     
-    char := ragnarokSDK.CharacterInput{
+    char := ragnadata.CharacterInput{
         BaseLevel: 25,
         JobLevel:  15,
         STR: 35, AGI: 20, VIT: 25,
@@ -600,7 +600,7 @@ func main() {
         ArmorID:   2314, // Chain Mail
     }
     
-    criteria := ragnarokSDK.SuitabilityCriteria{
+    criteria := ragnadata.SuitabilityCriteria{
         MinSuccessRate: 0.80,  // 80% win rate
         MaxTimeToKill:  20.0,  // Max 20 seconds per kill
         MaxResults:     5,     // Top 5 targets
@@ -647,7 +647,7 @@ Best farming targets:
 ### Example 2: Find Safe Farming (High Success Rate)
 
 ```go
-criteria := ragnarokSDK.SuitabilityCriteria{
+criteria := ragnadata.SuitabilityCriteria{
     MinSuccessRate: 0.95,  // 95%+ win rate (very safe)
     MaxTimeToKill:  30.0,
     MaxResults:     10,
@@ -659,7 +659,7 @@ results, err := sdk.FindSuitableMonsters(char, criteria)
 ### Example 3: Find Fast Kills
 
 ```go
-criteria := ragnarokSDK.SuitabilityCriteria{
+criteria := ragnadata.SuitabilityCriteria{
     MinSuccessRate: 0.70,
     MaxTimeToKill:  10.0,  // Max 10 seconds (fast kills)
     SortBy:         "time_to_kill",
@@ -672,7 +672,7 @@ results, err := sdk.FindSuitableMonsters(char, criteria)
 ### Example 4: Find High Exp Monsters
 
 ```go
-criteria := ragnarokSDK.SuitabilityCriteria{
+criteria := ragnadata.SuitabilityCriteria{
     MinSuccessRate: 0.60,  // Lower threshold
     MaxTimeToKill:  60.0,
     SortBy:         "exp",  // Sort by base exp
@@ -685,7 +685,7 @@ results, err := sdk.FindSuitableMonsters(char, criteria)
 ### Example 5: Filter by Level Range
 
 ```go
-criteria := ragnarokSDK.SuitabilityCriteria{
+criteria := ragnadata.SuitabilityCriteria{
     LevelMin:   char.BaseLevel - 3,  // Within 3 levels
     LevelMax:   char.BaseLevel + 3,
     MaxResults: 10,

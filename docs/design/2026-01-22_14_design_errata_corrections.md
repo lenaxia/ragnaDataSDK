@@ -103,7 +103,7 @@ type DamageResult struct {
     CritRate float64
 }
 
-// pkg/ragnarokSDK/types.go
+// pkg/ragnadata/types.go
 type DamageStats struct {
     // Final damage (simplified for public API)
     Min     int     `json:"min"`
@@ -454,7 +454,7 @@ func (c *Calculator) calculateMonsterStats(monster *database.Monster) *CombatSta
    - MatchupRequest (internal)
    - EquipmentSet
    
-   ### Public Types (exported from pkg/ragnarokSDK)
+   ### Public Types (exported from pkg/ragnadata)
    - DamageStats
    - MatchupRequest (public)
    - MonsterInfo

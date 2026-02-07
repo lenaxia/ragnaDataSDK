@@ -7,7 +7,7 @@ import (
 	"os"
 
 	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/commands/output"
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 	"github.com/spf13/cobra"
 )
 
@@ -46,20 +46,20 @@ Examples:
 
 func runFindCommand(cmd *cobra.Command, args []string) error {
 	charFile := args[0]
-	mode := ragnarokSDK.FormulaMode(getCurrentMode())
+	mode := ragnadata.FormulaMode(getCurrentMode())
 
 	data, err := os.ReadFile(charFile)
 	if err != nil {
 		return fmt.Errorf("failed to read character file: %w", err)
 	}
 
-	var char ragnarokSDK.CharacterInput
+	var char ragnadata.CharacterInput
 	err = json.Unmarshal(data, &char)
 	if err != nil {
 		return fmt.Errorf("failed to parse character file: %w", err)
 	}
 
-	criteria := ragnarokSDK.SuitabilityCriteria{
+	criteria := ragnadata.SuitabilityCriteria{
 		MinSuccessRate: findMinSuccess / 100.0,
 		MaxResults:     20,
 		SortBy:         "efficiency",
@@ -92,7 +92,7 @@ func runFindCommand(cmd *cobra.Command, args []string) error {
 	return formatter.FormatSuitableMonsters(results, cmd.OutOrStdout())
 }
 
-func saveResults(results []ragnarokSDK.SuitableMonster, format string, filename string) error {
+func saveResults(results []ragnadata.SuitableMonster, format string, filename string) error {
 	switch format {
 	case "json":
 		return saveJSON(results, filename)
@@ -103,7 +103,7 @@ func saveResults(results []ragnarokSDK.SuitableMonster, format string, filename 
 	}
 }
 
-func saveJSON(results []ragnarokSDK.SuitableMonster, filename string) error {
+func saveJSON(results []ragnadata.SuitableMonster, filename string) error {
 	data, err := json.MarshalIndent(results, "", "  ")
 	if err != nil {
 		return fmt.Errorf("failed to marshal JSON: %w", err)
@@ -111,7 +111,7 @@ func saveJSON(results []ragnarokSDK.SuitableMonster, filename string) error {
 	return os.WriteFile(filename, data, 0644)
 }
 
-func saveCSV(results []ragnarokSDK.SuitableMonster, filename string) error {
+func saveCSV(results []ragnadata.SuitableMonster, filename string) error {
 	file, err := os.Create(filename)
 	if err != nil {
 		return fmt.Errorf("failed to create CSV file: %w", err)

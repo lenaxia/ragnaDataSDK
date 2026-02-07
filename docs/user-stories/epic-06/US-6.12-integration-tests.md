@@ -142,7 +142,7 @@ package integration_test
 import (
     "testing"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
     "github.com/stretchr/testify/assert"
     "github.com/stretchr/testify/require"
 )
@@ -172,7 +172,7 @@ func TestItemHuntWorkflow_Jellopy(t *testing.T) {
     // Step 2: Analyze matchup for best dropper
     bestDropper := droppers[0] // Highest rate
     
-    char := ragnarokSDK.CharacterInput{
+    char := ragnadata.CharacterInput{
         BaseLevel: 10,
         JobLevel:  5,
         STR: 20, AGI: 15, VIT: 15,
@@ -210,7 +210,7 @@ func TestLevelingWorkflow_FindSuitableMonsters(t *testing.T) {
     sdk := setupIntegrationSDK(t)
     defer sdk.Close()
     
-    char := ragnarokSDK.CharacterInput{
+    char := ragnadata.CharacterInput{
         BaseLevel: 25,
         JobLevel:  15,
         STR: 35, AGI: 20, VIT: 25,
@@ -221,7 +221,7 @@ func TestLevelingWorkflow_FindSuitableMonsters(t *testing.T) {
     }
     
     // Find suitable monsters
-    suitable, err := sdk.FindSuitableMonsters(char, ragnarokSDK.SuitabilityCriteria{
+    suitable, err := sdk.FindSuitableMonsters(char, ragnadata.SuitabilityCriteria{
         MinSuccessRate: 0.75,
         MaxTimeToKill:  30.0,
         MaxResults:     10,
@@ -263,7 +263,7 @@ func TestEquipmentUpgradeWorkflow(t *testing.T) {
     sdk := setupIntegrationSDK(t)
     defer sdk.Close()
     
-    char := ragnarokSDK.CharacterInput{
+    char := ragnadata.CharacterInput{
         BaseLevel: 25,
         JobLevel:  15,
         STR: 35, AGI: 20, VIT: 25,
@@ -273,7 +273,7 @@ func TestEquipmentUpgradeWorkflow(t *testing.T) {
     }
     
     // Search for weapon upgrades
-    weapons, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
+    weapons, err := sdk.SearchItems(ragnadata.ItemSearchQuery{
         Type:             "Weapon",
         SubType:          "Sword",
         MinAttack:        char.GetCurrentWeaponAttack() + 10, // At least 10 ATK more
@@ -396,7 +396,7 @@ func TestErrorScenarios(t *testing.T) {
 }
 
 func testInvalidConfig(t *testing.T) {
-    _, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+    _, err := ragnadata.NewSDK(ragnadata.Config{
         RathenaDBPath: "",
         Mode:          "invalid",
     })

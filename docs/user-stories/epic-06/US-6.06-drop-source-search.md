@@ -111,10 +111,10 @@ This is the inverse lookup from monster drops - instead of "what does this monst
 
 ### Step 1: Define MonsterDropInfo Type
 
-**File:** `pkg/ragnarokSDK/types.go`
+**File:** `pkg/ragnadata/types.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 // MonsterDropInfo represents a monster that drops a specific item
 type MonsterDropInfo struct {
@@ -127,10 +127,10 @@ type MonsterDropInfo struct {
 
 ### Step 2: Implement Drop Source Lookup
 
-**File:** `pkg/ragnarokSDK/drop_api.go`
+**File:** `pkg/ragnadata/drop_api.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import (
     "fmt"
@@ -228,7 +228,7 @@ func sortMonsterDrops(drops []MonsterDropInfo) {
 
 ### Step 3: Add Caching Support (Optional)
 
-**File:** `pkg/ragnarokSDK/drop_api.go` (continued)
+**File:** `pkg/ragnadata/drop_api.go` (continued)
 
 ```go
 // getCachedDroppers checks cache for drop source results
@@ -264,7 +264,7 @@ func (sdk *SDK) setCachedDroppers(itemID int, minRate float64, droppers []Monste
 
 ### Unit Tests (Target: 95%+ coverage)
 
-**File:** `pkg/ragnarokSDK/drop_api_test.go`
+**File:** `pkg/ragnadata/drop_api_test.go`
 
 ```go
 func TestGetMonstersDropping_Success(t *testing.T) {
@@ -477,7 +477,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -522,7 +522,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -557,7 +557,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -592,7 +592,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -623,7 +623,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -636,7 +636,7 @@ func main() {
     }
     
     // Filter to monsters level 1-10
-    lowLevelDroppers := []ragnarokSDK.MonsterDropInfo{}
+    lowLevelDroppers := []ragnadata.MonsterDropInfo{}
     for _, dropper := range droppers {
         if dropper.Monster.Level >= 1 && dropper.Monster.Level <= 10 {
             lowLevelDroppers = append(lowLevelDroppers, dropper)

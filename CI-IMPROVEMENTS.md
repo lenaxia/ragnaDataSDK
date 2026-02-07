@@ -13,7 +13,7 @@
    - GitHub Actions runners are slower than local machines
 
 2. **Linter Warning (Secondary)** - Unused parameter in embeddings package
-   - File: `pkg/ragnarokSDK/embeddings/embeddings.go:93`
+   - File: `pkg/ragnadata/embeddings/embeddings.go:93`
    - Function: `generateMinimalMonsterText`
    - Parameter: `opts` was unused
 
@@ -43,10 +43,10 @@ go test -v -race -coverprofile=coverage.out -covermode=atomic -short -timeout=20
 
 ### 3. Fixed Linter Warning ✅
 **Change**: Added explicit unused parameter marker
-**File**: `pkg/ragnarokSDK/embeddings/embeddings.go:94`
+**File**: `pkg/ragnadata/embeddings/embeddings.go:94`
 
 ```go
-func (g *Generator) generateMinimalMonsterText(monster *ragnarokSDK.MonsterInfo, opts *MonsterEmbeddingOptions) string {
+func (g *Generator) generateMinimalMonsterText(monster *ragnadata.MonsterInfo, opts *MonsterEmbeddingOptions) string {
 	_ = opts // Reserved for future minimal-specific options
 	var b strings.Builder
 	// ... rest of function
@@ -80,7 +80,7 @@ func (g *Generator) generateMinimalMonsterText(monster *ragnarokSDK.MonsterInfo,
    - Added job timeouts for all jobs
    - Improved codecov upload with `if: always()`
 
-2. **`pkg/ragnarokSDK/embeddings/embeddings.go`**
+2. **`pkg/ragnadata/embeddings/embeddings.go`**
    - Line 94: Added `_ = opts` with comment
 
 3. **`test-ci-locally.sh`** (new)

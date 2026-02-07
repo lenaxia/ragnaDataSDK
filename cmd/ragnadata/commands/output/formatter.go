@@ -5,16 +5,16 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 type Formatter interface {
-	FormatMonster(monster *ragnarokSDK.MonsterInfo, w io.Writer) error
-	FormatMonsterList(monsters []*ragnarokSDK.MonsterInfo, w io.Writer) error
-	FormatMatchup(result *ragnarokSDK.MatchupResult, w io.Writer) error
-	FormatSuitableMonsters(results []ragnarokSDK.SuitableMonster, w io.Writer) error
-	FormatSpawnLocations(locations *ragnarokSDK.MonsterLocationInfo, w io.Writer) error
-	FormatMapSpawns(mapSpawns *ragnarokSDK.MapSpawnSummary, w io.Writer) error
+	FormatMonster(monster *ragnadata.MonsterInfo, w io.Writer) error
+	FormatMonsterList(monsters []*ragnadata.MonsterInfo, w io.Writer) error
+	FormatMatchup(result *ragnadata.MatchupResult, w io.Writer) error
+	FormatSuitableMonsters(results []ragnadata.SuitableMonster, w io.Writer) error
+	FormatSpawnLocations(locations *ragnadata.MonsterLocationInfo, w io.Writer) error
+	FormatMapSpawns(mapSpawns *ragnadata.MapSpawnSummary, w io.Writer) error
 }
 
 func NewFormatter(format string, noColor bool) Formatter {
@@ -26,37 +26,37 @@ func NewFormatter(format string, noColor bool) Formatter {
 
 type JSONFormatter struct{}
 
-func (f *JSONFormatter) FormatMonster(monster *ragnarokSDK.MonsterInfo, w io.Writer) error {
+func (f *JSONFormatter) FormatMonster(monster *ragnadata.MonsterInfo, w io.Writer) error {
 	encoder := json.NewEncoder(w)
 	encoder.SetIndent("", "  ")
 	return encoder.Encode(monster)
 }
 
-func (f *JSONFormatter) FormatMonsterList(monsters []*ragnarokSDK.MonsterInfo, w io.Writer) error {
+func (f *JSONFormatter) FormatMonsterList(monsters []*ragnadata.MonsterInfo, w io.Writer) error {
 	encoder := json.NewEncoder(w)
 	encoder.SetIndent("", "  ")
 	return encoder.Encode(monsters)
 }
 
-func (f *JSONFormatter) FormatMatchup(result *ragnarokSDK.MatchupResult, w io.Writer) error {
+func (f *JSONFormatter) FormatMatchup(result *ragnadata.MatchupResult, w io.Writer) error {
 	encoder := json.NewEncoder(w)
 	encoder.SetIndent("", "  ")
 	return encoder.Encode(result)
 }
 
-func (f *JSONFormatter) FormatSuitableMonsters(results []ragnarokSDK.SuitableMonster, w io.Writer) error {
+func (f *JSONFormatter) FormatSuitableMonsters(results []ragnadata.SuitableMonster, w io.Writer) error {
 	encoder := json.NewEncoder(w)
 	encoder.SetIndent("", "  ")
 	return encoder.Encode(results)
 }
 
-func (f *JSONFormatter) FormatSpawnLocations(locations *ragnarokSDK.MonsterLocationInfo, w io.Writer) error {
+func (f *JSONFormatter) FormatSpawnLocations(locations *ragnadata.MonsterLocationInfo, w io.Writer) error {
 	encoder := json.NewEncoder(w)
 	encoder.SetIndent("", "  ")
 	return encoder.Encode(locations)
 }
 
-func (f *JSONFormatter) FormatMapSpawns(mapSpawns *ragnarokSDK.MapSpawnSummary, w io.Writer) error {
+func (f *JSONFormatter) FormatMapSpawns(mapSpawns *ragnadata.MapSpawnSummary, w io.Writer) error {
 	encoder := json.NewEncoder(w)
 	encoder.SetIndent("", "  ")
 	return encoder.Encode(mapSpawns)

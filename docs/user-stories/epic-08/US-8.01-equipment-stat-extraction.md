@@ -74,7 +74,7 @@ This user story closes that gap.
 ### Data Structures
 
 ```go
-// pkg/ragnarokSDK/types.go
+// pkg/ragnadata/types.go
 
 type Equipment struct {
     ID          int    `json:"id"`           // Item ID
@@ -133,14 +133,14 @@ internal/calculator/
 ├── equipment_test.go      # Unit tests
 └── equipment_bench_test.go # Performance tests
 
-pkg/ragnarokSDK/
+pkg/ragnadata/
 └── equipment_types.go     # Equipment-related types
 ```
 
 **Modified Files:**
 ```
-pkg/ragnarokSDK/types.go   # Add Equipment fields to CharacterInput
-pkg/ragnarokSDK/sdk.go     # Implement equipment conversion (line 601)
+pkg/ragnadata/types.go   # Add Equipment fields to CharacterInput
+pkg/ragnadata/sdk.go     # Implement equipment conversion (line 601)
 internal/calculator/stats.go # Apply equipment bonuses to character stats
 ```
 
@@ -430,7 +430,7 @@ func BenchmarkExtractEquipmentBonuses(b *testing.B) {
 
 ### Before (v1.0.0)
 ```go
-character := &ragnarokSDK.CharacterInput{
+character := &ragnadata.CharacterInput{
     BaseLevel: 50,
     JobLevel:  40,
     JobClass:  "Swordman",
@@ -449,7 +449,7 @@ result, _ := sdk.AnalyzeMatchup(character, 1002, "re")
 
 ### After (v1.1.0)
 ```go
-character := &ragnarokSDK.CharacterInput{
+character := &ragnadata.CharacterInput{
     BaseLevel: 50,
     JobLevel:  40,
     JobClass:  "Swordman",
@@ -460,16 +460,16 @@ character := &ragnarokSDK.CharacterInput{
     DEX: 30,
     LUK: 10,
     MaxHP: 2500,
-    Equipment: &ragnarokSDK.EquipmentSet{
-        Weapon: &ragnarokSDK.Equipment{
+    Equipment: &ragnadata.EquipmentSet{
+        Weapon: &ragnadata.Equipment{
             ID:         1104,  // Stiletto
             Refinement: 10,    // +10
         },
-        Armor: &ragnarokSDK.Equipment{
+        Armor: &ragnadata.Equipment{
             ID:         2301,  // Cotton Shirt
             Refinement: 7,     // +7
         },
-        Accessory1: &ragnarokSDK.Equipment{
+        Accessory1: &ragnadata.Equipment{
             ID:         2601,  // Clip
             Refinement: 0,
         },

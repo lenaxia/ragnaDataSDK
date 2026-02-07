@@ -77,7 +77,7 @@ This epic closes the gap between "basic simulation" and "realistic combat modeli
 - Apply bonuses to character stats before calculations
 
 **Technical Notes:**
-- Modify `pkg/ragnarokSDK/sdk.go:601` (current TODO)
+- Modify `pkg/ragnadata/sdk.go:601` (current TODO)
 - Update `CharacterInput` to include equipment details
 - Create equipment bonus calculator in `internal/calculator/equipment.go`
 
@@ -256,7 +256,7 @@ internal/formulas/iro/
 ├── aspd.go                # Job-specific ASPD (US-8.03)
 └── aspd_test.go
 
-pkg/ragnarokSDK/
+pkg/ragnadata/
 ├── types.go               # Update CharacterInput with equipment
 └── equipment_types.go     # Equipment bonus types (new)
 ```
@@ -498,7 +498,7 @@ Optional feature flags for gradual adoption:
 - **Divine Pride:** https://www.divine-pride.net/ (item/card database)
 - **rAthena:** https://github.com/rathena/rathena (source data)
 - **v1.0.0 TODOs:**
-  - `pkg/ragnarokSDK/sdk.go:601` - Equipment conversion
+  - `pkg/ragnadata/sdk.go:601` - Equipment conversion
   - `internal/calculator/damage.go:183` - Card extraction
   - `internal/formulas/iro/iro.go:162` - Job ASPD
 

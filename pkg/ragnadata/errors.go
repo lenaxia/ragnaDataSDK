@@ -1,4 +1,4 @@
-package ragnarokSDK
+package ragnadata
 
 import (
 	"errors"
@@ -15,7 +15,7 @@ import (
 // Example:
 //
 //	monster, err := sdk.GetMonsterByID(99999, mode)
-//	if errors.Is(err, ragnarokSDK.ErrNotFound) {
+//	if errors.Is(err, ragnadata.ErrNotFound) {
 //	    // Handle not found case
 //	}
 var (
@@ -68,7 +68,7 @@ var (
 //
 // Use errors.As() to extract field-specific information:
 //
-//	var validationErr *ragnarokSDK.ValidationError
+//	var validationErr *ragnadata.ValidationError
 //	if errors.As(err, &validationErr) {
 //	    fmt.Printf("Invalid field: %s\n", validationErr.Field)
 //	    fmt.Printf("Invalid value: %v\n", validationErr.Value)
@@ -96,7 +96,7 @@ func (e *ValidationError) Unwrap() error {
 //
 // Use errors.As() to extract resource information:
 //
-//	var notFoundErr *ragnarokSDK.NotFoundError
+//	var notFoundErr *ragnadata.NotFoundError
 //	if errors.As(err, &notFoundErr) {
 //	    fmt.Printf("Missing %s: %v\n", notFoundErr.ResourceType, notFoundErr.Identifier)
 //	}
@@ -126,7 +126,7 @@ func (e *NotFoundError) Unwrap() error {
 //
 // Use errors.As() to extract configuration details:
 //
-//	var configErr *ragnarokSDK.ConfigError
+//	var configErr *ragnadata.ConfigError
 //	if errors.As(err, &configErr) {
 //	    fmt.Printf("Config error in %s: %s\n", configErr.Field, configErr.Message)
 //	}
@@ -163,7 +163,7 @@ func (e *ConfigError) Unwrap() error {
 //
 //	monster, err := sdk.GetMonsterByID(99999, mode)
 //	if err != nil {
-//	    var sdkErr *ragnarokSDK.SDKError
+//	    var sdkErr *ragnadata.SDKError
 //	    if errors.As(err, &sdkErr) {
 //	        fmt.Printf("Operation: %s\n", sdkErr.Op)
 //	        fmt.Printf("Code: %s\n", sdkErr.Code)
@@ -203,7 +203,7 @@ func (e *SDKError) Error() string {
 // Enables error chain unwrapping with errors.Is() and errors.As().
 // Example:
 //
-//	if errors.Is(err, ragnarokSDK.ErrNotFound) {
+//	if errors.Is(err, ragnadata.ErrNotFound) {
 //	    // Handle not found case
 //	}
 func (e *SDKError) Unwrap() error {
@@ -355,7 +355,7 @@ func NewUnsupportedModeError(op string, mode FormulaMode) *SDKError {
 // Example:
 //
 //	monster, err := sdk.GetMonsterByID(99999, mode)
-//	if ragnarokSDK.IsNotFoundError(err) {
+//	if ragnadata.IsNotFoundError(err) {
 //	    // Handle not found case
 //	}
 func IsNotFoundError(err error) bool {
@@ -385,7 +385,7 @@ func IsNotFoundError(err error) bool {
 // Example:
 //
 //	result, err := sdk.AnalyzeMatchup(char, monsterID, mode)
-//	if ragnarokSDK.IsValidationError(err) {
+//	if ragnadata.IsValidationError(err) {
 //	    // Handle validation error
 //	}
 func IsValidationError(err error) bool {
@@ -403,8 +403,8 @@ func IsValidationError(err error) bool {
 //
 // Example:
 //
-//	sdk, err := ragnarokSDK.NewSDK(config)
-//	if ragnarokSDK.IsConfigError(err) {
+//	sdk, err := ragnadata.NewSDK(config)
+//	if ragnadata.IsConfigError(err) {
 //	    // Handle config error
 //	}
 func IsConfigError(err error) bool {

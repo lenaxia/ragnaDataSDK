@@ -127,8 +127,8 @@ The **ragnaDataSDK** is a pure data API SDK for Ragnarok Online combat analysis.
 - Deterministic ordering for pagination
 
 **Integration Points:**
-- `pkg/ragnarokSDK/sdk.go` - SearchMonsters, SearchItems
-- `pkg/ragnarokSDK/search.go` - Search implementations
+- `pkg/ragnadata/sdk.go` - SearchMonsters, SearchItems
+- `pkg/ragnadata/search.go` - Search implementations
 - `internal/database/database.go` - Database-level searches
 
 ---
@@ -194,8 +194,8 @@ The **ragnaDataSDK** is a pure data API SDK for Ragnarok Online combat analysis.
 - `FindSuitableMonsters(char, criteria, mode)` - Find targets
 
 **Files:**
-- `pkg/ragnarokSDK/` - Complete public API
-- Examples in `pkg/ragnarokSDK/examples_test.go`
+- `pkg/ragnadata/` - Complete public API
+- Examples in `pkg/ragnadata/examples_test.go`
 
 ---
 
@@ -366,7 +366,7 @@ ragnaDataSDK/
 │       ├── commands/            # CLI commands
 │       └── version/             # Version info
 ├── pkg/
-│   └── ragnarokSDK/             # Public SDK API
+│   └── ragnadata/             # Public SDK API
 │       ├── sdk.go               # Main SDK
 │       ├── types.go             # Public types
 │       ├── errors.go            # Error types
@@ -413,35 +413,35 @@ github.com/stretchr/testify         # Testing framework
 ### SDK Usage
 
 ```go
-import "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+import "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 
 // Initialize SDK
-config := ragnarokSDK.Config{
+config := ragnadata.Config{
     RathenaDBPath: "~/personal/rathena/db",
-    Mode:          ragnarokSDK.FormulaModeRenewal,
+    Mode:          ragnadata.FormulaModeRenewal,
     Region:        "iro",
 }
-sdk, err := ragnarokSDK.NewSDK(config)
+sdk, err := ragnadata.NewSDK(config)
 defer sdk.Close()
 
 // Query monster
-monster, err := sdk.GetMonster("Poring", ragnarokSDK.FormulaModeRenewal)
+monster, err := sdk.GetMonster("Poring", ragnadata.FormulaModeRenewal)
 
 // Search monsters
-query := ragnarokSDK.MonsterSearchQuery{
+query := ragnadata.MonsterSearchQuery{
     MinLevel: 20,
     MaxLevel: 30,
     Elements: []string{"Fire"},
 }
-monsters, err := sdk.SearchMonsters(query, ragnarokSDK.FormulaModeRenewal)
+monsters, err := sdk.SearchMonsters(query, ragnadata.FormulaModeRenewal)
 
 // Analyze matchup
-character := ragnarokSDK.CharacterInput{
+character := ragnadata.CharacterInput{
     BaseLevel: 50,
     STR: 70,
     // ... other stats
 }
-result, err := sdk.AnalyzeMatchup(character, 1002, ragnarokSDK.FormulaModeRenewal)
+result, err := sdk.AnalyzeMatchup(character, 1002, ragnadata.FormulaModeRenewal)
 ```
 
 ### CLI Usage

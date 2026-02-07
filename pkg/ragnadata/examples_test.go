@@ -1,21 +1,21 @@
-package ragnarokSDK_test
+package ragnadata_test
 
 import (
 	"fmt"
 	"log"
 
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 // initTestSDK creates a test SDK instance for examples.
 // In production, use your own rAthena database path.
 // Note: SDK initialization is slow (2-5s) due to YAML parsing.
-func initTestSDK() *ragnarokSDK.SDK {
-	sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+func initTestSDK() *ragnadata.SDK {
+	sdk, err := ragnadata.NewSDK(ragnadata.Config{
 		RathenaDBPath: "../../test/fixtures",
-		Mode:          ragnarokSDK.FormulaModeRenewal,
+		Mode:          ragnadata.FormulaModeRenewal,
 		Region:        "iro",
-		Cache: ragnarokSDK.CacheConfig{
+		Cache: ragnadata.CacheConfig{
 			Enabled: true,
 			MaxSize: 1000,
 		},
@@ -45,7 +45,7 @@ func ExampleSDK_GetMonsterByID() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	monster, err := sdk.GetMonsterByID(1002, ragnarokSDK.FormulaModeRenewal) // Poring
+	monster, err := sdk.GetMonsterByID(1002, ragnadata.FormulaModeRenewal) // Poring
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -62,7 +62,7 @@ func ExampleSDK_GetMonsterByName() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	monster, err := sdk.GetMonsterByName("Poring", ragnarokSDK.FormulaModeRenewal)
+	monster, err := sdk.GetMonsterByName("Poring", ragnadata.FormulaModeRenewal)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -76,13 +76,13 @@ func ExampleSDK_SearchMonsters() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+	results, err := sdk.SearchMonsters(ragnadata.MonsterSearchQuery{
 		MinLevel:  1,
 		MaxLevel:  10,
 		SortBy:    "level",
 		SortOrder: "asc",
 		Limit:     3,
-	}, ragnarokSDK.FormulaModeRenewal)
+	}, ragnadata.FormulaModeRenewal)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -103,7 +103,7 @@ func ExampleSDK_GetItemByID() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	item, err := sdk.GetItemByID(1201, ragnarokSDK.FormulaModeRenewal) // Knife
+	item, err := sdk.GetItemByID(1201, ragnadata.FormulaModeRenewal) // Knife
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -117,14 +117,14 @@ func ExampleSDK_SearchItems() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	weapons, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
+	weapons, err := sdk.SearchItems(ragnadata.ItemSearchQuery{
 		Type:      "Weapon",
 		SubType:   "Dagger",
 		MinAttack: 15,
 		SortBy:    "attack",
 		SortOrder: "asc",
 		Limit:     3,
-	}, ragnarokSDK.FormulaModeRenewal)
+	}, ragnadata.FormulaModeRenewal)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -145,7 +145,7 @@ func ExampleSDK_GetMonstersDropping() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	droppers, err := sdk.GetMonstersDropping(909, 0.10, ragnarokSDK.FormulaModeRenewal) // Jellopy, 10%+
+	droppers, err := sdk.GetMonstersDropping(909, 0.10, ragnadata.FormulaModeRenewal) // Jellopy, 10%+
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -168,7 +168,7 @@ func ExampleSDK_GetMonstersDroppingByName() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	droppers, err := sdk.GetMonstersDroppingByName("Jellopy", 0.10, ragnarokSDK.FormulaModeRenewal)
+	droppers, err := sdk.GetMonstersDroppingByName("Jellopy", 0.10, ragnadata.FormulaModeRenewal)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -182,7 +182,7 @@ func ExampleSDK_AnalyzeMatchup() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	char := ragnarokSDK.CharacterInput{
+	char := ragnadata.CharacterInput{
 		BaseLevel: 25,
 		JobLevel:  15,
 		STR:       35,
@@ -193,12 +193,12 @@ func ExampleSDK_AnalyzeMatchup() {
 		LUK:       1,
 		JobClass:  "Swordman",
 		MaxHP:     1200,
-		Equipment: ragnarokSDK.EquipmentInput{
-			Weapon: &ragnarokSDK.ItemInput{ID: 1104}, // Falchion
+		Equipment: ragnadata.EquipmentInput{
+			Weapon: &ragnadata.ItemInput{ID: 1104}, // Falchion
 		},
 	}
 
-	result, err := sdk.AnalyzeMatchup(char, 1002, ragnarokSDK.FormulaModeRenewal) // vs Poring
+	result, err := sdk.AnalyzeMatchup(char, 1002, ragnadata.FormulaModeRenewal) // vs Poring
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -219,7 +219,7 @@ func ExampleSDK_FindSuitableMonsters() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	char := ragnarokSDK.CharacterInput{
+	char := ragnadata.CharacterInput{
 		BaseLevel: 25,
 		JobLevel:  15,
 		STR:       35,
@@ -232,11 +232,11 @@ func ExampleSDK_FindSuitableMonsters() {
 		MaxHP:     1200,
 	}
 
-	suitable, err := sdk.FindSuitableMonsters(char, ragnarokSDK.SuitabilityCriteria{
+	suitable, err := sdk.FindSuitableMonsters(char, ragnadata.SuitabilityCriteria{
 		MinSuccessRate: 0.80,
 		MaxTimeToKill:  20.0,
 		MaxResults:     3,
-	}, ragnarokSDK.FormulaModeRenewal)
+	}, ragnadata.FormulaModeRenewal)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -268,8 +268,8 @@ func ExampleIsNotFoundError() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	_, err := sdk.GetMonsterByID(99999, ragnarokSDK.FormulaModeRenewal)
-	if ragnarokSDK.IsNotFoundError(err) {
+	_, err := sdk.GetMonsterByID(99999, ragnadata.FormulaModeRenewal)
+	if ragnadata.IsNotFoundError(err) {
 		fmt.Println("Monster not found")
 	}
 	// Output: Monster not found
@@ -281,13 +281,13 @@ func Example_errorHandling() {
 	defer sdk.Close()
 
 	// Example 1: Check for not found
-	_, err := sdk.GetMonsterByID(99999, ragnarokSDK.FormulaModeRenewal)
-	if ragnarokSDK.IsNotFoundError(err) {
+	_, err := sdk.GetMonsterByID(99999, ragnadata.FormulaModeRenewal)
+	if ragnadata.IsNotFoundError(err) {
 		fmt.Println("Handle not found case")
 	}
 
 	// Example 2: Extract detailed error info
-	if sdkErr, ok := err.(*ragnarokSDK.SDKError); ok {
+	if sdkErr, ok := err.(*ragnadata.SDKError); ok {
 		fmt.Printf("Operation: %s\n", sdkErr.Op)
 		fmt.Printf("Code: %s\n", sdkErr.Code)
 	}
@@ -304,11 +304,11 @@ func Example_formulaModes() {
 	defer sdk.Close()
 
 	// Get monster stats in Renewal mode
-	renewalMonster, _ := sdk.GetMonsterByID(1002, ragnarokSDK.FormulaModeRenewal)
+	renewalMonster, _ := sdk.GetMonsterByID(1002, ragnadata.FormulaModeRenewal)
 	fmt.Printf("Renewal - Poring HP: %d\n", renewalMonster.HP)
 
 	// Get monster stats in Classic mode
-	classicMonster, _ := sdk.GetMonsterByID(1002, ragnarokSDK.FormulaModeClassic)
+	classicMonster, _ := sdk.GetMonsterByID(1002, ragnadata.FormulaModeClassic)
 	fmt.Printf("Classic - Poring HP: %d\n", classicMonster.HP)
 
 	// Output:
@@ -321,11 +321,11 @@ func Example_jsonSerialization() {
 	sdk := initTestSDK()
 	defer sdk.Close()
 
-	monster, _ := sdk.GetMonsterByID(1002, ragnarokSDK.FormulaModeRenewal)
+	monster, _ := sdk.GetMonsterByID(1002, ragnadata.FormulaModeRenewal)
 
 	// All types are JSON-serializable
 	// jsonData, _ := json.Marshal(monster)
-	// var decoded ragnarokSDK.MonsterInfo
+	// var decoded ragnadata.MonsterInfo
 	// json.Unmarshal(jsonData, &decoded)
 
 	fmt.Printf("Monster %s is JSON-serializable\n", monster.Name)

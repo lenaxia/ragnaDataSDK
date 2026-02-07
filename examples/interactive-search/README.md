@@ -416,11 +416,11 @@ This tool demonstrates several key SDK features:
 
 ```go
 // Initialize SDK
-sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+sdk, err := ragnadata.NewSDK(ragnadata.Config{
     RathenaDBPath: dbPath,
-    Mode:          ragnarokSDK.FormulaModeRenewal,
+    Mode:          ragnadata.FormulaModeRenewal,
     Region:        "iro",
-    Cache: ragnarokSDK.CacheConfig{
+    Cache: ragnadata.CacheConfig{
         Enabled: true,
         MaxSize: 1000,
     },

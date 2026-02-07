@@ -102,13 +102,13 @@ These should combine:
 ┌───────────────────────▼─────────────────────────────────┐
 │          ragnaDataSDK (Core - NEW Module)               │
 │                                                          │
-│  pkg/ragnarokSDK/embeddings/                           │
+│  pkg/ragnadata/embeddings/                           │
 │  • GenerateMonsterEmbeddingText()                      │
 │  • GenerateItemEmbeddingText()                         │
 │  • GenerateMatchupEmbeddingText()                      │
 │  • GenerateBatchEmbeddings()                           │
 │                                                          │
-│  Optional: pkg/ragnarokSDK/vectordb/                   │
+│  Optional: pkg/ragnadata/vectordb/                   │
 │  • Interface for vector DB clients                     │
 │  • Reference implementations                            │
 └───────────────────────┬─────────────────────────────────┘
@@ -129,7 +129,7 @@ These should combine:
 
 ### 1. Embedding Text Generation Module
 
-**Location:** `pkg/ragnarokSDK/embeddings/`
+**Location:** `pkg/ragnadata/embeddings/`
 
 This module generates **rich, natural language descriptions** of structured data optimized for embedding models.
 
@@ -376,7 +376,7 @@ options := MonsterEmbeddingOptions{
 
 ### 3. Vector Database Integration Layer
 
-**Location:** `pkg/ragnarokSDK/vectordb/` (optional)
+**Location:** `pkg/ragnadata/vectordb/` (optional)
 
 Provides **interface** for vector DB clients without forcing dependencies.
 
@@ -441,26 +441,26 @@ type SearchMatch struct {
 Provide **optional** adapters for popular vector DBs:
 
 ```go
-// pkg/ragnarokSDK/vectordb/pinecone/
+// pkg/ragnadata/vectordb/pinecone/
 type PineconeStore struct { ... }
 
-// pkg/ragnarokSDK/vectordb/weaviate/
+// pkg/ragnadata/vectordb/weaviate/
 type WeaviateStore struct { ... }
 
-// pkg/ragnarokSDK/vectordb/qdrant/
+// pkg/ragnadata/vectordb/qdrant/
 type QdrantStore struct { ... }
 
-// pkg/ragnarokSDK/vectordb/chroma/
+// pkg/ragnadata/vectordb/chroma/
 type ChromaStore struct { ... }
 ```
 
 **Import Strategy:**
 ```go
 // Core SDK has no dependencies
-import "github.com/yourusername/ragnaDataSDK/pkg/ragnarokSDK"
+import "github.com/yourusername/ragnaDataSDK/pkg/ragnadata"
 
 // Optional: Import vector DB adapter
-import "github.com/yourusername/ragnaDataSDK/pkg/ragnarokSDK/vectordb/pinecone"
+import "github.com/yourusername/ragnaDataSDK/pkg/ragnadata/vectordb/pinecone"
 ```
 
 ---
@@ -736,7 +736,7 @@ def answer_hunting_query(user_query, character_level, character_job):
 
 **Deliverables:**
 ```
-pkg/ragnarokSDK/embeddings/
+pkg/ragnadata/embeddings/
 ├── embeddings.go           # Public API
 ├── monster_text.go         # Monster text generation
 ├── item_text.go            # Item text generation
@@ -764,7 +764,7 @@ pkg/ragnarokSDK/embeddings/
 
 **Deliverables:**
 ```
-pkg/ragnarokSDK/vectordb/
+pkg/ragnadata/vectordb/
 ├── interface.go            # VectorStore interface
 ├── types.go                # VectorRecord, SearchQuery, etc.
 ├── metadata.go             # Metadata schemas
@@ -1128,7 +1128,7 @@ The embeddings module is **additive only**:
 
 ```go
 // Existing code continues to work unchanged
-sdk, _ := ragnarokSDK.NewSDK(config)
+sdk, _ := ragnadata.NewSDK(config)
 monsters, _ := sdk.SearchMonsters(query, mode)
 
 // New functionality is opt-in

@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -70,7 +70,7 @@ func TestFindCommand_JSONOutput(t *testing.T) {
 	err := cmd.Execute()
 	require.NoError(t, err)
 
-	var results []ragnarokSDK.SuitableMonster
+	var results []ragnadata.SuitableMonster
 	err = json.Unmarshal(buf.Bytes(), &results)
 	require.NoError(t, err)
 }

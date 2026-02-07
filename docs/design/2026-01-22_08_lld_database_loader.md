@@ -46,7 +46,7 @@ internal/database/
 package database // internal/database - NOT exported from SDK
 ```
 
-All types and functions are internal. Only the SDK layer (`pkg/ragnarokSDK`) exposes public types.
+All types and functions are internal. Only the SDK layer (`pkg/ragnadata`) exposes public types.
 
 ---
 

@@ -64,7 +64,7 @@ Added complete NPC (Non-Player Character) support to ragnaDataSDK, enabling user
 **Key Design Decision:**
 NPCs are mode-independent (not in RE/Pre-RE specific YAML files), so they're loaded once at the DatabaseManager level rather than per-mode Database level.
 
-### 4. SDK Public API (`pkg/ragnarokSDK/npc_lookup.go` - 185 lines)
+### 4. SDK Public API (`pkg/ragnadata/npc_lookup.go` - 185 lines)
 
 **Methods Added:**
 
@@ -93,7 +93,7 @@ GetNPCCount() int
 - Type-safe with proper error handling
 - Convert internal types to public API types
 
-### 5. Type Definitions (`pkg/ragnarokSDK/types.go`)
+### 5. Type Definitions (`pkg/ragnadata/types.go`)
 
 **Added `NPCInfo` struct:**
 
@@ -190,13 +190,13 @@ package main
 
 import (
     "fmt"
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
-    sdk, _ := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+    sdk, _ := ragnadata.NewSDK(ragnadata.Config{
         RathenaDBPath: "/path/to/rathena/db",
-        Mode:          ragnarokSDK.FormulaModeRenewal,
+        Mode:          ragnadata.FormulaModeRenewal,
     })
     defer sdk.Close()
 
@@ -386,12 +386,12 @@ if idx := strings.Index(name, "::"); idx != -1 {
 ### New Files (4)
 1. `internal/database/npc_loader.go` (325 lines)
 2. `internal/database/npc_loader_test.go` (316 lines)
-3. `pkg/ragnarokSDK/npc_lookup.go` (185 lines)
+3. `pkg/ragnadata/npc_lookup.go` (185 lines)
 4. `docs/NPC_FEATURE_SUMMARY.md` (this file)
 
 ### Modified Files (5)
 1. `internal/database/database.go` - Added npcLoader to DatabaseManager
-2. `pkg/ragnarokSDK/types.go` - Added NPCInfo type
+2. `pkg/ragnadata/types.go` - Added NPCInfo type
 3. `examples/interactive-search/main.go` - Added /npc command
 4. `README.md` - Added NPC examples
 5. `examples/interactive-search/README.md` - Added NPC documentation

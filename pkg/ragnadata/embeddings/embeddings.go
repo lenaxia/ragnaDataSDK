@@ -7,11 +7,11 @@
 //
 // Example:
 //
-//	sdk, _ := ragnarokSDK.NewSDK(config)
+//	sdk, _ := ragnadata.NewSDK(config)
 //	generator := embeddings.NewGenerator(sdk)
 //
 //	// Generate embedding text for a monster
-//	text, _ := generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, nil)
+//	text, _ := generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, nil)
 //	// text: "Poring (ID: 1002) - Level 1 Monster\n\nType: Small plant-type creature..."
 //
 //	// Use with external embedding service
@@ -23,18 +23,18 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 // Generator creates embedding-ready text from SDK data.
 // All methods are thread-safe and can be called concurrently.
 type Generator struct {
-	sdk *ragnarokSDK.SDK
+	sdk *ragnadata.SDK
 }
 
 // NewGenerator creates a new embedding text generator.
 // The provided SDK must be initialized and ready for use.
-func NewGenerator(sdk *ragnarokSDK.SDK) *Generator {
+func NewGenerator(sdk *ragnadata.SDK) *Generator {
 	return &Generator{
 		sdk: sdk,
 	}
@@ -57,7 +57,7 @@ func NewGenerator(sdk *ragnarokSDK.SDK) *Generator {
 //
 // Example:
 //
-//	text, err := generator.MonsterEmbeddingText(1002, ragnarokSDK.FormulaModeRenewal, nil)
+//	text, err := generator.MonsterEmbeddingText(1002, ragnadata.FormulaModeRenewal, nil)
 //	if err != nil {
 //	    // Handle error
 //	}
@@ -66,7 +66,7 @@ func NewGenerator(sdk *ragnarokSDK.SDK) *Generator {
 // Returns:
 //   - Rich natural language description optimized for embeddings
 //   - Error if monster not found or invalid parameters
-func (g *Generator) MonsterEmbeddingText(monsterID int, mode ragnarokSDK.FormulaMode, options *MonsterEmbeddingOptions) (string, error) {
+func (g *Generator) MonsterEmbeddingText(monsterID int, mode ragnadata.FormulaMode, options *MonsterEmbeddingOptions) (string, error) {
 	// Apply defaults
 	opts := g.applyMonsterDefaults(options)
 
@@ -90,7 +90,7 @@ func (g *Generator) MonsterEmbeddingText(monsterID int, mode ragnarokSDK.Formula
 }
 
 // generateMinimalMonsterText creates ~200 token compact description
-func (g *Generator) generateMinimalMonsterText(monster *ragnarokSDK.MonsterInfo, opts *MonsterEmbeddingOptions) string {
+func (g *Generator) generateMinimalMonsterText(monster *ragnadata.MonsterInfo, opts *MonsterEmbeddingOptions) string {
 	_ = opts // Reserved for future minimal-specific options
 	var b strings.Builder
 
@@ -115,7 +115,7 @@ func (g *Generator) generateMinimalMonsterText(monster *ragnarokSDK.MonsterInfo,
 }
 
 // generateStandardMonsterText creates ~500 token balanced description (default)
-func (g *Generator) generateStandardMonsterText(monster *ragnarokSDK.MonsterInfo, opts *MonsterEmbeddingOptions) string {
+func (g *Generator) generateStandardMonsterText(monster *ragnadata.MonsterInfo, opts *MonsterEmbeddingOptions) string {
 	var b strings.Builder
 
 	// ===== Header =====
@@ -193,7 +193,7 @@ func (g *Generator) generateStandardMonsterText(monster *ragnarokSDK.MonsterInfo
 }
 
 // generateDetailedMonsterText creates ~1000 token comprehensive description
-func (g *Generator) generateDetailedMonsterText(monster *ragnarokSDK.MonsterInfo, opts *MonsterEmbeddingOptions) string {
+func (g *Generator) generateDetailedMonsterText(monster *ragnadata.MonsterInfo, opts *MonsterEmbeddingOptions) string {
 	// Start with standard text
 	text := g.generateStandardMonsterText(monster, opts)
 
@@ -212,7 +212,7 @@ func (g *Generator) generateDetailedMonsterText(monster *ragnarokSDK.MonsterInfo
 }
 
 // generateMaximumMonsterText creates ~2000 token exhaustive description
-func (g *Generator) generateMaximumMonsterText(monster *ragnarokSDK.MonsterInfo, opts *MonsterEmbeddingOptions) string {
+func (g *Generator) generateMaximumMonsterText(monster *ragnadata.MonsterInfo, opts *MonsterEmbeddingOptions) string {
 	// Start with detailed text
 	text := g.generateDetailedMonsterText(monster, opts)
 

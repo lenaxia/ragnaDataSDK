@@ -27,7 +27,7 @@ Provide a **pure data API** that returns factual calculations and game data with
 
 ```
 ragnaDataSDK/
-├── pkg/ragnarokSDK/              # Public SDK API (main entry point)
+├── pkg/ragnadata/              # Public SDK API (main entry point)
 │   ├── sdk.go                    # SDK struct and core methods
 │   ├── types.go                  # Public data structures
 │   └── search.go                 # Search functionality
@@ -63,7 +63,7 @@ internal/types (structs)
     ↓
 internal/calculator + formulas
     ↓
-pkg/ragnarokSDK (public API)
+pkg/ragnadata (public API)
     ↓
 Consumer (application/LLM)
 ```
@@ -320,13 +320,13 @@ func TestSearchMonsters_ByLevel(t *testing.T) {
     // Arrange - setup test data
     db := setupTestDatabase(t)
     sdk := setupTestSDK(db)
-    query := ragnarokSDK.MonsterSearchQuery{
+    query := ragnadata.MonsterSearchQuery{
         MinLevel: 20,
         MaxLevel: 30,
     }
     
     // Act - execute the operation
-    results, err := sdk.SearchMonsters(query, ragnarokSDK.FormulaModeRenewal)
+    results, err := sdk.SearchMonsters(query, ragnadata.FormulaModeRenewal)
     
     // Assert - verify results
     if err != nil {
@@ -453,7 +453,7 @@ Most SDK methods require a `FormulaMode` parameter:
 monster, err := sdk.GetMonsterByName("Poring")
 
 // ✅ CORRECT
-monster, err := sdk.GetMonsterByName("Poring", ragnarokSDK.FormulaModeRenewal)
+monster, err := sdk.GetMonsterByName("Poring", ragnadata.FormulaModeRenewal)
 ```
 
 ### ❌ Don't Use Float for Game Stats
@@ -579,9 +579,9 @@ for _, monster := range monsters {
 ### Enable Debug Logging
 
 ```go
-sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+sdk, err := ragnadata.NewSDK(ragnadata.Config{
     // ... other config
-    Logger: ragnarokSDK.LoggerConfig{
+    Logger: ragnadata.LoggerConfig{
         Level: "debug",
         Output: os.Stderr,
     },

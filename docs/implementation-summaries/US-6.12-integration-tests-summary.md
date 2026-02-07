@@ -15,7 +15,7 @@ Implemented comprehensive integration tests for the SDK public API that verify c
 
 ### File Created
 
-- **`pkg/ragnarokSDK/integration_test.go`** (977 lines)
+- **`pkg/ragnadata/integration_test.go`** (977 lines)
   - Comprehensive integration test suite
   - Tests full workflows from user perspective
   - Covers all major SDK features
@@ -134,7 +134,7 @@ The integration test suite includes **14 comprehensive test scenarios** organize
 ## Test Execution Results
 
 ```bash
-$ go test -v ./pkg/ragnarokSDK -run "^Test.*Workflow|^TestRealDatabase|^TestErrorScenarios|^TestPerformance|^TestCaching|^TestFormulaMode|^TestDeterminism"
+$ go test -v ./pkg/ragnadata -run "^Test.*Workflow|^TestRealDatabase|^TestErrorScenarios|^TestPerformance|^TestCaching|^TestFormulaMode|^TestDeterminism"
 
 PASS: TestItemHuntWorkflow_Jellopy (cached)
 PASS: TestLevelingWorkflow_FindSuitableMonsters (cached)
@@ -151,7 +151,7 @@ PASS: TestFormulaMode_MonsterDataDiffers (cached)
 PASS: TestDeterminism (cached)
 PASS: TestDropSourceWorkflow_ItemHunt (1.81s)
 
-ok  	github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK	3.650s
+ok  	github.com/lenaxia/ragnaDataSDK/pkg/ragnadata	3.650s
 ```
 
 **Summary:**
@@ -338,7 +338,7 @@ All performance targets exceeded by large margins! 🚀
 ## Files Modified/Created
 
 ### Created
-- `pkg/ragnarokSDK/integration_test.go` (977 lines)
+- `pkg/ragnadata/integration_test.go` (977 lines)
 
 ### No Modifications Required
 - All existing files remain unchanged
@@ -351,16 +351,16 @@ All performance targets exceeded by large margins! 🚀
 
 ```bash
 # Run all integration tests
-go test -v ./pkg/ragnarokSDK -run "^Test.*Workflow|^TestRealDatabase|^TestErrorScenarios|^TestPerformance|^TestCaching|^TestFormulaMode|^TestDeterminism"
+go test -v ./pkg/ragnadata -run "^Test.*Workflow|^TestRealDatabase|^TestErrorScenarios|^TestPerformance|^TestCaching|^TestFormulaMode|^TestDeterminism"
 
 # Run specific workflow test
-go test -v ./pkg/ragnarokSDK -run TestItemHuntWorkflow_Jellopy
+go test -v ./pkg/ragnadata -run TestItemHuntWorkflow_Jellopy
 
 # Run with coverage
-go test ./pkg/ragnarokSDK -run "^Test.*Workflow" -coverprofile=coverage.out
+go test ./pkg/ragnadata -run "^Test.*Workflow" -coverprofile=coverage.out
 
 # Run all SDK tests
-go test ./pkg/ragnarokSDK
+go test ./pkg/ragnadata
 ```
 
 ---

@@ -110,27 +110,27 @@ Documentation is the first impression developers have of the SDK. Good documenta
 
 ### Documentation Files Required
 
-1. **pkg/ragnarokSDK/doc.go** - Package documentation (already created in US-6.9)
-2. **pkg/ragnarokSDK/examples_test.go** - Runnable examples
-3. **pkg/ragnarokSDK/README.md** or **README.md** - User-facing guide
+1. **pkg/ragnadata/doc.go** - Package documentation (already created in US-6.9)
+2. **pkg/ragnadata/examples_test.go** - Runnable examples
+3. **pkg/ragnadata/README.md** or **README.md** - User-facing guide
 4. **Godoc comments** - On all exported types/functions
 
 ### Example Test File
 
-**File:** `pkg/ragnarokSDK/examples_test.go`
+**File:** `pkg/ragnadata/examples_test.go`
 
 ```go
-package ragnarokSDK_test
+package ragnadata_test
 
 import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func ExampleNewSDK() {
-    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+    sdk, err := ragnadata.NewSDK(ragnadata.Config{
         RathenaDBPath: "/path/to/rathena/db",
         Mode:          "re",
         Region:        "iro",
@@ -161,7 +161,7 @@ func ExampleSDK_SearchMonsters() {
     sdk := initTestSDK()
     defer sdk.Close()
     
-    results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+    results, err := sdk.SearchMonsters(ragnadata.MonsterSearchQuery{
         MinLevel:  1,
         MaxLevel:  10,
         Element:   "Water",
@@ -180,7 +180,7 @@ func ExampleSDK_AnalyzeMatchup() {
     sdk := initTestSDK()
     defer sdk.Close()
     
-    char := ragnarokSDK.CharacterInput{
+    char := ragnadata.CharacterInput{
         BaseLevel: 25,
         JobLevel:  15,
         STR: 35, AGI: 20, VIT: 25,
@@ -202,7 +202,7 @@ func ExampleSDK_FindSuitableMonsters() {
     sdk := initTestSDK()
     defer sdk.Close()
     
-    char := ragnarokSDK.CharacterInput{
+    char := ragnadata.CharacterInput{
         BaseLevel: 25,
         JobLevel:  15,
         STR: 35, AGI: 20, VIT: 25,
@@ -210,7 +210,7 @@ func ExampleSDK_FindSuitableMonsters() {
         JobClass:  "Swordman",
     }
     
-    suitable, err := sdk.FindSuitableMonsters(char, ragnarokSDK.SuitabilityCriteria{
+    suitable, err := sdk.FindSuitableMonsters(char, ragnadata.SuitabilityCriteria{
         MinSuccessRate: 0.80,
         MaxResults:     3,
     })
@@ -261,16 +261,16 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
     // Initialize SDK
-    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+    sdk, err := ragnadata.NewSDK(ragnadata.Config{
         RathenaDBPath: "/path/to/rathena/db",
         Mode:          "re",      // Renewal mode
         Region:        "iro",     // iRO formulas
-        Cache: ragnarokSDK.CacheConfig{
+        Cache: ragnadata.CacheConfig{
             Enabled: true,
             MaxSize: 1000,
         },
@@ -290,7 +290,7 @@ func main() {
     fmt.Printf("HP: %d, Base Exp: %d\n", monster.HP, monster.BaseExp)
     
     // Analyze matchup
-    char := ragnarokSDK.CharacterInput{
+    char := ragnadata.CharacterInput{
         BaseLevel: 25,
         JobLevel:  15,
         STR: 35, AGI: 20, VIT: 25,
@@ -314,7 +314,7 @@ func main() {
 ### Monster Search
 
 ```go
-results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+results, err := sdk.SearchMonsters(ragnadata.MonsterSearchQuery{
     MinLevel: 20,
     MaxLevel: 30,
     Element:  "Fire",
@@ -327,7 +327,7 @@ results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
 ### Item Search
 
 ```go
-weapons, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
+weapons, err := sdk.SearchItems(ragnadata.ItemSearchQuery{
     Type:      "Weapon",
     SubType:   "Dagger",
     MinAttack: 30,
@@ -347,7 +347,7 @@ for _, dropper := range droppers {
 ### Find Suitable Monsters
 
 ```go
-suitable, err := sdk.FindSuitableMonsters(char, ragnarokSDK.SuitabilityCriteria{
+suitable, err := sdk.FindSuitableMonsters(char, ragnadata.SuitabilityCriteria{
     MinSuccessRate: 0.80,
     MaxTimeToKill:  20.0,
     MaxResults:     10,

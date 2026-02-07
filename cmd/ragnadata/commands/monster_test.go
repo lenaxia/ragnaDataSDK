@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -65,7 +65,7 @@ func TestMonsterCommand_JSONOutput(t *testing.T) {
 	err := cmd.Execute()
 	require.NoError(t, err)
 
-	var monster ragnarokSDK.MonsterInfo
+	var monster ragnadata.MonsterInfo
 	err = json.Unmarshal(buf.Bytes(), &monster)
 	require.NoError(t, err)
 	assert.Equal(t, "Poring", monster.Name)
@@ -121,18 +121,18 @@ func TestMonsterCommand_NoArguments(t *testing.T) {
 
 func setupTestSDK(t *testing.T) {
 	dbPath := getTestDatabasePath()
-	config := ragnarokSDK.Config{
+	config := ragnadata.Config{
 		RathenaDBPath: dbPath,
-		Mode:          ragnarokSDK.FormulaModeRenewal,
+		Mode:          ragnadata.FormulaModeRenewal,
 		Region:        "iro",
-		Cache: ragnarokSDK.CacheConfig{
+		Cache: ragnadata.CacheConfig{
 			Enabled: true,
 			MaxSize: 100,
 		},
 	}
 
 	var err error
-	sdk, err = ragnarokSDK.NewSDK(config)
+	sdk, err = ragnadata.NewSDK(config)
 	require.NoError(t, err, "Failed to initialize test SDK")
 }
 

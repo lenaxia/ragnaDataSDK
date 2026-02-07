@@ -121,10 +121,10 @@ Monster lookup is a fundamental operation for the SDK. Users need to:
 
 ### Step 1: Define MonsterInfo Type
 
-**File:** `pkg/ragnarokSDK/types.go`
+**File:** `pkg/ragnadata/types.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 // MonsterInfo contains complete monster data
 type MonsterInfo struct {
@@ -186,10 +186,10 @@ type ItemDrop struct {
 
 ### Step 2: Implement Lookup Methods
 
-**File:** `pkg/ragnarokSDK/monster_api.go`
+**File:** `pkg/ragnadata/monster_api.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import (
     "fmt"
@@ -327,10 +327,10 @@ func (sdk *SDK) resolveItemName(itemID int) string {
 
 ### Step 3: Add Error Types
 
-**File:** `pkg/ragnarokSDK/errors.go`
+**File:** `pkg/ragnadata/errors.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import "errors"
 
@@ -361,7 +361,7 @@ var (
 
 ### Unit Tests (Target: 95%+ coverage)
 
-**File:** `pkg/ragnarokSDK/monster_api_test.go`
+**File:** `pkg/ragnadata/monster_api_test.go`
 
 ```go
 func TestGetMonsterByID_Success(t *testing.T) {
@@ -614,7 +614,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -643,7 +643,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -677,7 +677,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -719,7 +719,7 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -751,13 +751,13 @@ import (
     "fmt"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
-func lookupMonster(sdk *ragnarokSDK.SDK, name string) {
+func lookupMonster(sdk *ragnadata.SDK, name string) {
     monster, err := sdk.GetMonsterByName(name)
     if err != nil {
-        if errors.Is(err, ragnarokSDK.ErrMonsterNotFound) {
+        if errors.Is(err, ragnadata.ErrMonsterNotFound) {
             fmt.Printf("Monster %q does not exist\n", name)
             return
         }

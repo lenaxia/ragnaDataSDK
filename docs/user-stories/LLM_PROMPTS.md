@@ -331,11 +331,11 @@ If gaps exist, provide detailed gap report for resolution.
 **Story Sequence**: 12 stories covering initialization, lookups, matchup analysis, documentation.
 
 **Key Files**:
-- `pkg/ragnarokSDK/sdk.go` - Main SDK
-- `pkg/ragnarokSDK/types.go` - Public types
-- `pkg/ragnarokSDK/monster_api.go` - Monster methods
-- `pkg/ragnarokSDK/item_api.go` - Item methods
-- `pkg/ragnarokSDK/matchup_api.go` - Matchup methods
+- `pkg/ragnadata/sdk.go` - Main SDK
+- `pkg/ragnadata/types.go` - Public types
+- `pkg/ragnadata/monster_api.go` - Monster methods
+- `pkg/ragnadata/item_api.go` - Item methods
+- `pkg/ragnadata/matchup_api.go` - Matchup methods
 
 **Critical Requirements**:
 - All types JSON-serializable

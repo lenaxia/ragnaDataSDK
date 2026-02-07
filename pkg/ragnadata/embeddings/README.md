@@ -18,14 +18,14 @@ package main
 
 import (
     "fmt"
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK/embeddings"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata/embeddings"
 )
 
 func main() {
     // Initialize SDK
-    config := ragnarokSDK.DefaultConfig("./test/fixtures")
-    sdk, _ := ragnarokSDK.NewSDK(config)
+    config := ragnadata.DefaultConfig("./test/fixtures")
+    sdk, _ := ragnadata.NewSDK(config)
     defer sdk.Close()
 
     // Create embedding generator
@@ -34,7 +34,7 @@ func main() {
     // Generate embedding text for Poring (monster ID 1002)
     text, _ := generator.MonsterEmbeddingText(
         1002, 
-        ragnarokSDK.FormulaModeRenewal, 
+        ragnadata.FormulaModeRenewal, 
         nil, // Use default options
     )
 
@@ -323,7 +323,7 @@ BenchmarkMonsterEmbeddingText_Standard    73,896 ops   14.7 µs/op    6.5 KB/op
 ```go
 type Generator struct {}
 
-func NewGenerator(sdk *ragnarokSDK.SDK) *Generator
+func NewGenerator(sdk *ragnadata.SDK) *Generator
 ```
 
 ### Monster Embedding
@@ -331,7 +331,7 @@ func NewGenerator(sdk *ragnarokSDK.SDK) *Generator
 ```go
 func (g *Generator) MonsterEmbeddingText(
     monsterID int,
-    mode ragnarokSDK.FormulaMode,
+    mode ragnadata.FormulaMode,
     options *MonsterEmbeddingOptions,
 ) (string, error)
 ```
@@ -364,12 +364,12 @@ const (
 
 Run tests:
 ```bash
-go test ./pkg/ragnarokSDK/embeddings/... -v
+go test ./pkg/ragnadata/embeddings/... -v
 ```
 
 Run benchmarks:
 ```bash
-go test ./pkg/ragnarokSDK/embeddings/... -bench=. -benchmem
+go test ./pkg/ragnadata/embeddings/... -bench=. -benchmem
 ```
 
 ## Examples

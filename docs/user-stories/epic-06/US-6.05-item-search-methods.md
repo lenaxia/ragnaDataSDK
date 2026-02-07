@@ -114,10 +114,10 @@ Item search enables filtering the item database by multiple criteria simultaneou
 
 ### Step 1: Define Search Query Type
 
-**File:** `pkg/ragnarokSDK/queries.go`
+**File:** `pkg/ragnadata/queries.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 // ItemSearchQuery specifies item search criteria
 type ItemSearchQuery struct {
@@ -158,7 +158,7 @@ type ItemSearchQuery struct {
 
 ### Step 2: Implement Search Method
 
-**File:** `pkg/ragnarokSDK/item_api.go`
+**File:** `pkg/ragnadata/item_api.go`
 
 ```go
 // SearchItems searches for items matching the given criteria
@@ -436,7 +436,7 @@ func sortItems(items []ItemInfo, sortBy, sortOrder string) {
 
 ### Unit Tests (Target: 95%+ coverage)
 
-**File:** `pkg/ragnarokSDK/item_search_test.go`
+**File:** `pkg/ragnadata/item_search_test.go`
 
 ```go
 func TestSearchItems_NoFilters(t *testing.T) {
@@ -720,7 +720,7 @@ func BenchmarkSearchItems_FullScan(b *testing.B) {
 ### Example 1: Find Weapon Upgrades
 
 ```go
-results, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
+results, err := sdk.SearchItems(ragnadata.ItemSearchQuery{
     Type:             "Weapon",
     SubType:          "Dagger",
     MinAttack:        30,
@@ -740,7 +740,7 @@ for _, weapon := range results {
 ### Example 2: Find Affordable Armor
 
 ```go
-results, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
+results, err := sdk.SearchItems(ragnadata.ItemSearchQuery{
     Type:        "Armor",
     MinDefense:  10,
     MaxBuyPrice: 50000,
@@ -752,7 +752,7 @@ results, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
 ### Example 3: Find Slotted Equipment
 
 ```go
-results, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
+results, err := sdk.SearchItems(ragnadata.ItemSearchQuery{
     Type:             "Weapon",
     MinSlots:         2,
     MustBeRefineable: true,
@@ -764,7 +764,7 @@ results, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
 ### Example 4: Find Cards for Specific Slot
 
 ```go
-results, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
+results, err := sdk.SearchItems(ragnadata.ItemSearchQuery{
     Type: "Card",
     // Additional filtering based on equip location
 })

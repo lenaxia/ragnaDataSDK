@@ -1,5 +1,5 @@
 /*
-Package ragnarokSDK provides a pure data API for Ragnarok Online combat analysis.
+Package ragnadata provides a pure data API for Ragnarok Online combat analysis.
 
 This SDK loads rAthena database files and performs combat calculations without
 making recommendations or strategic decisions. It returns factual data for
@@ -32,11 +32,11 @@ to seamlessly switch between these two calculation systems.
 
 Initialize the SDK with configuration:
 
-	sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+	sdk, err := ragnadata.NewSDK(ragnadata.Config{
 		RathenaDBPath: "/path/to/rathena/db",
 		Mode:          "re",      // Renewal mode
 		Region:        "iro",     // iRO formulas
-		Cache: ragnarokSDK.CacheConfig{
+		Cache: ragnadata.CacheConfig{
 			Enabled: true,
 			MaxSize: 1000,
 		},
@@ -50,64 +50,64 @@ Initialize the SDK with configuration:
 
 Look up monsters by ID, name, or Aegis name:
 
-	monster, err := sdk.GetMonsterByID(1002, ragnarokSDK.FormulaModeRenewal) // Poring
-	monster, err := sdk.GetMonsterByName("Poring", ragnarokSDK.FormulaModeRenewal)
-	monster, err := sdk.GetMonsterByAegisName("PORING", ragnarokSDK.FormulaModeRenewal)
+	monster, err := sdk.GetMonsterByID(1002, ragnadata.FormulaModeRenewal) // Poring
+	monster, err := sdk.GetMonsterByName("Poring", ragnadata.FormulaModeRenewal)
+	monster, err := sdk.GetMonsterByAegisName("PORING", ragnadata.FormulaModeRenewal)
 
 # Monster Search
 
 Search monsters with filters:
 
-	results, err := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+	results, err := sdk.SearchMonsters(ragnadata.MonsterSearchQuery{
 		MinLevel: 10,
 		MaxLevel: 20,
 		Elements: []string{"Fire"},
 		Races:    []string{"Demon"},
 		SortBy:   "base_exp",
-	}, ragnarokSDK.FormulaModeRenewal)
+	}, ragnadata.FormulaModeRenewal)
 
 # Item Lookup
 
 Look up items by ID, name, or Aegis name:
 
-	item, err := sdk.GetItemByID(1201, ragnarokSDK.FormulaModeRenewal) // Knife
-	item, err := sdk.GetItemByName("Knife", ragnarokSDK.FormulaModeRenewal)
+	item, err := sdk.GetItemByID(1201, ragnadata.FormulaModeRenewal) // Knife
+	item, err := sdk.GetItemByName("Knife", ragnadata.FormulaModeRenewal)
 
 # Item Search
 
 Search items with filters:
 
-	weapons, err := sdk.SearchItems(ragnarokSDK.ItemSearchQuery{
+	weapons, err := sdk.SearchItems(ragnadata.ItemSearchQuery{
 		Type:      "Weapon",
 		SubType:   "Dagger",
 		MinAttack: 30,
 		SortBy:    "attack",
-	}, ragnarokSDK.FormulaModeRenewal)
+	}, ragnadata.FormulaModeRenewal)
 
 # Drop Source Search
 
 Find monsters that drop a specific item:
 
-	droppers, err := sdk.GetMonstersDropping(909, 0.10, ragnarokSDK.FormulaModeRenewal) // Jellopy, 10%+
-	droppers, err := sdk.GetMonstersDroppingByName("Jellopy", 0.10, ragnarokSDK.FormulaModeRenewal)
+	droppers, err := sdk.GetMonstersDropping(909, 0.10, ragnadata.FormulaModeRenewal) // Jellopy, 10%+
+	droppers, err := sdk.GetMonstersDroppingByName("Jellopy", 0.10, ragnadata.FormulaModeRenewal)
 
 # Matchup Analysis
 
 Analyze combat between character and monster:
 
-	char := ragnarokSDK.CharacterInput{
+	char := ragnadata.CharacterInput{
 		BaseLevel: 25,
 		JobLevel:  15,
 		STR: 35, AGI: 20, VIT: 25,
 		INT: 1,  DEX: 25, LUK: 1,
 		JobClass:  "Swordman",
 		MaxHP:     1200,
-		Equipment: ragnarokSDK.EquipmentInput{
-			Weapon: &ragnarokSDK.ItemInput{ID: 1104}, // Falchion
+		Equipment: ragnadata.EquipmentInput{
+			Weapon: &ragnadata.ItemInput{ID: 1104}, // Falchion
 		},
 	}
 
-	result, err := sdk.AnalyzeMatchup(char, 1002, ragnarokSDK.FormulaModeRenewal) // vs Poring
+	result, err := sdk.AnalyzeMatchup(char, 1002, ragnadata.FormulaModeRenewal) // vs Poring
 
 	fmt.Printf("Success Rate: %.1f%%\n", result.SuccessRate*100)
 	fmt.Printf("Time to Kill: %.1fs\n", result.TimeToKill)
@@ -116,11 +116,11 @@ Analyze combat between character and monster:
 
 Find monsters suitable for farming:
 
-	suitable, err := sdk.FindSuitableMonsters(char, ragnarokSDK.SuitabilityCriteria{
+	suitable, err := sdk.FindSuitableMonsters(char, ragnadata.SuitabilityCriteria{
 		MinSuccessRate: 0.80,
 		MaxTimeToKill:  20.0,
 		MaxResults:     10,
-	}, ragnarokSDK.FormulaModeRenewal)
+	}, ragnadata.FormulaModeRenewal)
 
 	for _, s := range suitable {
 		fmt.Printf("%s: %.1f exp/sec\n", s.Monster.Name, s.ExpPerSecond)
@@ -149,9 +149,9 @@ Configure via Config.Region: "iro", "kro", or "jro"
 
 All methods return errors for invalid inputs:
 
-	monster, err := sdk.GetMonsterByID(99999, ragnarokSDK.FormulaModeRenewal)
+	monster, err := sdk.GetMonsterByID(99999, ragnadata.FormulaModeRenewal)
 	if err != nil {
-		if ragnarokSDK.IsNotFoundError(err) {
+		if ragnadata.IsNotFoundError(err) {
 			// Handle not found
 		}
 		// Handle other errors
@@ -163,7 +163,7 @@ All public types are JSON-serializable:
 
 	jsonData, err := json.Marshal(monster)
 
-	var decoded ragnarokSDK.MonsterInfo
+	var decoded ragnadata.MonsterInfo
 	err = json.Unmarshal(jsonData, &decoded)
 
 # Thread Safety
@@ -193,4 +193,4 @@ The SDK returns ONLY factual data, never recommendations:
 
 Strategic decisions are left to the LLM consumer.
 */
-package ragnarokSDK
+package ragnadata

@@ -523,7 +523,7 @@ ragnadata benchmark --compare-modes matchup char.json
 **Logging:**
 ```go
 // Structured logging
-sdk.SetLogLevel(ragnarokSDK.LogInfo)
+sdk.SetLogLevel(ragnadata.LogInfo)
 sdk.SetLogger(customLogger)
 
 // Logs include:

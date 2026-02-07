@@ -110,10 +110,10 @@ SDK initialization is the foundational entry point for all SDK functionality. It
 
 ### Step 1: Define Configuration Types
 
-**File:** `pkg/ragnarokSDK/config.go`
+**File:** `pkg/ragnadata/config.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import "time"
 
@@ -158,10 +158,10 @@ func DefaultConfig(rathenaDBPath string) Config {
 
 ### Step 2: Implement SDK Struct
 
-**File:** `pkg/ragnarokSDK/sdk.go`
+**File:** `pkg/ragnadata/sdk.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import (
     "fmt"
@@ -242,10 +242,10 @@ func (sdk *SDK) Config() Config {
 
 ### Step 3: Implement Validation
 
-**File:** `pkg/ragnarokSDK/validation.go`
+**File:** `pkg/ragnadata/validation.go`
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 import (
     "errors"
@@ -325,7 +325,7 @@ func applyDefaults(config Config) Config {
 
 ### Unit Tests (Target: 95%+ coverage)
 
-**File:** `pkg/ragnarokSDK/sdk_test.go`
+**File:** `pkg/ragnadata/sdk_test.go`
 
 ```go
 func TestNewSDK_Success_WithAllFields(t *testing.T) {
@@ -550,16 +550,16 @@ package main
 import (
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
     // Create SDK with explicit configuration
-    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+    sdk, err := ragnadata.NewSDK(ragnadata.Config{
         RathenaDBPath: "/home/user/rathena/db/re",
         Mode:          "re",
         Region:        "iro",
-        Cache: ragnarokSDK.CacheConfig{
+        Cache: ragnadata.CacheConfig{
             Enabled:    true,
             MaxSize:    1000,
             DefaultTTL: 5 * time.Minute,
@@ -583,14 +583,14 @@ package main
 import (
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
     // Use defaults (iRO formulas, Renewal, cache enabled)
-    config := ragnarokSDK.DefaultConfig("/home/user/rathena/db/re")
+    config := ragnadata.DefaultConfig("/home/user/rathena/db/re")
     
-    sdk, err := ragnarokSDK.NewSDK(config)
+    sdk, err := ragnadata.NewSDK(config)
     if err != nil {
         log.Fatalf("Initialization failed: %v", err)
     }
@@ -608,16 +608,16 @@ package main
 import (
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
     // Initialize for Pre-Renewal mechanics
-    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+    sdk, err := ragnadata.NewSDK(ragnadata.Config{
         RathenaDBPath: "/home/user/rathena/db/pre-re",
         Mode:          "pre-re",  // Pre-Renewal formulas
         Region:        "iro",
-        Cache: ragnarokSDK.CacheConfig{
+        Cache: ragnadata.CacheConfig{
             Enabled: true,
             MaxSize: 500,
         },
@@ -640,17 +640,17 @@ import (
     "errors"
     "log"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
-func initializeSDK(dbPath string) (*ragnarokSDK.SDK, error) {
-    config := ragnarokSDK.Config{
+func initializeSDK(dbPath string) (*ragnadata.SDK, error) {
+    config := ragnadata.Config{
         RathenaDBPath: dbPath,
         Mode:          "re",
         Region:        "iro",
     }
     
-    sdk, err := ragnarokSDK.NewSDK(config)
+    sdk, err := ragnadata.NewSDK(config)
     if err != nil {
         // Provide context for the error
         return nil, fmt.Errorf("SDK initialization failed: %w", err)
@@ -681,7 +681,7 @@ import (
     "log"
     "os"
     
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
@@ -691,13 +691,13 @@ func main() {
         log.Fatalf("Failed to read config: %v", err)
     }
     
-    var config ragnarokSDK.Config
+    var config ragnadata.Config
     if err := json.Unmarshal(configFile, &config); err != nil {
         log.Fatalf("Failed to parse config: %v", err)
     }
     
     // Initialize SDK
-    sdk, err := ragnarokSDK.NewSDK(config)
+    sdk, err := ragnadata.NewSDK(config)
     if err != nil {
         log.Fatalf("Failed to initialize SDK: %v", err)
     }
@@ -726,7 +726,7 @@ func main() {
 
 ## Definition of Done
 
-- [ ] All code implemented in `pkg/ragnarokSDK/`
+- [ ] All code implemented in `pkg/ragnadata/`
 - [ ] Config struct has all required fields (Mode, Region, Cache)
 - [ ] Validation catches all invalid configurations
 - [ ] Default values applied correctly

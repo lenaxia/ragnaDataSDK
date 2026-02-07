@@ -1,7 +1,7 @@
 # Low-Level Design: SDK API Layer
 
 **Document:** 2026-01-22_11_lld_sdk_api_layer.md  
-**Domain:** SDK API Layer (`pkg/ragnarokSDK`)  
+**Domain:** SDK API Layer (`pkg/ragnadata`)  
 **Status:** Design - Authoritative  
 **Related:**
 - 2026-01-22_01_sdk_pure_data_design.md (HLDS - Authoritative API spec)
@@ -29,7 +29,7 @@ This is the **contract** between SDK and consumers. Changes here must be backwar
 
 ```
 pkg/
-└── ragnarokSDK/
+└── ragnadata/
     ├── sdk.go           # Main SDK struct and initialization
     ├── types.go         # Public data structures
     ├── queries.go       # Search query types
@@ -43,7 +43,7 @@ pkg/
 ### Package Visibility
 
 ```go
-package ragnarokSDK // pkg/ragnarokSDK - EXPORTED/PUBLIC
+package ragnadata // pkg/ragnadata - EXPORTED/PUBLIC
 ```
 
 **All types in this package are public and stable.**
@@ -836,7 +836,7 @@ func TestMatchupResult_JSONSerialization(t *testing.T) {
 ## Alignment with HLDS
 
 ### HLDS Requirements Met
-✅ Clean public API (pkg/ragnarokSDK)  
+✅ Clean public API (pkg/ragnadata)  
 ✅ All methods from HLDS spec implemented  
 ✅ Type-safe structs (no map[string]interface{})  
 ✅ JSON-serializable types  

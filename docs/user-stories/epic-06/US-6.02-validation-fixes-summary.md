@@ -19,13 +19,13 @@ This document summarizes the critical fixes applied to US-6.02: Monster Lookup M
 **Problem:** MonsterInfo struct was missing behavior flags specified in the user story.
 
 **Fix Applied:**
-- Added fields to `MonsterInfo` struct in `pkg/ragnarokSDK/types.go`:
+- Added fields to `MonsterInfo` struct in `pkg/ragnadata/types.go`:
   - `IsAggressive bool` - Monster attacks on sight
   - `CanAssist bool` - Monster helps nearby allies  
   - `IsBoss bool` - Boss/MVP monster
   - `IsPlant bool` - Plant-type monster (immobile)
 
-**Extraction Logic** (`pkg/ragnarokSDK/sdk.go`):
+**Extraction Logic** (`pkg/ragnadata/sdk.go`):
 ```go
 // Extract from Class field
 isBoss := m.Class == "Boss"
@@ -50,9 +50,9 @@ if m.Modes != nil {
 - Tested with Poring (Plant) and Baphomet (Boss)
 
 **Files Modified:**
-- `pkg/ragnarokSDK/types.go`
-- `pkg/ragnarokSDK/sdk.go`
-- `pkg/ragnarokSDK/sdk_test.go`
+- `pkg/ragnadata/types.go`
+- `pkg/ragnadata/sdk.go`
+- `pkg/ragnadata/sdk_test.go`
 
 ---
 
@@ -62,14 +62,14 @@ if m.Modes != nil {
 
 **Fix Applied:**
 - Renamed `MonsterDrop` to `ItemDrop` (kept `MonsterDrop` as alias)
-- Added fields in `pkg/ragnarokSDK/types.go`:
+- Added fields in `pkg/ragnadata/types.go`:
   - `ItemID int` - Item database ID (-1 if unresolved)
   - `ItemName string` - Item display name
   - `Amount int` - Stack size (defaults to 1)
   - `Rate float64` - Drop rate 0.0-1.0
   - `StealProtected bool` - Cannot be stolen
 
-**Item ID Resolution** (`pkg/ragnarokSDK/sdk.go`):
+**Item ID Resolution** (`pkg/ragnadata/sdk.go`):
 ```go
 func (s *SDK) resolveItemID(itemName string, mode FormulaMode) int {
     dbItem, err := s.dbMgr.GetItem(itemName, toInternalMode(mode))
@@ -86,9 +86,9 @@ func (s *SDK) resolveItemID(itemName string, mode FormulaMode) int {
 - `TestMonsterInfo_ItemDropStructure` - Verifies ItemDrop structure
 
 **Files Modified:**
-- `pkg/ragnarokSDK/types.go`
-- `pkg/ragnarokSDK/sdk.go`
-- `pkg/ragnarokSDK/sdk_test.go`
+- `pkg/ragnadata/types.go`
+- `pkg/ragnadata/sdk.go`
+- `pkg/ragnadata/sdk_test.go`
 
 **Note:** ItemID is properly resolved when item exists in database. Returns -1 with warning for unknown items.
 
@@ -123,8 +123,8 @@ sdk.GetMonsterByAegisName("poring", mode)  // ✅
 **Files Modified:**
 - `internal/database/database.go`
 - `internal/database/indices.go`
-- `pkg/ragnarokSDK/sdk.go`
-- `pkg/ragnarokSDK/sdk_test.go`
+- `pkg/ragnadata/sdk.go`
+- `pkg/ragnadata/sdk_test.go`
 
 ---
 
@@ -134,13 +134,13 @@ sdk.GetMonsterByAegisName("poring", mode)  // ✅
 
 **Fix Applied:**
 
-**MonsterInfo** (`pkg/ragnarokSDK/types.go`):
+**MonsterInfo** (`pkg/ragnadata/types.go`):
 - `Attack` → `ATK` (`json:"atk"`)
 - `Attack2` → `ATK2` (`json:"atk2"`)
 - `Defense` → `DEF` (`json:"def"`)
 - `MagicDefense` → `MDEF` (`json:"mdef"`)
 
-**ItemInfo** (`pkg/ragnarokSDK/types.go`):
+**ItemInfo** (`pkg/ragnadata/types.go`):
 - `Attack` → `ATK` (`json:"atk"`)
 - `MagicAttack` → `MATK` (`json:"matk"`)
 - `Defense` → `DEF` (`json:"def"`)
@@ -151,8 +151,8 @@ sdk.GetMonsterByAegisName("poring", mode)  // ✅
 - `sortItems()` updated to handle both "attack" and "atk" sort keys
 
 **Files Modified:**
-- `pkg/ragnarokSDK/types.go`
-- `pkg/ragnarokSDK/sdk.go`
+- `pkg/ragnadata/types.go`
+- `pkg/ragnadata/sdk.go`
 
 ---
 
@@ -179,7 +179,7 @@ Mode-at-initialization was rejected because it would require separate SDK instan
 **Documentation:**
 This decision is documented in:
 - This summary document
-- Code comments in `pkg/ragnarokSDK/sdk.go`
+- Code comments in `pkg/ragnadata/sdk.go`
 - User story acceptance criteria notes
 
 ---
@@ -189,7 +189,7 @@ This decision is documented in:
 **Problem:** Tests were taking 100+ seconds due to loading database for each test.
 
 **Fix Applied:**
-Implemented `sync.Once` pattern in `pkg/ragnarokSDK/sdk_test.go`:
+Implemented `sync.Once` pattern in `pkg/ragnadata/sdk_test.go`:
 
 ```go
 var (
@@ -213,7 +213,7 @@ func setupTestSDK(t *testing.T) *SDK {
 - **Improvement: 40x faster!**
 
 **Files Modified:**
-- `pkg/ragnarokSDK/sdk_test.go`
+- `pkg/ragnadata/sdk_test.go`
 
 ---
 
@@ -222,7 +222,7 @@ func setupTestSDK(t *testing.T) *SDK {
 ### All Critical Tests Passing ✅
 
 ```bash
-go test ./pkg/ragnarokSDK -run "TestGetMonster|TestMonsterInfo|TestSearchMonsters"
+go test ./pkg/ragnadata -run "TestGetMonster|TestMonsterInfo|TestSearchMonsters"
 ```
 
 **Results:**
@@ -244,13 +244,13 @@ go test ./pkg/ragnarokSDK -run "TestGetMonster|TestMonsterInfo|TestSearchMonster
 ## Files Modified Summary
 
 ### Core Implementation
-1. `pkg/ragnarokSDK/types.go`
+1. `pkg/ragnadata/types.go`
    - Added behavior boolean fields to MonsterInfo
    - Renamed MonsterDrop to ItemDrop, added ItemID and Amount fields
    - Renamed Attack/Defense to ATK/DEF in MonsterInfo
    - Renamed Attack/Defense to ATK/DEF in ItemInfo
 
-2. `pkg/ragnarokSDK/sdk.go`
+2. `pkg/ragnadata/sdk.go`
    - Converted `convertMonster()` to SDK method for item resolution
    - Implemented `resolveItemID()` with proper database lookup
    - Updated behavior flag extraction logic
@@ -267,7 +267,7 @@ go test ./pkg/ragnarokSDK -run "TestGetMonster|TestMonsterInfo|TestSearchMonster
    - Made both GetMonsterByName and GetMonsterByAegisName case-insensitive
 
 ### Tests
-5. `pkg/ragnarokSDK/sdk_test.go`
+5. `pkg/ragnadata/sdk_test.go`
    - Added sync.Once pattern for shared SDK instance
    - Updated test expectations for case-insensitive lookups
    - Added behavior flags verification test

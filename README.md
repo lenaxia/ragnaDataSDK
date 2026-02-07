@@ -49,16 +49,16 @@ package main
 import (
     "fmt"
     "log"
-    "github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+    "github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 func main() {
     // Initialize SDK
-    sdk, err := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+    sdk, err := ragnadata.NewSDK(ragnadata.Config{
         RathenaDBPath: "/path/to/rathena/db",
-        Mode:          ragnarokSDK.FormulaModeRenewal,
+        Mode:          ragnadata.FormulaModeRenewal,
         Region:        "iro",
-        Cache: ragnarokSDK.CacheConfig{
+        Cache: ragnadata.CacheConfig{
             Enabled: true,
             MaxSize: 1000,
         },
@@ -69,7 +69,7 @@ func main() {
     defer sdk.Close()
     
     // Look up a monster
-    monster, err := sdk.GetMonsterByName("Poring", ragnarokSDK.FormulaModeRenewal)
+    monster, err := sdk.GetMonsterByName("Poring", ragnadata.FormulaModeRenewal)
     if err != nil {
         log.Fatal(err)
     }
@@ -77,16 +77,16 @@ func main() {
         monster.Name, monster.Level, monster.HP, monster.BaseExp)
     
     // Analyze combat matchup
-    char := ragnarokSDK.CharacterInput{
+    char := ragnadata.CharacterInput{
         BaseLevel: 25, JobLevel: 15,
         STR: 35, AGI: 20, VIT: 25, INT: 1, DEX: 25, LUK: 1,
         JobClass: "Swordman", MaxHP: 1200,
-        Equipment: ragnarokSDK.EquipmentInput{
-            Weapon: &ragnarokSDK.ItemInput{ID: 1104}, // Falchion
+        Equipment: ragnadata.EquipmentInput{
+            Weapon: &ragnadata.ItemInput{ID: 1104}, // Falchion
         },
     }
     
-    result, err := sdk.AnalyzeMatchup(char, 1002, ragnarokSDK.FormulaModeRenewal)
+    result, err := sdk.AnalyzeMatchup(char, 1002, ragnadata.FormulaModeRenewal)
     if err != nil {
         log.Fatal(err)
     }
@@ -100,30 +100,30 @@ func main() {
 **Search for Monsters:**
 ```go
 // Find fire demons level 20-30
-results, _ := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+results, _ := sdk.SearchMonsters(ragnadata.MonsterSearchQuery{
     MinLevel: 20, MaxLevel: 30,
     Elements: []string{"Fire"},
     Races:    []string{"Demon"},
     SortBy:   "base_exp",
     Limit:    10,
-}, ragnarokSDK.FormulaModeRenewal)
+}, ragnadata.FormulaModeRenewal)
 
 // Find monsters by spawn location
-fieldMonsters, _ := sdk.SearchMonsters(ragnarokSDK.MonsterSearchQuery{
+fieldMonsters, _ := sdk.SearchMonsters(ragnadata.MonsterSearchQuery{
     SpawnMap: "prt_fild08",  // Prontera Field 08
     MaxLevel: 30,
-}, ragnarokSDK.FormulaModeRenewal)
+}, ragnadata.FormulaModeRenewal)
 ```
 
 **Find Where Monsters Spawn:**
 ```go
-locations, _ := sdk.GetMonsterSpawnLocations(1002, ragnarokSDK.FormulaModeRenewal) // Poring
+locations, _ := sdk.GetMonsterSpawnLocations(1002, ragnadata.FormulaModeRenewal) // Poring
 fmt.Printf("%s spawns on %d maps\n", locations.MonsterName, len(locations.Maps))
 ```
 
 **Find Drop Sources:**
 ```go
-droppers, _ := sdk.GetMonstersDropping(909, 0.10, ragnarokSDK.FormulaModeRenewal) // Jellopy, 10%+
+droppers, _ := sdk.GetMonstersDropping(909, 0.10, ragnadata.FormulaModeRenewal) // Jellopy, 10%+
 for _, d := range droppers {
     fmt.Printf("%s: %.1f%%\n", d.Monster.Name, d.DropRate*100)
 }
@@ -131,11 +131,11 @@ for _, d := range droppers {
 
 **Find Suitable Monsters:**
 ```go
-suitable, _ := sdk.FindSuitableMonsters(char, ragnarokSDK.SuitabilityCriteria{
+suitable, _ := sdk.FindSuitableMonsters(char, ragnadata.SuitabilityCriteria{
     MinSuccessRate: 0.80,  // 80%+ success rate
     MaxTimeToKill:  20.0,  // Kill in < 20 seconds
     MaxResults:     10,
-}, ragnarokSDK.FormulaModeRenewal)
+}, ragnadata.FormulaModeRenewal)
 ```
 
 ## CLI Usage
@@ -215,7 +215,7 @@ ragnadata drops Jellopy --min-rate 0.1 --db ~/rathena/db
 ## Architecture
 
 ```
-pkg/ragnarokSDK/         # Public SDK API
+pkg/ragnadata/         # Public SDK API
 internal/
   ├── database/          # rAthena YAML loader
   ├── calculator/        # Combat analysis engine
@@ -231,12 +231,12 @@ examples/               # Usage examples
 The SDK provides structured errors:
 
 ```go
-monster, err := sdk.GetMonsterByID(99999, ragnarokSDK.FormulaModeRenewal)
+monster, err := sdk.GetMonsterByID(99999, ragnadata.FormulaModeRenewal)
 if err != nil {
-    if ragnarokSDK.IsNotFoundError(err) {
+    if ragnadata.IsNotFoundError(err) {
         // Handle not found
     }
-    var sdkErr *ragnarokSDK.SDKError
+    var sdkErr *ragnadata.SDKError
     if errors.As(err, &sdkErr) {
         log.Printf("Operation: %s, Code: %s", sdkErr.Op, sdkErr.Code)
     }

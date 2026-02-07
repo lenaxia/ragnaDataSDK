@@ -354,7 +354,7 @@ func (c *Calculator) CalculateMatchup(req MatchupRequest) (*MatchupResult, error
 ### SDK Config Addition
 
 ```go
-package ragnarokSDK
+package ragnadata
 
 type Config struct {
     RathenaDBPath string // Path to rAthena database
@@ -369,14 +369,14 @@ type Config struct {
 
 ```go
 // Default: iRO formulas
-sdk, _ := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+sdk, _ := ragnadata.NewSDK(ragnadata.Config{
     RathenaDBPath: "~/rathena/db",
     Mode:          "re",
     Region:        "iro", // or omit for default
 })
 
 // Korean RO formulas
-sdk, _ := ragnarokSDK.NewSDK(ragnarokSDK.Config{
+sdk, _ := ragnadata.NewSDK(ragnadata.Config{
     RathenaDBPath: "~/rathena/db",
     Mode:          "re",
     Region:        "kro",

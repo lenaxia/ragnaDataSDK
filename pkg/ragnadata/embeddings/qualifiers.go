@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 )
 
 // =============================================================================
@@ -153,7 +153,7 @@ func elementWeakness(element string) string {
 // =============================================================================
 
 // calculateDifficultyTier determines overall monster difficulty
-func calculateDifficultyTier(monster *ragnarokSDK.MonsterInfo) string {
+func calculateDifficultyTier(monster *ragnadata.MonsterInfo) string {
 	score := 0
 
 	// HP contribution
@@ -220,7 +220,7 @@ func calculateDifficultyTier(monster *ragnarokSDK.MonsterInfo) string {
 }
 
 // calculateFarmingValue determines farming value based on drops and spawn availability
-func calculateFarmingValue(monster *ragnarokSDK.MonsterInfo) string {
+func calculateFarmingValue(monster *ragnadata.MonsterInfo) string {
 	value := 0
 
 	// Drop value (check for high-rate drops)
@@ -279,7 +279,7 @@ func calculateFarmingValue(monster *ragnarokSDK.MonsterInfo) string {
 // =============================================================================
 
 // generateUsageContext creates strategic usage notes for a monster
-func generateUsageContext(monster *ragnarokSDK.MonsterInfo, difficulty, farmingValue string) string {
+func generateUsageContext(monster *ragnadata.MonsterInfo, difficulty, farmingValue string) string {
 	var notes []string
 
 	// Difficulty-based notes
@@ -347,14 +347,14 @@ func generateUsageContext(monster *ragnarokSDK.MonsterInfo, difficulty, farmingV
 // =============================================================================
 
 // generateSpawnSection creates spawn location information
-func (g *Generator) generateSpawnSection(monster *ragnarokSDK.MonsterInfo, maxSpawns int) string {
+func (g *Generator) generateSpawnSection(monster *ragnadata.MonsterInfo, maxSpawns int) string {
 	// Note: Spawn data not currently in MonsterInfo
 	// This is a placeholder for when spawn data is available
 	return "\nSpawn Locations:\n(Spawn data not currently available)\n\n"
 }
 
 // generateBehavioralSection creates detailed behavioral analysis
-func (g *Generator) generateBehavioralSection(monster *ragnarokSDK.MonsterInfo) string {
+func (g *Generator) generateBehavioralSection(monster *ragnadata.MonsterInfo) string {
 	var b strings.Builder
 
 	b.WriteString("\nDetailed Behavior:\n")
@@ -385,7 +385,7 @@ func (g *Generator) generateBehavioralSection(monster *ragnarokSDK.MonsterInfo) 
 }
 
 // generateElementSection creates detailed elemental interaction information
-func (g *Generator) generateElementSection(monster *ragnarokSDK.MonsterInfo) string {
+func (g *Generator) generateElementSection(monster *ragnadata.MonsterInfo) string {
 	var b strings.Builder
 
 	b.WriteString("\nElemental Interactions:\n")
@@ -410,7 +410,7 @@ func (g *Generator) generateElementSection(monster *ragnarokSDK.MonsterInfo) str
 }
 
 // generateAllDropsSection lists all drops beyond MaxDrops
-func (g *Generator) generateAllDropsSection(monster *ragnarokSDK.MonsterInfo, alreadyShown int) string {
+func (g *Generator) generateAllDropsSection(monster *ragnadata.MonsterInfo, alreadyShown int) string {
 	if len(monster.Drops) <= alreadyShown {
 		return ""
 	}
@@ -431,7 +431,7 @@ func (g *Generator) generateAllDropsSection(monster *ragnarokSDK.MonsterInfo, al
 }
 
 // generateStrategicSection provides high-level strategic recommendations
-func (g *Generator) generateStrategicSection(monster *ragnarokSDK.MonsterInfo) string {
+func (g *Generator) generateStrategicSection(monster *ragnadata.MonsterInfo) string {
 	var b strings.Builder
 
 	b.WriteString("\nStrategic Notes:\n")

@@ -38,7 +38,7 @@ internal/formulas/
 
 ### 2. Build Error Resolution
 
-**Issue:** Pre-existing build errors in `pkg/ragnarokSDK` package prevented full project build.
+**Issue:** Pre-existing build errors in `pkg/ragnadata` package prevented full project build.
 
 **Root Causes Identified:**
 1. Missing `LoadDatabase` convenience function
@@ -75,7 +75,7 @@ Added to `internal/database/types.go`:
 type MonsterInfo = Monster  // Backward compatibility alias
 ```
 
-Fixed in `pkg/ragnarokSDK/sdk.go`:
+Fixed in `pkg/ragnadata/sdk.go`:
 - Changed field references from `db.STR` to `db.Str` (and AGI, VIT, INT, DEX, LUK)
 - Changed `db.AI` to `db.Ai`
 - Changed `db.UnequipScript` to `db.UnEquipScript`
@@ -229,7 +229,7 @@ Test Breakdown:
 - ✅ No circular dependencies
 
 **API Compatibility:**
-- ✅ ragnarokSDK package builds and imports formulas correctly
+- ✅ ragnadata package builds and imports formulas correctly
 - ✅ Type aliases maintain backward compatibility
 - ✅ Method signatures match expected interfaces
 
@@ -287,7 +287,7 @@ Test Breakdown:
    - Validation against game data within ±2% tolerance
    - Defensive, accuracy, element, size, hit rate, damage validated
 
-4. **cc86571** - `fix: resolve build errors in ragnarokSDK and test packages`
+4. **cc86571** - `fix: resolve build errors in ragnadata and test packages`
    - Added LoadDatabase convenience function
    - Implemented GetMonster and GetItem methods
    - Implemented SearchMonsters and SearchItems
@@ -331,7 +331,7 @@ internal/formulas/iro/validation_test.go
 ```
 internal/database/database.go  (Added LoadDatabase, GetMonster, GetItem, Search methods)
 internal/database/types.go     (Added MonsterInfo alias)
-pkg/ragnarokSDK/sdk.go        (Fixed field names, error handling)
+pkg/ragnadata/sdk.go        (Fixed field names, error handling)
 test/example_test.go          (Fixed Example to Test functions)
 ```
 
@@ -360,7 +360,7 @@ test/example_test.go          (Fixed Example to Test functions)
 ## Issues Encountered and Resolved
 
 ### Issue 1: Pre-existing Build Errors
-**Problem:** ragnarokSDK package had build errors from incomplete database API  
+**Problem:** ragnadata package had build errors from incomplete database API  
 **Resolution:** Implemented missing database methods, added type aliases, fixed field names  
 **Status:** ✅ Resolved
 
@@ -370,13 +370,13 @@ test/example_test.go          (Fixed Example to Test functions)
 **Status:** ✅ Resolved
 
 ### Issue 3: Field Name Mismatches
-**Problem:** Database types used lowercase field names (Str) but ragnarokSDK expected uppercase (STR)  
-**Resolution:** Updated ragnarokSDK to use correct field names from database types  
+**Problem:** Database types used lowercase field names (Str) but ragnadata expected uppercase (STR)  
+**Resolution:** Updated ragnadata to use correct field names from database types  
 **Status:** ✅ Resolved
 
 ### Issue 4: GetMonstersDropping Return Type
-**Problem:** Database method returns ([]MonsterDropSource, bool) but ragnarokSDK expected error  
-**Resolution:** Updated ragnarokSDK to handle bool return and convert to appropriate error handling  
+**Problem:** Database method returns ([]MonsterDropSource, bool) but ragnadata expected error  
+**Resolution:** Updated ragnadata to handle bool return and convert to appropriate error handling  
 **Status:** ✅ Resolved
 
 ## Performance Metrics

@@ -7,7 +7,7 @@ import (
 	"strconv"
 
 	"github.com/lenaxia/ragnaDataSDK/cmd/ragnadata/commands/output"
-	"github.com/lenaxia/ragnaDataSDK/pkg/ragnarokSDK"
+	"github.com/lenaxia/ragnaDataSDK/pkg/ragnadata"
 	"github.com/spf13/cobra"
 )
 
@@ -60,9 +60,9 @@ Examples:
 }
 
 func runMatchupCommand(cmd *cobra.Command, args []string) error {
-	mode := ragnarokSDK.FormulaMode(getCurrentMode())
+	mode := ragnadata.FormulaMode(getCurrentMode())
 
-	var char ragnarokSDK.CharacterInput
+	var char ragnadata.CharacterInput
 	var monsterName string
 
 	if len(args) == 2 {
@@ -83,7 +83,7 @@ func runMatchupCommand(cmd *cobra.Command, args []string) error {
 		}
 
 		monsterName = args[0]
-		char = ragnarokSDK.CharacterInput{
+		char = ragnadata.CharacterInput{
 			BaseLevel: matchupLevel,
 			JobLevel:  matchupJobLevel,
 			JobClass:  matchupJobClass,
@@ -97,7 +97,7 @@ func runMatchupCommand(cmd *cobra.Command, args []string) error {
 		}
 
 		if matchupWeaponID > 0 {
-			char.Equipment.Weapon = &ragnarokSDK.ItemInput{
+			char.Equipment.Weapon = &ragnadata.ItemInput{
 				ID: matchupWeaponID,
 			}
 		}
