@@ -5,8 +5,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-
-	"gopkg.in/yaml.v3"
 )
 
 // YAMLItemDB represents the structure of item_db*.yml files
@@ -85,7 +83,7 @@ func loadItemFile(filePath string) ([]Item, error) {
 	}
 
 	var db YAMLItemDB
-	if err := yaml.Unmarshal(data, &db); err != nil {
+	if err := unmarshalYAMLDedup(data, &db); err != nil {
 		return nil, NewParseError(filePath, err)
 	}
 

@@ -3,8 +3,6 @@ package database
 import (
 	"fmt"
 	"os"
-
-	"gopkg.in/yaml.v3"
 )
 
 // YAMLAttributeDB represents the structure of attr_fix.yml
@@ -56,7 +54,7 @@ func LoadElementTable(filePath string) (*ElementTable, error) {
 	}
 
 	var db YAMLAttributeDB
-	if err := yaml.Unmarshal(data, &db); err != nil {
+	if err := unmarshalYAMLDedup(data, &db); err != nil {
 		return nil, fmt.Errorf("failed to parse attr_fix.yml: %w", err)
 	}
 
@@ -123,7 +121,7 @@ func LoadSizeTable(filePath string) (*SizeTable, error) {
 	}
 
 	var db YAMLSizeDB
-	if err := yaml.Unmarshal(data, &db); err != nil {
+	if err := unmarshalYAMLDedup(data, &db); err != nil {
 		return nil, fmt.Errorf("failed to parse size_fix.yml: %w", err)
 	}
 

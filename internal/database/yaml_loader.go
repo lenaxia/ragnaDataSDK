@@ -3,8 +3,6 @@ package database
 import (
 	"fmt"
 	"os"
-
-	"gopkg.in/yaml.v3"
 )
 
 // YAMLMonsterDB represents the structure of rAthena's mob_db.yml file
@@ -25,7 +23,7 @@ func LoadMonsters(filepath string) ([]Monster, error) {
 	}
 
 	var db YAMLMonsterDB
-	if err := yaml.Unmarshal(data, &db); err != nil {
+	if err := unmarshalYAMLDedup(data, &db); err != nil {
 		return nil, NewParseError(filepath, err)
 	}
 
