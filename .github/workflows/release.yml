@@ -77,7 +77,7 @@ jobs:
         cache: true
         
     - name: Download database artifacts
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v7
       with:
         name: databases
         path: ./databases
@@ -178,7 +178,7 @@ jobs:
         echo "TAG=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
         
     - name: Download all release artifacts
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v7
       with:
         path: ./artifacts
         

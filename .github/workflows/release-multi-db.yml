@@ -136,7 +136,7 @@ jobs:
         cache: true
         
     - name: Download database artifacts
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v7
       with:
         name: database-${{ matrix.db_variant }}
         path: ./databases
@@ -254,7 +254,7 @@ jobs:
         echo "TAG=$VERSION" >> $GITHUB_OUTPUT
         
     - name: Download all release artifacts
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v7
       with:
         path: ./artifacts
         
