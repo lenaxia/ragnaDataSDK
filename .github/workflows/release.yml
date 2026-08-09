@@ -35,7 +35,7 @@ jobs:
         sha256sum rathena-db-official.tar.gz > rathena-db-official.tar.gz.sha256
         
     - name: Upload database artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: databases
         path: |
@@ -150,7 +150,7 @@ jobs:
         fi
         
     - name: Upload release artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: release-${{ matrix.goos }}-${{ matrix.goarch }}-${{ matrix.db_variant }}
         path: |
